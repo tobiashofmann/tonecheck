@@ -1,0 +1,12 @@
+/* Styles of tc-wave-preview (shadow root). */
+.tgWaveLine {
+	fill: none;
+	stroke: var(--sapContent_IconColor, #556b82);
+	stroke-width: 2.5;
+	stroke-linejoin: round;
+	vector-effect: non-scaling-stroke;
+}
+
+.tgWaveLineActive {
+	stroke: var(--sapChart_OrderedColor_1, #0070f2);
+}

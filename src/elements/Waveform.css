@@ -1,0 +1,15 @@
+/* Styles of tc-waveform (shadow root). */
+.tgRecEnvelope {
+	fill: color-mix(in srgb, var(--sapChart_OrderedColor_1, #0070f2) 22%, transparent);
+	stroke: var(--sapChart_OrderedColor_1, #0070f2);
+	stroke-width: 1;
+	vector-effect: non-scaling-stroke;
+}
+
+.tgRecLive {
+	fill: none;
+	stroke: var(--sapChart_OrderedColor_1, #0070f2);
+	stroke-width: 2;
+	stroke-linejoin: round;
+	vector-effect: non-scaling-stroke;
+}

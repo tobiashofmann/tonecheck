@@ -1,14 +1,14 @@
 # Tone Check
 
-Standalone OpenUI5-App (kein Fiori Launchpad) zum Testen von Kopfhörern,
-Lautsprechern und Übertragungsstrecken.
+Standalone-App mit Vue 3 und UI5 Web Components (kein Fiori Launchpad) zum Testen von
+Kopfhörern, Lautsprechern und Übertragungsstrecken.
 
 ## Design
 
 - SPEC: ./docs/SPEC.md
 - Vorlage: <https://claude.ai/artifact/BKQ4xSYQjShYFZbn3cY2Zz>
-- Theme: sap_horizon. Die Vorlage ist ein HTML-Mockup, in echte UI5-Controls
-  übersetzen (sap.m.IconTabBar, SegmentedButton, Slider, Dialog, MessageStrip …).
+- Theme: sap_horizon. Die Vorlage ist ein HTML-Mockup, mit UI5 Web Components
+  übersetzen (ui5-tabcontainer, ui5-segmented-button, ui5-slider, ui5-dialog, ui5-message-strip …).
 - Ansichten: Desktop, Tablet, Smartphone (responsiv).
 
 ## Funktionen
@@ -30,45 +30,42 @@ Autor: Tobias Hofmann · Lizenz: ISC · Repo: github.com/tobiashofmann/tonecheck
 - Sprache im Code: Englisch – Bezeichner (Variablen, Methoden, Klassen, Dateinamen), Kommentare,
   TSDoc und Kommentare in CSS, XML, YAML und i18n-Dateien. Deutsch nur in den Texten von `i18n_de.properties`.
 - Commit-Nachrichten auf Englisch.
-- TypeScript (kein JavaScript in `webapp/`): ES-Module und ES-Klassen, Typen aus
-  `@openui5/types`. `ui5-tooling-transpile` übersetzt beim `npm start` (Middleware)
-  und beim Build (Task) nach UI5-AMD; `.ts`-Dateien landen nicht in `dist/`.
-- `npm install`, dann `npm start` (UI5 Tooling, http://localhost:8080/index.html)
-- OpenUI5 kommt als npm-Abhängigkeit (`dependencies`: `@openui5/*` 1.154.0, exakt gepinnt; kein
-  `framework`-Abschnitt in ui5.yaml). Neue UI5-Bibliothek → in `dependencies` aufnehmen.
-- Build: `ui5 build self-contained --all` – eigenständige App inkl. aller UI5-Bibliotheken in `dist/`
-  (läuft ohne CDN). `--exclude-task=minify`: keine `-dbg`- und `.map`-Dateien, dafür unminifizierter Code;
-  `--include-task=generateVersionInfo` erzeugt `resources/sap-ui-version.json`.
-- `npm run sbom` → `sbom.cdx.json` (CycloneDX, nur Produktionsabhängigkeiten = OpenUI5-Bibliotheken; nicht eingecheckt)
-- `npm run typecheck` → Interface-Generator + `tsc` (muss fehlerfrei bleiben),
-  `npm run build` → `dist/`, `npm run lint` → UI5 Linter (muss ohne Befund bleiben)
-- Jede Klasse trägt `@namespace de.itsfullofstars.tonecheck…` im JSDoc (bestimmt den UI5-Klassennamen
-  für `controllerName` und `xmlns:tg`). Module mit genau einem `export default`
-  (zusätzlich nur `export type`/`interface`).
-- Eigene Controls (`control/*.ts`): Getter/Setter/Events kommen aus den generierten
-  `*.gen.d.ts` (`npm run gen`, eingecheckt; nach Änderungen an `metadata` neu erzeugen).
-  Konstruktor-Signaturen mit `$…Settings` beibehalten.
-- Zustand und Logik: `webapp/model/AppState.ts` (JSONModel "app", OneWay-Bindings;
-  Controller rufen nur Methoden von AppState auf)
-- Audio ohne UI5-Abhängigkeit: `model/AudioEngine.ts`, `model/Analyzer.ts`,
-  Aufnahme über `model/RecorderWorklet.ts` (AudioWorklet: kein `import`/`export`,
-  sonst wird es in sap.ui.define verpackt; eigene Typprüfung über `tsconfig.worklet.json`)
-- Typen für Module ohne `@openui5/types`-Deklaration: `types/*.d.ts`
-- Namespace der App: `de.itsfullofstars.tonecheck` (manifest `sap.app.id`, Pfade `de/itsfullofstars/tonecheck/…`)
+- TypeScript (kein JavaScript in `src/`), Vue 3 (`<script setup lang="ts">`), Vite.
+- `npm install`, dann `npm start` (Vite, http://localhost:8080), `npm run preview` zeigt den Build
+- `npm run typecheck` → `vue-tsc` + Worklet-Prüfung (muss fehlerfrei bleiben), `npm run lint` → ESLint
+  (muss ohne Befund bleiben), `npm run build` → `dist/` (relative Pfade, `base: './'`)
+- `typescript` bleibt bei `^6` (TypeDoc unterstützt TypeScript 7 noch nicht)
+- Struktur: `src/main.ts` (Start), `src/App.vue`, `src/views/` (4 Tabs), `src/components/`,
+  `src/elements/` (eigene Web Components), `src/model/`, `src/i18n/`, `public/`
+- UI5 Web Components und Icons **einzeln** in `src/ui5.ts` importieren (nur das landet im Build).
+  Fehlender Import → Element bleibt leer, ohne Fehlermeldung.
+- Eigene Web Components (`src/elements/`, Präfix `tc-`): `UI5Element` mit `@customElement`, `@property`,
+  JSX-Template, Styles im Shadow Root (`*.css?inline`; globale Regeln aus `styles.css` greifen dort nicht).
+  In `elements/index.ts` registrieren. `tc-frequency-slider` und `tc-thin-progress` erweitern UI5-Komponenten.
+  `tsconfig.json`: `experimentalDecorators`, `useDefineForClassFields: false`.
+- Zustand und Logik: `src/model/AppState.ts` – hält den Rohzustand, `view` (shallowRef) ist das abgeleitete
+  View-Model; Views lesen nur und rufen nur Methoden von AppState auf (Datenfluss in eine Richtung)
+- Audio ohne UI-Abhängigkeit: `model/AudioEngine.ts`, `model/Analyzer.ts`, Aufnahme über
+  `model/RecorderWorklet.ts` (AudioWorklet, Import als `?worker&url`; eigene Typprüfung `tsconfig.worklet.json`)
+- Standalone: keine CDN-Zugriffe. Die SAP-Schrift „72“ kommt aus `@sap-theming/theming-base-content`
+  (`src/fonts.css`, `setDefaultFontLoading(false)`).
+- Wo UI5 nur interne CSS-Variablen (`--_ui5_…`) anbietet, sind sie in `styles.css` kommentiert; bei
+  UI5-Updates Optik prüfen.
+- `npm run sbom` → `sbom.cdx.json` (CycloneDX, nur Produktionsabhängigkeiten; nicht eingecheckt)
 - TSDoc: jede Klasse, Methode, Funktion, jeder Typ und jedes Modul (`@packageDocumentation`) ist dokumentiert
-  (Englisch, `@param name - …`, `@returns …`). `npm run docs:check` prüft das (TypeDoc, Warnungen = Fehler);
-  `npm run docs` erzeugt die HTML-Doku in `docs/api/` (nicht eingecheckt). Die UI5-Angabe `@namespace`
-  wird in der Doku ausgeblendet; Links auf Default-Exporte: `{@link model/AppState!AppState | AppState}`.
+  (Englisch, `@param name - …`, `@returns …`). `npm run docs:check` prüft die `.ts`/`.tsx`-Dateien
+  (TypeDoc, Warnungen = Fehler); `.vue`-Dateien prüft es nicht, dort trotzdem dokumentieren.
+  `npm run docs` erzeugt die HTML-Doku in `docs/api/` (nicht eingecheckt).
 - Sprachen: en (`i18n.properties`, Rückfallsprache), de, es, fr, it, pt, pt_BR – Texte nur in
-  `webapp/i18n/`, alle Dateien mit denselben Schlüsseln (neue Schlüssel in jeder Sprache anlegen).
+  `src/i18n/`, alle Dateien mit denselben Schlüsseln (neue Schlüssel in jeder Sprache anlegen).
   Kein gerades Apostroph `'` in Texten (MessageFormat), stattdessen `’`. Sprache folgt dem Browser,
-  Test mit `?sap-ui-language=fr`; Zahlenformat über `formatter.configure()` (Component).
+  Test mit `?sap-ui-language=fr`; Zahlenformat über `formatter.configure()` (`main.ts`).
 
 ## Veröffentlichung
 
 - GitHub Pages: https://tobiashofmann.github.io/tonecheck/
 - `.github/workflows/pages.yml` baut und veröffentlicht bei jedem veröffentlichten
   GitHub-Release (auch manuell über „Run workflow“). Die Version kommt aus dem
-  Release-Tag (`v0.2.0` → `0.2.0`) und landet in `package.json` und `manifest.json`
-  (Info-Dialog) – nur im Build, nicht im Repo.
+  Release-Tag (`v0.2.0` → `0.2.0`), landet in `package.json` und über Vite
+  (`__APP_VERSION__`) im Info-Dialog – nur im Build, nicht im Repo.
 - Einmalig: Settings › Pages › Source = „GitHub Actions“.

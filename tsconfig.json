@@ -4,18 +4,18 @@
 		"module": "es2022",
 		"moduleResolution": "bundler",
 		"lib": ["es2022", "dom", "dom.iterable"],
-		"types": ["@openui5/types"],
+		"types": ["vite/client"],
 		"strict": true,
 		"noEmit": true,
 		"skipLibCheck": true,
-		"allowJs": false,
 		"isolatedModules": true,
 		"noUnusedLocals": true,
 		"noUnusedParameters": true,
-		"paths": {
-			"de/itsfullofstars/tonecheck/*": ["./webapp/*"]
-		}
+		"experimentalDecorators": true,
+		"useDefineForClassFields": false,
+		"jsx": "react-jsx",
+		"jsxImportSource": "@ui5/webcomponents-base"
 	},
-	"include": ["webapp/**/*", "types/**/*"],
-	"exclude": ["webapp/model/RecorderWorklet.ts"]
+	"include": ["src/**/*", "src/**/*.vue"],
+	"exclude": ["src/model/RecorderWorklet.ts"]
 }

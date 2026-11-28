@@ -1,0 +1,28 @@
+/* Styles of tc-axis-ticks (shadow root). */
+:host {
+	display: block;
+}
+
+.tgAxis {
+	position: relative;
+	height: 1rem;
+	font-family: var(--sapFontFamily);
+	font-size: var(--sapFontSmallSize, 0.75rem);
+	line-height: 1rem;
+	color: var(--sapContent_LabelColor);
+}
+
+.tgAxis > span {
+	position: absolute;
+	top: 0;
+	transform: translateX(-50%);
+	white-space: nowrap;
+}
+
+.tgAxis > span.tgAxisFirst {
+	transform: none;
+}
+
+.tgAxis > span.tgAxisLast {
+	transform: translateX(-100%);
+}

@@ -1,0 +1,30 @@
+/* Shared styles of the plot elements (shadow root). */
+:host {
+	display: block;
+}
+
+.tgPlot {
+	box-sizing: border-box;
+	background: var(--sapBackgroundColor);
+	border-radius: 0.75rem;
+	padding: 0.75rem;
+}
+
+.tgPlotSvg {
+	display: block;
+	width: 100%;
+	overflow: visible;
+}
+
+.tgPlotAxis {
+	stroke: var(--sapList_BorderColor, #d5dadd);
+	stroke-width: 1;
+	vector-effect: non-scaling-stroke;
+}
+
+.tgPlotGrid {
+	stroke: var(--sapGroup_ContentBorderColor, #e5e5e5);
+	stroke-width: 1;
+	stroke-dasharray: 4 6;
+	vector-effect: non-scaling-stroke;
+}

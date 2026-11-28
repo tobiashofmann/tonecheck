@@ -7,5 +7,5 @@
 		"noEmit": true,
 		"skipLibCheck": true
 	},
-	"files": ["webapp/model/RecorderWorklet.ts"]
+	"files": ["src/model/RecorderWorklet.ts"]
 }

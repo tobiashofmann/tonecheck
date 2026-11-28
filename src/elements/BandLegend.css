@@ -1,0 +1,36 @@
+/* Styles of tc-band-legend (shadow root). */
+:host {
+	display: block;
+}
+
+.tgBandLegend {
+	position: relative;
+	height: 2.25rem;
+	margin-top: 0.25rem;
+}
+
+.tgBandLegendItem {
+	position: absolute;
+	top: 0;
+	bottom: 0;
+	box-sizing: border-box;
+	border-left: 2px solid var(--sapContent_IconColor, #556b82);
+	border-bottom: 1px solid var(--sapList_BorderColor, #a8b2bd);
+	padding: 0 0 0.25rem 0.25rem;
+	display: flex;
+	align-items: flex-end;
+	overflow: hidden;
+	font-family: var(--sapFontFamily);
+	font-size: var(--sapFontSmallSize, 0.75rem);
+	line-height: 1.15;
+	color: var(--sapContent_LabelColor);
+	hyphens: auto;
+	container-type: inline-size;
+}
+
+/* Ranges that are too narrow (phone) show only the tick and line; the name is in the tooltip. */
+@container (max-width: 2.25rem) {
+	.tgBandLegendItem > span {
+		visibility: hidden;
+	}
+}

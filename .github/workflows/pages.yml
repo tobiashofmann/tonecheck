@@ -37,13 +37,6 @@ jobs:
           VERSION="${TAG#v}"
           echo "Version: $VERSION"
           npm version "$VERSION" --no-git-tag-version --allow-same-version
-          node -e '
-            const fs = require("fs");
-            const p = "webapp/manifest.json";
-            const m = JSON.parse(fs.readFileSync(p, "utf8"));
-            m["sap.app"].applicationVersion.version = process.argv[1];
-            fs.writeFileSync(p, JSON.stringify(m, null, "\t") + "\n");
-          ' "$VERSION"
 
       - run: npm run typecheck
 

@@ -1,6 +1,6 @@
 # Tone Check – Übergabe-Spezifikation
 
-Standalone-Web-App auf Basis von **OpenUI5** zum Erzeugen, Aufnehmen und Analysieren von Testtönen. Damit lassen sich Kopfhörer, Lautsprecher und Übertragungsstrecken testen. Die App läuft eigenständig, **nicht** im Fiori Launchpad.
+Standalone-Web-App auf Basis von **Vue 3** und **UI5 Web Components** zum Erzeugen, Aufnehmen und Analysieren von Testtönen. Damit lassen sich Kopfhörer, Lautsprecher und Übertragungsstrecken testen. Die App läuft eigenständig, **nicht** im Fiori Launchpad.
 
 - **Design-Vorlage:** <https://claude.ai/artifact/BKQ4xSYQjShYFZbn3cY2Zz>
   (Arbeitsfläche mit Desktop, Tablet, Smartphone – Hörtest, Smartphone – Aufnahme und Info-Dialog)
@@ -8,7 +8,7 @@ Standalone-Web-App auf Basis von **OpenUI5** zum Erzeugen, Aufnehmen und Analysi
 - **Sprachen der Oberfläche:** Englisch (Rückfallsprache), Deutsch, Spanisch, Französisch, Italienisch, Portugiesisch (Portugal) und Portugiesisch (Brasilien). Die Sprache folgt dem Browser (oder `?sap-ui-language=xx`); Zahlen werden im Format dieser Sprache angezeigt. Die Beispiele in dieser Spezifikation sind deutsch.
 - **Autor:** Tobias Hofmann · **Lizenz:** ISC · **Repo:** `github.com/tobiashofmann/tonecheck`
 
-> Die Vorlage ist ein HTML/React-Mockup mit Fiori-Optik. Sie wird **nicht 1:1 übernommen**, sondern mit echten UI5-Controls nachgebaut (Zuordnung siehe Abschnitt 9). Die Audio-Logik im Quelltext der Desktop-Ansicht ist dagegen lauffähig und kann als Vorlage für den Controller bzw. die Audio-Klassen dienen.
+> Die Vorlage ist ein HTML/React-Mockup mit Fiori-Optik. Sie wird **nicht 1:1 übernommen**, sondern mit UI5 Web Components und eigenen Web Components nachgebaut (Zuordnung siehe Abschnitt 9). Die Audio-Logik im Quelltext der Desktop-Ansicht ist dagegen lauffähig und kann als Vorlage für die Audio-Klassen dienen.
 
 ---
 
@@ -172,7 +172,7 @@ MessageStrip Warning: „Mit geringer Lautstärke beginnen. Hohe Pegel können G
 - **Eingangspegel:** Balken für −60 … 0 dBFS mit Skala −60 · −48 · −36 · −24 · −12 · −6 · 0.
   - Farben: über −3 dBFS rot, über −12 dBFS orange, sonst grün.
   - Live während der Aufnahme. Danach steht dort der RMS-Wert der Aufnahme.
-  - Als Control eignet sich `sap.m.ProgressIndicator` (State Error/Warning/Success) oder ein eigenes Control mit `role="meter"`.
+  - Umsetzung: `tc-thin-progress` (Farbe nach `valueState` Negative/Critical/Positive).
 - **Wellenform:**
   - Während der Aufnahme: Live-Oszilloskop der letzten 2048 Samples, automatisch skaliert. Kopfzeile „Live-Signal (automatisch skaliert):“ mit `1,2 s von 5 s` bzw. `1:05 min · ohne Zeitlimit`.
   - Danach: Hüllkurve der ganzen Aufnahme (600 Spalten Min/Max, auf die Spitze normalisiert), Kopfzeile „Wellenform der Aufnahme (normalisiert):“. Zeitachse 0 s · Mitte · Ende (ab 60 s im Format `m:ss min`).
@@ -216,20 +216,20 @@ MessageStrip Warning: „Mit geringer Lautstärke beginnen. Hohe Pegel können G
 
 ## 6. Info-Dialog
 
-Er öffnet sich über den Info-Button. `sap.m.Dialog` mit etwa 32rem Breite und maximal 90 % der Fensterhöhe, Inhalt scrollbar.
+Er öffnet sich über den Info-Button. `ui5-dialog` mit etwa 32rem Breite und maximal 90 % der Fensterhöhe, Inhalt scrollbar.
 
 1. App-Symbol (blaues Quadrat mit weißer Sinuswelle), **Tone Check**, `Version 0.1.0`
 2. „Töne erzeugen, aufnehmen und analysieren – zum Testen von Kopfhörern, Lautsprechern und Übertragungsstrecken.“
 3. Angaben (Label: Wert):
    - Autor: Tobias Hofmann
-   - Version: 0.1.0 (aus `manifest.json` → `sap.app/applicationVersion/version` lesen)
+   - Version: 0.1.0 (aus `package.json`, beim Build eingesetzt)
    - Homepage: [www.itsfullofstars.de](https://www.itsfullofstars.de)
    - Quellcode: `github.com/tobiashofmann/tonecheck`
    - Lizenz: ISC
    - Copyright: © 2026 Tobias Hofmann
 4. Kurzfassung: „Nutzung, Änderung und Weitergabe sind frei erlaubt, solange Copyright- und Lizenzhinweis erhalten bleiben. Die Software wird ohne Gewährleistung bereitgestellt.“
 5. Aufklappbares Panel „Lizenztext (ISC)“, anfangs zugeklappt, mit dem englischen ISC-Text (identisch mit `LICENSE` im Repo).
-6. „Verwendet OpenUI5 und SAP Theming Base Content, jeweils unter der Apache License 2.0.“
+6. „Verwendet UI5 Web Components und SAP Theming Base Content (Apache License 2.0) sowie Vue (MIT License).“
 7. Button `Schließen` (Emphasized).
 
 Links öffnen sich in einem neuen Tab (`target="_blank"`, `rel="noopener noreferrer"`).
@@ -238,7 +238,7 @@ Links öffnen sich in einem neuen Tab (`target="_blank"`, `rel="noopener norefer
 
 ## 7. Audio-Engine (Web Audio API)
 
-In eigene Klassen auslagern, z. B. `model/AudioEngine.ts` und `model/Analyzer.ts`, ohne Abhängigkeit zu UI5-Controls.
+In eigene Klassen auslagern, z. B. `model/AudioEngine.ts` und `model/Analyzer.ts`, ohne Abhängigkeit zur Oberfläche.
 
 - **Ein** `AudioContext` für die ganze App, erst beim ersten Klick anlegen bzw. mit `resume()` starten (Autoplay-Regeln).
 - **Tonerzeugung:** `OscillatorNode → GainNode → StereoPannerNode → destination`. Es spielt immer nur ein Ton: Ein neuer Start stoppt den vorherigen.
@@ -258,57 +258,57 @@ In eigene Klassen auslagern, z. B. `model/AudioEngine.ts` und `model/Analyzer.ts
 
 ---
 
-## 8. Technik und Projektstruktur (Vorschlag)
+## 8. Technik und Projektstruktur
 
 ```
 <repo>/
-├─ webapp/
-│  ├─ index.html              # Bootstrap: sap_horizon, async, ComponentSupport
-│  ├─ manifest.json           # applicationVersion 0.1.0, i18n, rootView
-│  ├─ Component.ts
-│  ├─ view/App.view.xml       # Kopfbereich + IconTabBar
-│  ├─ view/Generator.view.xml, Subwoofer.view.xml, HearingTest.view.xml, Recording.view.xml
-│  ├─ view/InfoDialog.fragment.xml
-│  ├─ controller/…
-│  ├─ control/                # eigene Controls: WavePreview, BandLegend, DriverBands,
-│  │                          #   ChannelPicker, LevelMeter, Waveform, Spectrum
-│  ├─ model/AudioEngine.ts, Analyzer.ts, CrossoverStore.ts, RecorderWorklet.ts
-│  ├─ i18n/i18n.properties (Englisch), i18n_de, _es, _fr, _it, _pt, _pt_BR
-│  └─ css/style.css
-├─ ui5.yaml                   # UI5 Tooling, OpenUI5 (sap.m, sap.f, sap.ui.layout), ui5-tooling-transpile
-├─ tsconfig.json              # TypeScript, Typen aus @openui5/types
-├─ package.json               # license: "ISC", scripts: start, build, typecheck, lint
+├─ index.html                 # Einstieg für Vite
+├─ public/img/icon.svg
+├─ src/
+│  ├─ main.ts, app.ts, ui5.ts # Start, Zugriff auf den Zustand, Importe der UI5 Web Components
+│  ├─ App.vue                 # Kopfbereich + ui5-tabcontainer
+│  ├─ views/                  # GeneratorView, SubwooferView, HearingTestView, RecordingView
+│  ├─ components/             # AppCard, InfoDialog
+│  ├─ elements/               # eigene Web Components: tc-wave-preview, tc-band-legend, tc-driver-bands,
+│  │                          #   tc-channel-picker, tc-axis-ticks, tc-step-indicator, tc-age-scale,
+│  │                          #   tc-waveform, tc-spectrum, tc-frequency-slider, tc-thin-progress
+│  ├─ model/                  # AppState, AudioEngine, Analyzer, CrossoverStore, formatter, RecorderWorklet
+│  ├─ i18n/                   # i18n.properties (Englisch), i18n_de, _es, _fr, _it, _pt, _pt_BR
+│  └─ styles.css, fonts.css
+├─ vite.config.ts, tsconfig.json
+├─ package.json               # license: "ISC", scripts: start, build, preview, typecheck, lint
 ├─ LICENSE                    # ISC, © 2026 Tobias Hofmann
 └─ CLAUDE.md                  # Verweis auf diese Spezifikation
 ```
 
-- Quellcode in **TypeScript** (ES-Module, ES-Klassen), kein JavaScript in `webapp/`.
-- Zustand in einem `JSONModel` (z. B. `freq`, `wave`, `vol`, `chan`, `fade`, `ways`, `xo`, `playing`, `rec*`, `hear*`). Die Grafiken binden daran.
+- Quellcode in **TypeScript**, Vue-Komponenten mit `<script setup lang="ts">`.
+- Zustand in `AppState`; das abgeleitete View-Model liegt in einem Vue-`shallowRef` (`view`). Die Views und Grafiken binden daran.
 - Formatter für Hz/kHz und dBFS im Zahlenformat der Oberflächensprache (`−` als Minuszeichen).
+- Die App ist eigenständig: keine Zugriffe auf ein CDN, Schriften liegen im Build.
 - Die App braucht **HTTPS** (bzw. `localhost`), sonst gibt es kein Mikrofon.
 
 ---
 
-## 9. Zuordnung Vorlage → UI5-Controls
+## 9. Zuordnung Vorlage → Web Components
 
-| Element in der Vorlage | UI5-Umsetzung |
+| Element in der Vorlage | Umsetzung |
 | --- | --- |
-| Kopfbereich mit Titel, Status und Buttons | `sap.f.DynamicPage` (Titel, nicht einklappbar) oder `sap.m.Page` mit eigenem Header; Status als `sap.m.ObjectStatus` (`inverted`) |
-| Tabs | `sap.m.IconTabBar` (nur Text, `headerMode="Inline"`) |
-| Karten | `sap.f.Card` mit `sap.f.cards.Header` (Titel, Untertitel, Icon) |
-| Wellenform, Spektrum, Legende, Felder, Kanalwahl | eigene Controls (`sap.ui.core.Control` mit SVG-Renderer) |
-| Frequenzregler | `sap.m.Slider` (min 0, max 1000, ohne Tooltips), Umrechnung im Controller |
-| Hz-Eingaben | `sap.m.Input type="Number"` bzw. `sap.m.StepInput` mit `valueState` |
-| Wellenform, Bauart, Dauer, Ohr | `sap.m.SegmentedButton` |
-| Lautstärke | `sap.m.Slider` 0–100 |
-| Ein-/Ausblenden, Testton | `sap.m.Switch` |
-| Schnellwahl, Feinschritte | `sap.m.Button` |
-| Subwoofer-Kacheln | `sap.m.ToggleButton` (eigenes CSS) oder `sap.m.GenericTile` |
-| Pegel, Gleitton-Fortschritt | `sap.m.ProgressIndicator` |
-| Ergebnis-Tabelle | `sap.m.Table` mit `sap.m.ObjectStatus` |
-| Hinweise | `sap.m.MessageStrip` |
-| Info-Dialog, Lizenztext | `sap.m.Dialog`, `sap.m.Panel expandable` |
-| Layout zweispaltig | `sap.ui.layout.Grid` (L8/L4, M12) oder `sap.m.FlexBox` mit Umbruch |
+| Kopfbereich mit Titel, Status und Buttons | eigenes Layout; Status als `ui5-tag` |
+| Tabs | `ui5-tabcontainer` (nur Text) |
+| Karten | `ui5-card` mit `ui5-card-header` (Titel, Untertitel, Icon) |
+| Wellenform, Spektrum, Legende, Felder, Kanalwahl | eigene Web Components (`UI5Element`, SVG) |
+| Frequenzregler | `tc-frequency-slider` (erweitert `ui5-slider`; min 0, max 1000, `aria-valuetext` in Hz) |
+| Hz-Eingaben | `ui5-input type="Number"` mit `valueState` |
+| Wellenform, Bauart, Dauer, Ohr | `ui5-segmented-button` |
+| Lautstärke | `ui5-slider` 0–100 |
+| Ein-/Ausblenden, Testton | `ui5-switch` |
+| Schnellwahl, Feinschritte | `ui5-button` |
+| Subwoofer-Kacheln | `ui5-toggle-button` (eigenes CSS) |
+| Pegel, Gleitton-Fortschritt | `tc-thin-progress` (erweitert `ui5-progress-indicator`) |
+| Ergebnis-Tabelle | `ui5-table` mit `ui5-tag` |
+| Hinweise | `ui5-message-strip` |
+| Info-Dialog, Lizenztext | `ui5-dialog`, `ui5-panel` |
+| Layout zweispaltig | CSS Flexbox mit Umbruch |
 
 ---
 

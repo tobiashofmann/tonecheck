@@ -1,0 +1,28 @@
+// ESLint: TypeScript (including TSX web components) and Vue single-file components.
+import js from "@eslint/js";
+import pluginVue from "eslint-plugin-vue";
+import globals from "globals";
+import tseslint from "typescript-eslint";
+
+export default tseslint.config(
+	{ ignores: ["dist/**", "docs/**", "node_modules/**"] },
+	js.configs.recommended,
+	...tseslint.configs.recommended,
+	...pluginVue.configs["flat/essential"],
+	{
+		languageOptions: {
+			globals: { ...globals.browser },
+			parserOptions: { parser: tseslint.parser, extraFileExtensions: [".vue"] }
+		},
+		rules: {
+			// TypeScript checks undefined names itself.
+			"no-undef": "off",
+			// `slot="…"` is the native attribute of web components, not the removed Vue syntax.
+			"vue/no-deprecated-slot-attribute": "off"
+		}
+	},
+	{
+		files: ["src/model/RecorderWorklet.ts"],
+		languageOptions: { globals: { ...globals.audioWorklet } }
+	}
+);

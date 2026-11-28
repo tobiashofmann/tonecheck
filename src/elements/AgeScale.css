@@ -1,0 +1,89 @@
+/* Styles of tc-age-scale (shadow root). */
+:host {
+	display: block;
+}
+
+.tgAgeScale {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+	display: grid;
+	grid-template-columns: repeat(7, minmax(0, 1fr));
+	gap: 2px;
+}
+
+.tgAge {
+	box-sizing: border-box;
+	min-height: 4.5rem;
+	padding: 0.5rem 0.25rem;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	gap: 0.25rem;
+	text-align: center;
+	border-radius: 0.25rem;
+	background: var(--sapBackgroundColor);
+	color: var(--sapContent_LabelColor);
+	box-shadow: inset 0 0 0 1px var(--sapList_BorderColor, #d5dadd), inset 0 -3px 0 var(--sapList_BorderColor, #d5dadd);
+	font-family: var(--sapFontFamily);
+}
+
+.tgAgeLabel {
+	font-size: var(--sapFontSize, 0.875rem);
+	color: var(--sapTextColor);
+	white-space: nowrap;
+}
+
+.tgAgeFreq {
+	font-size: var(--sapFontSmallSize, 0.75rem);
+	white-space: nowrap;
+}
+
+.tgAgeMark {
+	min-height: 1rem;
+	font-size: var(--sapFontSmallSize, 0.75rem);
+	line-height: 1rem;
+}
+
+.tgAgeActive {
+	background: var(--sapList_SelectionBackgroundColor, #ebf8ff);
+	color: var(--sapSelectedColor, #0064d9);
+	box-shadow: inset 0 0 0 1px var(--sapSelectedColor, #0064d9), inset 0 -3px 0 var(--sapSelectedColor, #0064d9);
+}
+
+.tgAgeActive .tgAgeLabel,
+.tgAgeActive .tgAgeMark {
+	color: var(--sapSelectedColor, #0064d9);
+	font-family: var(--sapFontBoldFamily, var(--sapFontFamily));
+	font-weight: bold;
+}
+
+/* Phone: scale as a list, young (high frequency) at the top, old at the bottom */
+@media (max-width: 599px) {
+	.tgAgeScale {
+		display: flex;
+		flex-direction: column-reverse;
+	}
+
+	.tgAge {
+		min-height: 2.75rem;
+		flex-direction: row;
+		justify-content: flex-start;
+		gap: 0.75rem;
+		padding: 0.5rem 0.75rem;
+		text-align: left;
+	}
+
+	.tgAgeLabel {
+		flex: 0 0 4.5rem;
+	}
+
+	.tgAgeFreq {
+		flex: 1 1 auto;
+	}
+
+	.tgAgeMark {
+		min-height: 0;
+	}
+}

@@ -1,0 +1,15 @@
+/* Styles of tc-spectrum (shadow root). */
+.tgSpecArea {
+	fill: color-mix(in srgb, var(--sapChart_OrderedColor_1, #0070f2) 18%, transparent);
+	stroke: var(--sapChart_OrderedColor_1, #0070f2);
+	stroke-width: 1.5;
+	stroke-linejoin: round;
+	vector-effect: non-scaling-stroke;
+}
+
+.tgSpecPeak {
+	stroke: var(--sapCriticalTextColor, #b44f00);
+	stroke-width: 1.5;
+	stroke-dasharray: 5 4;
+	vector-effect: non-scaling-stroke;
+}

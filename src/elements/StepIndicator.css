@@ -1,0 +1,28 @@
+/* Styles of tc-step-indicator (shadow root). */
+:host {
+	display: block;
+}
+
+.tgSteps {
+	display: flex;
+	gap: 4px;
+}
+
+.tgStep {
+	flex: 1;
+	height: 0.375rem;
+	border-radius: 0.1875rem;
+	background: var(--sapList_BorderColor, #d5dadd);
+}
+
+.tgStep-yes {
+	background: var(--sapPositiveElementColor, #30914c);
+}
+
+.tgStep-no {
+	background: var(--sapNegativeElementColor, #f53232);
+}
+
+.tgStep-current {
+	background: var(--sapChart_OrderedColor_1, #0070f2);
+}
