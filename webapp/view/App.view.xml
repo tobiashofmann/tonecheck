@@ -1,0 +1,49 @@
+<mvc:View
+	controllerName="tonegen.controller.App"
+	xmlns:mvc="sap.ui.core.mvc"
+	xmlns="sap.m"
+	displayBlock="true"
+	height="100%">
+	<App id="app" autoFocus="false">
+		<Page id="page" showHeader="false" class="tgPage">
+			<VBox renderType="Bare" class="tgHeader">
+				<FlexBox renderType="Bare" wrap="Wrap" alignItems="Center" justifyContent="SpaceBetween" class="tgHeaderBar">
+					<VBox renderType="Bare" class="tgHeaderTitle">
+						<Title text="{i18n>appTitle}" level="H1" class="tgAppTitle"/>
+						<Text text="{i18n>appSubtitle}" visible="{= !${app>/phone} }" class="tgLabelColor"/>
+					</VBox>
+					<HBox renderType="Bare" alignItems="Center" class="tgHeaderActions">
+						<ObjectStatus id="status" text="{app>/status/text}" state="{app>/status/state}" inverted="true"
+							tooltip="{i18n>statusLabel}"/>
+						<Button text="{i18n>stopAll}" type="Reject" visible="{app>/busy}" press=".onStopAll"/>
+						<Button icon="sap-icon://information" type="Transparent" tooltip="{i18n>info}" press=".onInfo"/>
+					</HBox>
+				</FlexBox>
+			</VBox>
+			<IconTabBar id="tabs"
+				selectedKey="{app>/tab}"
+				select=".onTabSelect"
+				headerMode="Inline"
+				expandable="false"
+				applyContentPadding="false"
+				backgroundDesign="Transparent"
+				headerBackgroundDesign="Solid"
+				class="tgTabs">
+				<items>
+					<IconTabFilter key="gen" text="{i18n>tabGenerator}">
+						<mvc:XMLView viewName="tonegen.view.Generator"/>
+					</IconTabFilter>
+					<IconTabFilter key="sub" text="{= ${app>/phone} ? ${i18n>tabSubwooferShort} : ${i18n>tabSubwoofer} }">
+						<mvc:XMLView viewName="tonegen.view.Subwoofer"/>
+					</IconTabFilter>
+					<IconTabFilter key="hear" text="{i18n>tabHear}">
+						<mvc:XMLView viewName="tonegen.view.Hoertest"/>
+					</IconTabFilter>
+					<IconTabFilter key="rec" text="{i18n>tabRecord}">
+						<mvc:XMLView viewName="tonegen.view.Aufnahme"/>
+					</IconTabFilter>
+				</items>
+			</IconTabBar>
+		</Page>
+	</App>
+</mvc:View>

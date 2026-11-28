@@ -1,0 +1,70 @@
+# Baut die App bei jedem veröffentlichten Release und stellt sie auf GitHub Pages bereit.
+# Voraussetzung (einmalig): Settings › Pages › Build and deployment › Source = "GitHub Actions".
+name: GitHub Pages
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch: # manuell neu veröffentlichen (Actions › GitHub Pages › Run workflow)
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: UI5-Framework-Cache
+        uses: actions/cache@v4
+        with:
+          path: ~/.ui5
+          key: ui5-${{ hashFiles('ui5.yaml') }}
+
+      - run: npm ci
+
+      - name: Version aus dem Release-Tag übernehmen
+        if: github.event_name == 'release'
+        env:
+          TAG: ${{ github.event.release.tag_name }}
+        run: |
+          VERSION="${TAG#v}"
+          echo "Version: $VERSION"
+          npm version "$VERSION" --no-git-tag-version --allow-same-version
+          node -e '
+            const fs = require("fs");
+            const p = "webapp/manifest.json";
+            const m = JSON.parse(fs.readFileSync(p, "utf8"));
+            m["sap.app"].applicationVersion.version = process.argv[1];
+            fs.writeFileSync(p, JSON.stringify(m, null, "\t") + "\n");
+          ' "$VERSION"
+
+      - run: npm run lint
+
+      - run: npm run build
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

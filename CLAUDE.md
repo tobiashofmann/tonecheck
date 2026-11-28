@@ -1,0 +1,45 @@
+# Tone Check
+
+Standalone OpenUI5-App (kein Fiori Launchpad) zum Testen von Kopfhörern,
+Lautsprechern und Übertragungsstrecken.
+
+## Design
+
+- SPEC: ./docs/SPEC.md
+- Vorlage: <https://claude.ai/artifact/BKQ4xSYQjShYFZbn3cY2Zz>
+- Theme: sap_horizon. Die Vorlage ist ein HTML-Mockup, in echte UI5-Controls
+  übersetzen (sap.m.IconTabBar, SegmentedButton, Slider, Dialog, MessageStrip …).
+- Ansichten: Desktop, Tablet, Smartphone (responsiv).
+
+## Funktionen
+
+- Generator: 20 Hz–20 kHz (logarithmisch), Wellenform, Lautstärke, Kanal L/Mitte/R
+- HiFi-Einordnung: feine Legende + grobe Felder; Trennfrequenzen 2-/3-Wege,
+  vom Anwender einstellbar, in localStorage gespeichert
+- Subwoofer-Test (Einzeltöne, Gleitton 20–200 Hz), Hörtest (L/R)
+- Aufnahme: Mikrofon, Dauer 2/5/10 s oder unbegrenzt, Analyse von
+  Frequenz, RMS und Spitze, Wellenform und Spektrum
+- Audio über die Web Audio API
+
+## Info
+
+Autor: Tobias Hofmann · Lizenz: ISC · Repo: github.com/tobiashofmann/tonecheck
+
+## Entwicklung
+
+- `npm install`, dann `npm start` (UI5 Tooling, http://localhost:8080/index.html)
+- `npm run build` → `dist/`, `npm run lint` → UI5 Linter (muss ohne Befund bleiben)
+- Zustand und Logik: `webapp/model/AppState.js` (JSONModel "app", OneWay-Bindings;
+  Controller rufen nur Methoden von AppState auf)
+- Audio ohne UI5-Abhängigkeit: `model/AudioEngine.js`, `model/Analyzer.js`,
+  Aufnahme über `model/RecorderWorklet.js` (AudioWorklet, kein sap.ui.define)
+- Texte nur in `webapp/i18n/i18n.properties` (und `i18n_de.properties` synchron halten)
+
+## Veröffentlichung
+
+- GitHub Pages: https://tobiashofmann.github.io/tonecheck/
+- `.github/workflows/pages.yml` baut und veröffentlicht bei jedem veröffentlichten
+  GitHub-Release (auch manuell über „Run workflow“). Die Version kommt aus dem
+  Release-Tag (`v0.2.0` → `0.2.0`) und landet in `package.json` und `manifest.json`
+  (Info-Dialog) – nur im Build, nicht im Repo.
+- Einmalig: Settings › Pages › Source = „GitHub Actions“.

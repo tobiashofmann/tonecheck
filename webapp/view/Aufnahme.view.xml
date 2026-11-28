@@ -1,0 +1,140 @@
+<mvc:View
+	controllerName="tonegen.controller.Aufnahme"
+	xmlns:mvc="sap.ui.core.mvc"
+	xmlns="sap.m"
+	xmlns:f="sap.f"
+	xmlns:card="sap.f.cards"
+	xmlns:grid="sap.ui.layout.cssgrid"
+	xmlns:tg="tonegen.control">
+	<FlexBox renderType="Bare" wrap="Wrap" alignItems="Start" class="tgContent tgColumns">
+
+		<VBox renderType="Bare" class="tgColMain">
+			<f:Card class="tgCard">
+				<f:header>
+					<card:Header title="{i18n>recTitle}" subtitle="{app>/rec/subtitle}" iconSrc="sap-icon://line-chart"/>
+				</f:header>
+				<f:content>
+					<VBox renderType="Bare" class="tgCardBody">
+						<FlexBox renderType="Bare" wrap="Wrap" alignItems="End" justifyContent="SpaceBetween" class="tgRow tgRowWide">
+							<VBox renderType="Bare" class="tgGapSmall tgDurBox">
+								<Label id="durLabel" text="{i18n>recDuration}"/>
+								<SegmentedButton selectedKey="{app>/rec/dur}" selectionChange=".onDuration" width="100%" class="tgDenseSeg"
+									enabled="{= !${app>/rec/busy} }" ariaLabelledBy="durLabel">
+									<items>
+										<SegmentedButtonItem key="2" text="{i18n>recDur2}"/>
+										<SegmentedButtonItem key="5" text="{i18n>recDur5}"/>
+										<SegmentedButtonItem key="10" text="{i18n>recDur10}"/>
+										<SegmentedButtonItem key="0" text="{i18n>recDurUnlimited}"/>
+									</items>
+								</SegmentedButton>
+								<Text text="{app>/rec/durHint}" class="tgSmall tgLabelColor"/>
+							</VBox>
+							<HBox renderType="Bare" alignItems="Center" class="tgSwitchRow tgGrow">
+								<Switch id="toneSwitch" state="{app>/rec/tone}" change=".onTone" enabled="{= !${app>/rec/busy} }"
+									ariaLabelledBy="toneLabel"/>
+								<VBox renderType="Bare" class="tgGapTiny">
+									<Label id="toneLabel" text="{i18n>recToneLabel}" labelFor="toneSwitch" wrapping="true"/>
+									<Text text="{app>/rec/toneHint}" class="tgSmall tgLabelColor"/>
+								</VBox>
+							</HBox>
+							<Button text="{app>/rec/buttonText}" type="{app>/rec/buttonType}" enabled="{app>/rec/buttonEnabled}"
+								press=".onToggleRec" class="tgMainButton"/>
+						</FlexBox>
+
+						<VBox renderType="Bare" class="tgGapTiny">
+							<FlexBox renderType="Bare" justifyContent="SpaceBetween" alignItems="Center">
+								<Label id="levelLabel" text="{i18n>recLevel}"/>
+								<Text text="{app>/rec/levelText}" class="tgStrong"/>
+							</FlexBox>
+							<ProgressIndicator percentValue="{app>/rec/levelPct}" state="{app>/rec/levelState}"
+								displayValue="{app>/rec/levelValue}" showValue="false" displayAnimation="false"
+								height="0.75rem" ariaLabelledBy="levelLabel" class="tgThinBar tgMeter"/>
+							<tg:AxisTicks ticks="{app>/scale/meterTicks}"/>
+						</VBox>
+
+						<VBox renderType="Bare" class="tgGapTiny">
+							<FlexBox renderType="Bare" justifyContent="SpaceBetween" wrap="Wrap" class="tgRowTight">
+								<Text text="{app>/rec/waveTitle}" class="tgLabelColor"/>
+								<Text text="{app>/rec/timeText}" class="tgLabelColor"/>
+							</FlexBox>
+							<tg:Waveform path="{app>/rec/wavePath}" variant="{app>/rec/waveVariant}" ariaLabel="{i18n>recWaveAria}"
+								visible="{app>/rec/hasWave}"/>
+							<VBox renderType="Bare" class="tgPlot tgEmpty" visible="{= !${app>/rec/hasWave} }" justifyContent="Center" alignItems="Center">
+								<Text text="{i18n>recEmpty}" textAlign="Center" class="tgLabelColor"/>
+							</VBox>
+							<FlexBox renderType="Bare" justifyContent="SpaceBetween">
+								<Text text="{i18n>recAxisStart}" class="tgSmall tgLabelColor"/>
+								<Text text="{app>/rec/axisMid}" class="tgSmall tgLabelColor"/>
+								<Text text="{app>/rec/axisEnd}" class="tgSmall tgLabelColor"/>
+							</FlexBox>
+						</VBox>
+					</VBox>
+				</f:content>
+			</f:Card>
+
+			<f:Card class="tgCard">
+				<f:header>
+					<card:Header title="{i18n>specTitle}" subtitle="{i18n>specSubtitle}" iconSrc="sap-icon://bar-chart"/>
+				</f:header>
+				<f:content>
+					<VBox renderType="Bare" class="tgCardBody tgCardBodyTight">
+						<VBox renderType="Bare">
+							<tg:Spectrum path="{app>/rec/specPath}" peakX="{app>/rec/peakX}" ariaLabel="{i18n>specAria}"
+								visible="{app>/rec/hasResult}"/>
+							<VBox renderType="Bare" class="tgPlot tgEmpty tgEmptySpec" visible="{= !${app>/rec/hasResult} }"
+								justifyContent="Center" alignItems="Center">
+								<Text text="{i18n>specEmpty}" textAlign="Center" class="tgLabelColor"/>
+							</VBox>
+							<tg:AxisTicks ticks="{app>/scale/freqTicks}" class="tgSpecAxis"/>
+						</VBox>
+						<Text text="{i18n>specHint}" class="tgSmall tgLabelColor"/>
+					</VBox>
+				</f:content>
+			</f:Card>
+		</VBox>
+
+		<VBox renderType="Bare" class="tgColSide">
+			<f:Card class="tgCard">
+				<f:header>
+					<card:Header title="{i18n>analysisTitle}" subtitle="{app>/rec/analysisSub}" iconSrc="sap-icon://task"/>
+				</f:header>
+				<f:content>
+					<VBox renderType="Bare" class="tgCardBody">
+						<VBox renderType="Bare" class="tgGapSmall">
+							<Label text="{i18n>resFreqLabel}"/>
+							<HBox renderType="Bare" alignItems="Baseline" class="tgBigValueBox">
+								<Text text="{app>/rec/resFreq}" class="tgBigValue tgBigValueRes" wrapping="false"/>
+								<Text text="{app>/rec/resUnit}" class="tgBigUnit tgBigUnitRes" wrapping="false"/>
+							</HBox>
+							<Text text="{app>/rec/resNote}" class="tgLabelColor"/>
+						</VBox>
+						<grid:CSSGrid gridTemplateColumns="repeat(2, minmax(0, 1fr))" gridGap="1rem" class="tgDivider">
+							<VBox renderType="Bare" class="tgGapTiny">
+								<Label text="{i18n>resRmsLabel}" class="tgSmall"/>
+								<Text text="{app>/rec/resRms}" class="tgStrong tgMedium"/>
+							</VBox>
+							<VBox renderType="Bare" class="tgGapTiny">
+								<Label text="{i18n>resPeakLabel}" class="tgSmall"/>
+								<Text text="{app>/rec/resPeak}" class="tgStrong tgMedium"/>
+							</VBox>
+							<VBox renderType="Bare" class="tgGapTiny">
+								<Label text="{i18n>resDurLabel}" class="tgSmall"/>
+								<Text text="{app>/rec/resDur}" class="tgStrong tgMedium"/>
+							</VBox>
+							<VBox renderType="Bare" class="tgGapTiny">
+								<Label text="{app>/rec/resDevLabel}" class="tgSmall" wrapping="true"/>
+								<Text text="{app>/rec/resDev}" class="tgStrong tgMedium"/>
+							</VBox>
+						</grid:CSSGrid>
+						<FlexBox renderType="Bare" wrap="Wrap" alignItems="Center" justifyContent="SpaceBetween" class="tgRowTight">
+							<ObjectStatus text="{app>/rec/tag/text}" state="{app>/rec/tag/state}" inverted="true"/>
+							<Button text="{i18n>useInGenerator}" enabled="{app>/rec/canUse}" press=".onUseFreq"/>
+						</FlexBox>
+					</VBox>
+				</f:content>
+			</f:Card>
+			<MessageStrip type="Error" showIcon="true" text="{app>/rec/error}" visible="{app>/rec/hasError}"/>
+			<MessageStrip type="Information" showIcon="true" text="{i18n>recInfo}"/>
+		</VBox>
+	</FlexBox>
+</mvc:View>

@@ -1,0 +1,22 @@
+{
+  "name": "tonecheck",
+  "version": "0.1.0",
+  "description": "Töne erzeugen, aufnehmen und analysieren – zum Testen von Kopfhörern, Lautsprechern und Übertragungsstrecken.",
+  "private": true,
+  "author": "Tobias Hofmann",
+  "license": "ISC",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/tobiashofmann/tonecheck.git"
+  },
+  "scripts": {
+    "start": "ui5 serve --open index.html",
+    "serve": "ui5 serve",
+    "build": "ui5 build self-contained --all --clean-dest",
+    "lint": "ui5lint"
+  },
+  "devDependencies": {
+    "@ui5/cli": "^4.1.0",
+    "@ui5/linter": "^1"
+  }
+}

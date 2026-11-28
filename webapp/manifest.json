@@ -1,0 +1,59 @@
+{
+	"_version": "2.0.0",
+	"sap.app": {
+		"id": "tonegen",
+		"type": "application",
+		"i18n": {
+			"bundleName": "tonegen.i18n.i18n",
+			"supportedLocales": ["", "de"],
+			"fallbackLocale": ""
+		},
+		"title": "{{appTitle}}",
+		"description": "{{appDescription}}",
+		"applicationVersion": {
+			"version": "0.1.0"
+		}
+	},
+	"sap.ui": {
+		"technology": "UI5",
+		"deviceTypes": {
+			"desktop": true,
+			"tablet": true,
+			"phone": true
+		}
+	},
+	"sap.ui5": {
+		"dependencies": {
+			"minUI5Version": "1.136.0",
+			"libs": {
+				"sap.ui.core": {},
+				"sap.m": {},
+				"sap.f": {},
+				"sap.ui.layout": {}
+			}
+		},
+		"models": {
+			"i18n": {
+				"type": "sap.ui.model.resource.ResourceModel",
+				"settings": {
+					"bundleName": "tonegen.i18n.i18n",
+					"async": true,
+					"supportedLocales": ["", "de"],
+					"fallbackLocale": ""
+				}
+			}
+		},
+		"resources": {
+			"css": [{ "uri": "css/style.css" }]
+		},
+		"rootView": {
+			"viewName": "tonegen.view.App",
+			"type": "XML",
+			"id": "app"
+		},
+		"contentDensities": {
+			"compact": false,
+			"cozy": true
+		}
+	}
+}

@@ -1,0 +1,48 @@
+<core:FragmentDefinition
+	xmlns="sap.m"
+	xmlns:core="sap.ui.core"
+	xmlns:grid="sap.ui.layout.cssgrid">
+	<Dialog id="infoDialog"
+		showHeader="false"
+		contentWidth="32rem"
+		horizontalScrolling="false"
+		ariaLabelledBy="infoTitle"
+		initialFocus="infoClose"
+		class="tgInfoDialog">
+		<content>
+			<VBox renderType="Bare" class="tgInfoBody">
+				<HBox renderType="Bare" alignItems="Center" class="tgInfoHead">
+					<Image src="img/icon.svg" width="3rem" height="3rem" alt="{i18n>infoIconAlt}" decorative="true"/>
+					<VBox renderType="Bare" class="tgGapTiny">
+						<Title id="infoTitle" text="{i18n>appTitle}" level="H2" titleStyle="H4"/>
+						<Text text="{ parts: ['i18n>infoVersion', 'app>/version'], formatter: '.formatMessage' }" class="tgLabelColor"/>
+					</VBox>
+				</HBox>
+				<Text text="{i18n>infoDescription}"/>
+				<grid:CSSGrid gridTemplateColumns="max-content minmax(0, 1fr)" gridRowGap="0.625rem" gridColumnGap="1.25rem"
+					class="tgInfoFacts">
+					<Label text="{i18n>infoAuthorLabel}"/>
+					<Text text="{i18n>infoAuthor}"/>
+					<Label text="{i18n>infoVersionLabel}"/>
+					<Text text="{app>/version}"/>
+					<Label text="{i18n>infoHomepageLabel}"/>
+					<Link text="{i18n>infoHomepage}" href="{i18n>infoHomepageUrl}" target="_blank"/>
+					<Label text="{i18n>infoSourceLabel}"/>
+					<Link text="{i18n>infoSource}" href="{i18n>infoSourceUrl}" target="_blank" wrapping="true"/>
+					<Label text="{i18n>infoLicenseLabel}"/>
+					<Text text="{i18n>infoLicense}"/>
+					<Label text="{i18n>infoCopyrightLabel}"/>
+					<Text text="{i18n>infoCopyright}"/>
+				</grid:CSSGrid>
+				<Text text="{i18n>infoLicenseShort}" class="tgSmall tgLabelColor"/>
+				<Panel headerText="{i18n>infoLicensePanel}" expandable="true" expanded="false" class="tgLicensePanel">
+					<Text text="{i18n>infoLicenseText}" renderWhitespace="true" class="tgMono"/>
+				</Panel>
+				<Text text="{i18n>infoThirdParty}" class="tgSmall tgLabelColor"/>
+			</VBox>
+		</content>
+		<endButton>
+			<Button id="infoClose" text="{i18n>close}" type="Emphasized" press=".onInfoClose"/>
+		</endButton>
+	</Dialog>
+</core:FragmentDefinition>

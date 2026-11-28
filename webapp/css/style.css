@@ -1,0 +1,851 @@
+/* Tone Check – ergänzende Styles zu sap_horizon. Farben ausschließlich über Theming-Parameter. */
+
+:root {
+	--tgMaxWidth: 1280px;
+	--tgPad: 2rem;
+	--tgSliderInset: 1rem; /* Abstand der Reglerschiene zum Rand des sap.m.Slider */
+}
+
+@media (max-width: 599px) {
+	:root {
+		--tgPad: 1rem;
+	}
+}
+
+/* ---------- Kopfbereich ---------- */
+
+.tgHeader {
+	background: var(--sapObjectHeader_Background);
+	padding: 1.5rem max(var(--tgPad), calc((100% - var(--tgMaxWidth)) / 2 + var(--tgPad))) 1rem;
+}
+
+@media (max-width: 599px) {
+	.tgHeader {
+		padding-top: 1rem;
+		padding-bottom: 0.5rem;
+	}
+}
+
+.tgHeaderBar {
+	gap: 1rem;
+}
+
+.tgHeaderTitle {
+	gap: 0.25rem;
+	min-width: 0;
+}
+
+.tgAppTitle.sapMTitle {
+	font-family: var(--sapFontBlackFamily, var(--sapFontFamily));
+	font-weight: 900;
+	font-size: 1.5rem;
+}
+
+@media (max-width: 599px) {
+	.tgAppTitle.sapMTitle {
+		font-size: 1.25rem;
+	}
+}
+
+.tgHeaderActions {
+	gap: 0.5rem;
+	flex-wrap: wrap;
+}
+
+.tgTabs > .sapMITH {
+	padding-left: max(var(--tgPad), calc((100% - var(--tgMaxWidth)) / 2 + var(--tgPad)));
+	padding-right: max(var(--tgPad), calc((100% - var(--tgMaxWidth)) / 2 + var(--tgPad)));
+	box-shadow: var(--sapContent_HeaderShadow);
+}
+
+.tgTabs .sapMITBContainerContent {
+	background: transparent;
+}
+
+/* ---------- Seitenlayout ---------- */
+
+.tgContent {
+	box-sizing: border-box;
+	max-width: var(--tgMaxWidth);
+	margin: 0 auto;
+	padding: var(--tgPad);
+}
+
+.tgColumns {
+	gap: 1rem;
+}
+
+.tgColMain,
+.tgColSide,
+.tgColHalf {
+	min-width: 0;
+	gap: 1rem;
+}
+
+.tgColMain {
+	flex: 999 1 560px;
+}
+
+.tgColSide {
+	flex: 1 1 320px;
+}
+
+.tgColHalf {
+	flex: 1 1 420px;
+}
+
+/* Bei schmalen Fenstern dürfen die Basisbreiten nicht über den Rand ragen. */
+@media (max-width: 599px) {
+	.tgColMain,
+	.tgColSide,
+	.tgColHalf {
+		flex-basis: 100%;
+	}
+}
+
+/* ---------- Karten ---------- */
+
+.tgCard {
+	width: 100%;
+}
+
+.tgCardBody {
+	box-sizing: border-box;
+	padding: 0.5rem 1rem 1.25rem;
+	gap: 1.25rem;
+}
+
+.tgCardBodyTight {
+	gap: 0.75rem;
+}
+
+.tgRow {
+	gap: 1rem;
+}
+
+.tgRowWide {
+	gap: 1rem 1.5rem;
+}
+
+.tgRowTight {
+	gap: 0.25rem 1rem;
+}
+
+.tgGapSmall {
+	gap: 0.5rem;
+}
+
+.tgGapTiny {
+	gap: 0.25rem;
+}
+
+.tgInline {
+	gap: 0.25rem;
+}
+
+.tgGrow {
+	flex: 1 1 16rem;
+	min-width: 0;
+}
+
+.tgDivider {
+	border-top: 1px solid var(--sapGroup_ContentBorderColor, #e5e5e5);
+	padding-top: 1rem;
+}
+
+.tgTopSpace {
+	margin-top: 0.5rem;
+}
+
+.tgMainButton {
+	min-width: 11rem;
+}
+
+/* ---------- Typografie ---------- */
+
+.tgLabelColor.sapMText,
+.tgLabelColor {
+	color: var(--sapContent_LabelColor);
+}
+
+.tgSmall.sapMText,
+.tgSmall.sapMLabel,
+.tgSmall {
+	font-size: var(--sapFontSmallSize, 0.75rem);
+	line-height: 1.4;
+}
+
+.tgStrong.sapMText {
+	font-family: var(--sapFontBoldFamily, var(--sapFontFamily));
+	font-weight: bold;
+	color: var(--sapTextColor);
+}
+
+.tgMedium.sapMText {
+	font-size: var(--sapFontLargeSize, 1rem);
+}
+
+.tgBigValueBox {
+	gap: 0.5rem;
+}
+
+.tgBigValue.sapMText {
+	font-family: var(--sapFontLightFamily, var(--sapFontFamily));
+	font-weight: 300;
+	font-size: 4.5rem;
+	line-height: 1;
+	color: var(--sapTextColor);
+}
+
+.tgBigUnit.sapMText {
+	font-size: 1.5rem;
+	color: var(--sapContent_LabelColor);
+}
+
+.tgBigValueHear.sapMText {
+	font-size: 4rem;
+}
+
+.tgBigValueRes.sapMText {
+	font-size: 3rem;
+}
+
+.tgBigUnitRes.sapMText {
+	font-size: 1.25rem;
+}
+
+@media (max-width: 599px) {
+	.tgBigValue.sapMText {
+		font-size: 3.5rem;
+	}
+
+	.tgBigValueRes.sapMText {
+		font-size: 3rem;
+	}
+}
+
+.tgMono.sapMText {
+	font-family: var(--sapContent_MonospaceFontFamily, monospace);
+	font-size: var(--sapFontSmallSize, 0.75rem);
+	line-height: 1.5;
+}
+
+/* ---------- Grafiken (SVG) ---------- */
+
+.tgPlot {
+	box-sizing: border-box;
+	background: var(--sapBackgroundColor);
+	border-radius: 0.75rem;
+	padding: 0.75rem;
+}
+
+.tgPlotSvg {
+	display: block;
+	width: 100%;
+	overflow: visible;
+}
+
+.tgPlotAxis {
+	stroke: var(--sapList_BorderColor, #d5dadd);
+	stroke-width: 1;
+	vector-effect: non-scaling-stroke;
+}
+
+.tgPlotGrid {
+	stroke: var(--sapGroup_ContentBorderColor, #e5e5e5);
+	stroke-width: 1;
+	stroke-dasharray: 4 6;
+	vector-effect: non-scaling-stroke;
+}
+
+.tgWaveLine {
+	fill: none;
+	stroke: var(--sapContent_IconColor, #556b82);
+	stroke-width: 2.5;
+	stroke-linejoin: round;
+	vector-effect: non-scaling-stroke;
+}
+
+.tgWaveLineActive {
+	stroke: var(--sapChart_OrderedColor_1, #0070f2);
+}
+
+.tgRecEnvelope {
+	fill: color-mix(in srgb, var(--sapChart_OrderedColor_1, #0070f2) 22%, transparent);
+	stroke: var(--sapChart_OrderedColor_1, #0070f2);
+	stroke-width: 1;
+	vector-effect: non-scaling-stroke;
+}
+
+.tgRecLive {
+	fill: none;
+	stroke: var(--sapChart_OrderedColor_1, #0070f2);
+	stroke-width: 2;
+	stroke-linejoin: round;
+	vector-effect: non-scaling-stroke;
+}
+
+.tgSpecArea {
+	fill: color-mix(in srgb, var(--sapChart_OrderedColor_1, #0070f2) 18%, transparent);
+	stroke: var(--sapChart_OrderedColor_1, #0070f2);
+	stroke-width: 1.5;
+	stroke-linejoin: round;
+	vector-effect: non-scaling-stroke;
+}
+
+.tgSpecPeak {
+	stroke: var(--sapCriticalTextColor, #b44f00);
+	stroke-width: 1.5;
+	stroke-dasharray: 5 4;
+	vector-effect: non-scaling-stroke;
+}
+
+.tgEmpty {
+	min-height: calc(160px + 1.5rem);
+	padding: 0.75rem 1rem;
+}
+
+.tgEmptySpec {
+	min-height: calc(180px + 1.5rem);
+}
+
+/* ---------- Frequenzskala ---------- */
+
+.tgFreqBlock {
+	gap: 0.375rem;
+}
+
+.tgScaleInset {
+	margin-left: var(--tgSliderInset);
+	margin-right: var(--tgSliderInset);
+}
+
+.tgFreqSlider.sapMSlider {
+	margin: -0.25rem 0;
+}
+
+.tgBandLegend {
+	position: relative;
+	height: 2.25rem;
+	margin-top: 0.25rem;
+}
+
+.tgBandLegendItem {
+	position: absolute;
+	top: 0;
+	bottom: 0;
+	box-sizing: border-box;
+	border-left: 2px solid var(--sapContent_IconColor, #556b82);
+	border-bottom: 1px solid var(--sapList_BorderColor, #a8b2bd);
+	padding: 0 0 0.25rem 0.25rem;
+	display: flex;
+	align-items: flex-end;
+	overflow: hidden;
+	font-family: var(--sapFontFamily);
+	font-size: var(--sapFontSmallSize, 0.75rem);
+	line-height: 1.15;
+	color: var(--sapContent_LabelColor);
+	hyphens: auto;
+	container-type: inline-size;
+}
+
+/* Zu schmale Bereiche (Smartphone) zeigen nur Strich und Linie; der Name steht im Tooltip. */
+@container (max-width: 2.25rem) {
+	.tgBandLegendItem > span {
+		visibility: hidden;
+	}
+}
+
+.tgAxis {
+	position: relative;
+	height: 1rem;
+	font-family: var(--sapFontFamily);
+	font-size: var(--sapFontSmallSize, 0.75rem);
+	line-height: 1rem;
+	color: var(--sapContent_LabelColor);
+}
+
+.tgAxis > span {
+	position: absolute;
+	top: 0;
+	transform: translateX(-50%);
+	white-space: nowrap;
+}
+
+.tgAxis > span.tgAxisFirst {
+	transform: none;
+}
+
+.tgAxis > span.tgAxisLast {
+	transform: translateX(-100%);
+}
+
+.tgSpecAxis {
+	margin: 0.25rem 0.75rem 0;
+}
+
+.tgDrivers {
+	display: flex;
+	gap: 2px;
+	margin-top: 0.5rem;
+}
+
+.tgDriver {
+	flex: 1 1 0;
+	min-width: 3.25rem;
+	min-height: 2.5rem;
+	box-sizing: border-box;
+	padding: 0.375rem 0.25rem;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	text-align: center;
+	hyphens: auto;
+	font-family: var(--sapFontFamily);
+	font-size: var(--sapFontSmallSize, 0.75rem);
+	line-height: 1.2;
+	border-radius: 0.25rem;
+	background: var(--sapBackgroundColor);
+	color: var(--sapContent_LabelColor);
+	box-shadow: inset 0 0 0 1px var(--sapList_BorderColor, #d5dadd), inset 0 -3px 0 var(--sapList_BorderColor, #d5dadd);
+}
+
+.tgDriverActive {
+	background: var(--sapList_SelectionBackgroundColor, #ebf8ff);
+	color: var(--sapSelectedColor, #0064d9);
+	font-family: var(--sapFontBoldFamily, var(--sapFontFamily));
+	font-weight: bold;
+	box-shadow: inset 0 0 0 1px var(--sapSelectedColor, #0064d9), inset 0 -3px 0 var(--sapSelectedColor, #0064d9);
+}
+
+/* ---------- Feinschritte ---------- */
+
+.tgStepRow {
+	gap: 0.5rem;
+}
+
+.tgHzField {
+	gap: 0.375rem;
+	margin: 0 0.25rem;
+}
+
+/* ---------- Trennfrequenzen ---------- */
+
+.tgXoGrid {
+	flex: 1 1 360px;
+	min-width: 0;
+}
+
+.tgXoField {
+	gap: 0.25rem;
+	min-width: 0;
+}
+
+.tgUnitField {
+	gap: 0.375rem;
+}
+
+.tgUnitField > .sapMInputBase {
+	flex: 1 1 auto;
+	min-width: 0;
+}
+
+/* ---------- Kanalwahl ---------- */
+
+.tgChannels {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 0.5rem;
+}
+
+.tgChannel {
+	min-height: 4rem;
+	padding: 0.5rem 0.25rem;
+	border: 1px solid var(--sapButton_BorderColor, #bcc3ca);
+	border-radius: var(--sapButton_BorderCornerRadius, 0.5rem);
+	background: var(--sapButton_Background, #fff);
+	color: var(--sapTextColor);
+	font-family: var(--sapFontFamily);
+	font-size: var(--sapFontSize, 0.875rem);
+	cursor: pointer;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	gap: 0.375rem;
+}
+
+.tgChannel:hover {
+	background: var(--sapButton_Hover_Background, #eaecee);
+}
+
+.tgChannel:focus-visible {
+	outline: var(--sapContent_FocusWidth, 2px) var(--sapContent_FocusStyle, solid) var(--sapContent_FocusColor, #0032a5);
+	outline-offset: -4px;
+}
+
+.tgChannelOn,
+.tgChannelOn:hover {
+	background: var(--sapList_SelectionBackgroundColor, #ebf8ff);
+	border-color: var(--sapSelectedColor, #0064d9);
+	color: var(--sapSelectedColor, #0064d9);
+	font-family: var(--sapFontBoldFamily, var(--sapFontFamily));
+	font-weight: bold;
+}
+
+.tgChanIcon {
+	display: block;
+	max-width: 100%;
+	--tgSpk: var(--sapContent_IconColor, #556b82);
+}
+
+.tgChannelOn .tgChanIcon {
+	--tgSpk: var(--sapSelectedColor, #0064d9);
+}
+
+.tgSpkOn {
+	fill: var(--tgSpk);
+	stroke: var(--tgSpk);
+	stroke-width: 1.5;
+	stroke-linejoin: round;
+}
+
+.tgSpkOff {
+	fill: none;
+	stroke: var(--sapContent_DisabledTextColor, #c5cdd3);
+	stroke-width: 1.5;
+	stroke-linejoin: round;
+}
+
+.tgSpkWave {
+	fill: none;
+	stroke: var(--tgSpk);
+	stroke-width: 1.5;
+	stroke-linecap: round;
+}
+
+.tgSpkDot {
+	fill: var(--tgSpk);
+}
+
+/* ---------- Subwoofer-Kacheln ---------- */
+
+.tgSubTile.sapMBtn {
+	height: auto;
+	padding: 0;
+}
+
+.tgSubTile .sapMBtnInner {
+	height: 5.5rem;
+	width: 100%;
+	border-radius: 0.75rem;
+	padding: 0 0.25rem;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+}
+
+.tgSubTile .sapMBtnContent {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 0.25rem;
+	line-height: 1;
+	font-family: var(--sapFontLightFamily, var(--sapFontFamily));
+	font-weight: 300;
+	font-size: 1.75rem;
+}
+
+/* Einheit unter der Zahl; der vollständige Wert steht im Tooltip */
+.tgSubTile .sapMBtnContent::after {
+	content: "Hz";
+	font-family: var(--sapFontFamily);
+	font-size: var(--sapFontSmallSize, 0.75rem);
+	font-weight: normal;
+}
+
+@media (max-width: 599px) {
+	.tgSubTile .sapMBtnInner {
+		height: 4.5rem;
+	}
+
+	.tgSubTile .sapMBtnContent {
+		font-size: 1.25rem;
+	}
+}
+
+/* ---------- Fortschritt und Pegel ---------- */
+
+.tgThinBar.sapMPI {
+	margin: 0;
+	min-height: 0;
+	border-radius: 0.375rem;
+}
+
+.tgThinBar.sapMPI .sapMPIBar {
+	border-radius: 0.375rem;
+}
+
+.tgThinBar.sapMPI .sapMPIText {
+	display: none;
+}
+
+.tgHowTo ol {
+	margin: 0;
+	padding-left: 1.25rem;
+	display: flex;
+	flex-direction: column;
+	gap: 0.75rem;
+	line-height: 1.45;
+}
+
+/* ---------- Hörtest ---------- */
+
+.tgStage {
+	background: var(--sapBackgroundColor);
+	border-radius: 0.75rem;
+	padding: 2rem 1rem;
+	gap: 0.5rem;
+	text-align: center;
+}
+
+.tgSteps {
+	display: flex;
+	gap: 4px;
+}
+
+.tgStep {
+	flex: 1;
+	height: 0.375rem;
+	border-radius: 0.1875rem;
+	background: var(--sapList_BorderColor, #d5dadd);
+}
+
+.tgStep-yes {
+	background: var(--sapPositiveElementColor, #30914c);
+}
+
+.tgStep-no {
+	background: var(--sapNegativeElementColor, #f53232);
+}
+
+.tgStep-current {
+	background: var(--sapChart_OrderedColor_1, #0070f2);
+}
+
+.tgHearTable tr[data-current="true"] {
+	background: var(--sapList_SelectionBackgroundColor, #ebf8ff);
+}
+
+/* ---------- Aufnahme ---------- */
+
+.tgSwitchRow {
+	gap: 0.75rem;
+}
+
+/* ---------- Info-Dialog ---------- */
+
+.tgInfoDialog .sapMDialogSection {
+	max-height: 90vh;
+}
+
+.tgInfoBody {
+	box-sizing: border-box;
+	padding: 1.5rem 1.5rem 0.5rem;
+	gap: 1.25rem;
+	line-height: 1.4;
+}
+
+.tgInfoHead {
+	gap: 0.875rem;
+}
+
+.tgInfoFacts {
+	border-top: 1px solid var(--sapGroup_ContentBorderColor, #e5e5e5);
+	border-bottom: 1px solid var(--sapGroup_ContentBorderColor, #e5e5e5);
+	padding: 1rem 0;
+}
+
+.tgInfoFacts .sapMLnk {
+	overflow-wrap: anywhere;
+}
+
+.tgLicensePanel .sapMPanelContent {
+	padding: 0.75rem 0;
+}
+
+/* Vier Wellenformen passen auch in die schmale Seitenspalte (ca. 290 px) */
+.tgDenseSeg .sapMSegBBtn {
+	box-sizing: border-box;
+	padding-left: 2px;
+	padding-right: 2px;
+}
+
+.tgDenseSeg.sapMSegB .sapMSegBBtn .sapMSegBBtnInner {
+	padding-left: 2px;
+	padding-right: 2px;
+	font-size: 0.8125rem;
+}
+
+.tgUnitField > .sapMText {
+	flex: none;
+}
+
+/* Karteninhalt immer über die volle Kartenbreite */
+.tgCard .sapFCardContent > * {
+	flex: 1 1 auto;
+	min-width: 0;
+}
+
+/* Schmale Balken ohne Status-Symbol und Endpunkte */
+.tgThinBar.sapMPI::before,
+.tgThinBar.sapMPI::after,
+.tgThinBar .sapMPIBar::before,
+.tgThinBar .sapMPIBar::after,
+.tgThinBar .sapMPIBarRemaining::before,
+.tgThinBar .sapMPIBarRemaining::after {
+	display: none;
+}
+
+.tgThinBar.sapMPI {
+	padding: 0;
+}
+
+/* Feinschritte auf dem Smartphone: 3 Spalten, Eingabefeld über die ganze Breite */
+@media (max-width: 599px) {
+	.tgStepRow {
+		display: grid;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+	}
+
+	.tgStepRow > .sapMBtn .sapMBtnInner {
+		width: 100%;
+	}
+
+	.tgStepRow > .tgHzField {
+		grid-column: 1 / -1;
+		margin: 0;
+	}
+
+	.tgStepRow > .tgHzField > .sapMInputBase {
+		flex: 1 1 auto;
+	}
+}
+
+.tgDurBox {
+	flex: 0 1 22rem;
+	min-width: 0;
+}
+
+.tgSpanAll {
+	grid-column: 1 / -1;
+}
+
+/* Smartphone: alle vier Tabs passen ab 360 px ohne Überlauf in die Leiste */
+@media (max-width: 599px) {
+	.tgTabs > .sapMITH {
+		padding-left: 0.5rem;
+		padding-right: 0.5rem;
+	}
+
+	.tgTabs > .sapMITH .sapMITBFilter {
+		margin-left: 0.375rem;
+		margin-right: 0.375rem;
+	}
+}
+
+@media (max-width: 380px) {
+	.tgDenseSeg.sapMSegB .sapMSegBBtn .sapMSegBBtnInner {
+		padding-left: 0;
+		padding-right: 0;
+		font-size: var(--sapFontSmallSize, 0.75rem);
+	}
+}
+
+/* ---------- Hörtest: Vergleich mit Altersgruppen ---------- */
+
+.tgAgeScale {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+	display: grid;
+	grid-template-columns: repeat(7, minmax(0, 1fr));
+	gap: 2px;
+}
+
+.tgAge {
+	box-sizing: border-box;
+	min-height: 4.5rem;
+	padding: 0.5rem 0.25rem;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	gap: 0.25rem;
+	text-align: center;
+	border-radius: 0.25rem;
+	background: var(--sapBackgroundColor);
+	color: var(--sapContent_LabelColor);
+	box-shadow: inset 0 0 0 1px var(--sapList_BorderColor, #d5dadd), inset 0 -3px 0 var(--sapList_BorderColor, #d5dadd);
+	font-family: var(--sapFontFamily);
+}
+
+.tgAgeLabel {
+	font-size: var(--sapFontSize, 0.875rem);
+	color: var(--sapTextColor);
+	white-space: nowrap;
+}
+
+.tgAgeFreq {
+	font-size: var(--sapFontSmallSize, 0.75rem);
+	white-space: nowrap;
+}
+
+.tgAgeMark {
+	min-height: 1rem;
+	font-size: var(--sapFontSmallSize, 0.75rem);
+	line-height: 1rem;
+}
+
+.tgAgeActive {
+	background: var(--sapList_SelectionBackgroundColor, #ebf8ff);
+	color: var(--sapSelectedColor, #0064d9);
+	box-shadow: inset 0 0 0 1px var(--sapSelectedColor, #0064d9), inset 0 -3px 0 var(--sapSelectedColor, #0064d9);
+}
+
+.tgAgeActive .tgAgeLabel,
+.tgAgeActive .tgAgeMark {
+	color: var(--sapSelectedColor, #0064d9);
+	font-family: var(--sapFontBoldFamily, var(--sapFontFamily));
+	font-weight: bold;
+}
+
+/* Smartphone: Skala als Liste, oben jung (hohe Frequenz), unten alt */
+@media (max-width: 599px) {
+	.tgAgeScale {
+		display: flex;
+		flex-direction: column-reverse;
+	}
+
+	.tgAge {
+		min-height: 2.75rem;
+		flex-direction: row;
+		justify-content: flex-start;
+		gap: 0.75rem;
+		padding: 0.5rem 0.75rem;
+		text-align: left;
+	}
+
+	.tgAgeLabel {
+		flex: 0 0 4.5rem;
+	}
+
+	.tgAgeFreq {
+		flex: 1 1 auto;
+	}
+
+	.tgAgeMark {
+		min-height: 0;
+	}
+}
