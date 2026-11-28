@@ -267,7 +267,7 @@ In eigene Klassen auslagern, z. B. `model/AudioEngine.ts` und `model/Analyzer.ts
 │  ├─ manifest.json           # applicationVersion 0.1.0, i18n, rootView
 │  ├─ Component.ts
 │  ├─ view/App.view.xml       # Kopfbereich + IconTabBar
-│  ├─ view/Generator.view.xml, Subwoofer.view.xml, Hoertest.view.xml, Aufnahme.view.xml
+│  ├─ view/Generator.view.xml, Subwoofer.view.xml, HearingTest.view.xml, Recording.view.xml
 │  ├─ view/InfoDialog.fragment.xml
 │  ├─ controller/…
 │  ├─ control/                # eigene Controls: WavePreview, BandLegend, DriverBands,

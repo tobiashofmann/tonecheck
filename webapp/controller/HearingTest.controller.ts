@@ -1,5 +1,5 @@
 /**
- * Controller des Tabs „Hörtest“.
+ * Controller of the “Hearing test” tab.
  *
  * @packageDocumentation
  */
@@ -9,35 +9,35 @@ import type { SegmentedButton$SelectionChangeEvent } from "sap/m/SegmentedButton
 import type { Ear } from "../model/AppState";
 
 /**
- * Controller des Tabs „Hörtest“: Testfrequenzen je Ohr abspielen und bewerten.
+ * Controller of the “Hearing test” tab: plays test frequencies per ear and records the ratings.
  *
  * @namespace de.itsfullofstars.tonecheck.controller
  */
-export default class Hoertest extends BaseController {
+export default class HearingTest extends BaseController {
 	/**
-	 * Ohr wählen; der Test beginnt für dieses Ohr von vorn.
+	 * Selects the ear; the test restarts for this ear.
 	 *
-	 * @param event - selectionChange-Event; Schlüssel `L` oder `R`
+	 * @param event - selectionChange event; key `L` or `R`
 	 */
 	onEar(event: SegmentedButton$SelectionChangeEvent): void {
 		this.state().setEar(this.selectedKey(event) as Ear);
 	}
 
-	/** Spielt die aktuelle Testfrequenz ab oder stoppt sie. */
+	/** Plays or stops the current test frequency. */
 	onPlay(): void {
 		this.state().toggleHear();
 	}
 
 	/**
-	 * Bewertet die aktuelle Testfrequenz und geht zur nächsten.
+	 * Rates the current test frequency and moves to the next one.
 	 *
-	 * @param heard - `true` = gehört, `false` = nicht gehört
+	 * @param heard - `true` = heard, `false` = not heard
 	 */
 	onMark(heard: boolean): void {
 		this.state().markHeard(heard);
 	}
 
-	/** Setzt den Hörtest für beide Ohren zurück. */
+	/** Resets the hearing test for both ears. */
 	onReset(): void {
 		this.state().resetHear();
 	}

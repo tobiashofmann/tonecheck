@@ -10,23 +10,23 @@ import type RenderManager from "sap/ui/core/RenderManager";
 import encodeXML from "sap/base/security/encodeXML";
 
 /**
- * Vorschau der Wellenform im Generator. Die Zahl der Perioden steigt mit der Frequenz (1,5 bis 8),
- * die Amplitude folgt der Lautstärke.
+ * Waveform preview in the generator. The number of periods grows with the frequency (1.5 to 8),
+ * the amplitude follows the volume.
  *
  * @namespace de.itsfullofstars.tonecheck.control
  */
 export default class WavePreview extends Control {
 	/**
-	 * Erzeugt das Control, wahlweise nur mit ID oder nur mit Settings.
+	 * Creates the control, either with an ID only or with settings only.
 	 *
-	 * @param id - ID des Controls oder die Settings (`$WavePreviewSettings`); ohne ID vergibt UI5 eine
+	 * @param id - ID of the control, or the settings (`$WavePreviewSettings`); without an ID, UI5 generates one
 	 */
 	constructor(id?: string | $WavePreviewSettings);
 	/**
-	 * Erzeugt das Control.
+	 * Creates the control.
 	 *
-	 * @param id - ID des Controls
-	 * @param settings - Anfangswerte der Eigenschaften (`$WavePreviewSettings`, Typen in `WavePreview.gen.d.ts`)
+	 * @param id - ID of the control
+	 * @param settings - initial property values (`$WavePreviewSettings`, types in `WavePreview.gen.d.ts`)
 	 */
 	constructor(id?: string, settings?: $WavePreviewSettings);
 	constructor(id?: string, settings?: $WavePreviewSettings) {
@@ -34,8 +34,8 @@ export default class WavePreview extends Control {
 	}
 
 	/**
-	 * Control-Metadaten: Eigenschaften, Assoziationen und Events. Getter und Setter erzeugt UI5 daraus
-	 * (Typen in `WavePreview.gen.d.ts`).
+	 * Control metadata: properties, associations and events. UI5 generates getters and setters
+	 * from it (types in `WavePreview.gen.d.ts`).
 	 */
 	static readonly metadata: MetadataOptions = {
 		properties: {
@@ -47,14 +47,14 @@ export default class WavePreview extends Control {
 		}
 	};
 
-	/** Renderer (apiVersion 2, DOM-Patching). */
+	/** Renderer (apiVersion 2, DOM patching). */
 	static renderer = {
 		apiVersion: 2,
 		/**
-		 * Schreibt das HTML des Controls.
+		 * Writes the HTML of the control.
 		 *
 		 * @param rm - RenderManager
-		 * @param ctrl - das zu rendernde Control
+		 * @param ctrl - the control to render
 		 */
 		render(rm: RenderManager, ctrl: WavePreview): void {
 			rm.openStart("div", ctrl);
@@ -66,12 +66,12 @@ export default class WavePreview extends Control {
 	};
 
 	/**
-	 * Berechnet den SVG-Pfad der Vorschau (viewBox 600 × 160, Mittellinie bei 80).
+	 * Computes the SVG path of the preview (viewBox 600 × 160, center line at 80).
 	 *
-	 * @param f - Frequenz in Hz (bestimmt die Zahl der Perioden)
-	 * @param wave - Wellenform: `sine`, `square`, `sawtooth` oder `triangle`
-	 * @param vol - Lautstärke 0–100 (bestimmt die Amplitude)
-	 * @returns Pfad-Daten für das Attribut `d`
+	 * @param f - frequency in Hz (determines the number of periods)
+	 * @param wave - waveform: `sine`, `square`, `sawtooth` or `triangle`
+	 * @param vol - volume 0–100 (determines the amplitude)
+	 * @returns path data for the `d` attribute
 	 */
 	static path(f: number, wave: string, vol: number): string {
 		const cycles = 1.5 + 6.5 * (Math.log(Math.max(20, f) / 20) / Math.log(1000));
@@ -97,10 +97,10 @@ export default class WavePreview extends Control {
 	}
 
 	/**
-	 * Erzeugt das vollständige SVG der Vorschau.
+	 * Creates the complete SVG of the preview.
 	 *
-	 * @param ctrl - Control, dessen Eigenschaften gezeichnet werden
-	 * @returns SVG-Markup
+	 * @param ctrl - control whose properties are drawn
+	 * @returns SVG markup
 	 */
 	static svg(ctrl: WavePreview): string {
 		const d = WavePreview.path(ctrl.getFrequency(), ctrl.getWave(), ctrl.getVolume());

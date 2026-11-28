@@ -1,13 +1,13 @@
 /**
- * Zahl- und Einheitenformate in der Sprache der Oberfläche (ohne UI5-Abhängigkeit).
+ * Number and unit formats in the UI language (no UI5 dependency).
  *
  * @packageDocumentation
  */
 
-/** Typografisches Minuszeichen (U+2212). */
+/** Typographic minus sign (U+2212). */
 const MINUS = "−";
 
-/** Sprachabhängige Einstellungen, gesetzt über {@link formatter.configure}. */
+/** Language-dependent settings, set via {@link formatter.configure}. */
 const cfg = {
 	locale: "en",
 	noteNames: ["C", "C♯", "D", "D♯", "E", "F", "F♯", "G", "G♯", "A", "A♯", "B"],
@@ -15,46 +15,46 @@ const cfg = {
 	group: ","
 };
 
-/** Einstellungen für {@link formatter.configure}; fehlende Felder bleiben unverändert. */
+/** Settings for {@link formatter.configure}; missing fields stay unchanged. */
 export interface FormatterConfig {
-	/** BCP-47-Sprachcode, z. B. `de` oder `pt-BR` */
+	/** BCP 47 language tag, e.g. `de` or `pt-BR` */
 	locale?: string;
-	/** zwölf Notennamen ab C */
+	/** Twelve note names starting at C */
 	noteNames?: string[];
-	/** Einheit der Tonhöhenabweichung, z. B. "Cent" */
+	/** Unit of the pitch deviation, e.g. “cents” */
 	cent?: string;
 }
 
-/** Frequenz getrennt nach Wert und Einheit. */
+/** Frequency split into value and unit. */
 export interface HzParts {
-	/** formatierter Zahlenwert */
+	/** Formatted value */
 	value: string;
-	/** Einheit */
+	/** Unit */
 	unit: "Hz" | "kHz";
 }
 
-/** Ton zu einer Frequenz. */
+/** Note of a frequency. */
 export interface Note {
-	/** Notenname mit Oktave, z. B. „A4“ */
+	/** Note name with octave, e.g. “A4” */
 	name: string;
-	/** Abweichung, z. B. „+3 Cent“ */
+	/** Deviation, e.g. “+3 cents” */
 	cents: string;
 }
 
 /**
- * Zahl- und Einheitenformate in der Sprache der Oberfläche, mit typografischem Minus.
- * Bewusst ohne Abhängigkeit zu UI5; die Sprache kommt über {@link formatter.configure}.
+ * Number and unit formats in the UI language, with a typographic minus.
+ * Deliberately without UI5 dependencies; the language is set via {@link formatter.configure}.
  */
 const formatter = {
-	/** Untere Grenze des Frequenzbereichs in Hz. */
+	/** Lower limit of the frequency range in Hz. */
 	MIN_HZ: 20,
-	/** Obere Grenze des Frequenzbereichs in Hz. */
+	/** Upper limit of the frequency range in Hz. */
 	MAX_HZ: 20000,
 
 	/**
-	 * Stellt Sprache, Notennamen und Cent-Einheit ein.
+	 * Sets language, note names and cent unit.
 	 *
-	 * @param c - neue Einstellungen
+	 * @param c - new settings
 	 */
 	configure(c: FormatterConfig): void {
 		if (c.locale) {
@@ -71,22 +71,22 @@ const formatter = {
 	},
 
 	/**
-	 * Formatiert eine Zahl in der eingestellten Sprache, mit typografischem Minus.
+	 * Formats a number in the configured language, with a typographic minus.
 	 *
-	 * @param v - Zahl
-	 * @param opts - Optionen von `Intl.NumberFormat`, z. B. Nachkommastellen
-	 * @returns formatierte Zahl
+	 * @param v - number
+	 * @param opts - options of `Intl.NumberFormat`, e.g. fraction digits
+	 * @returns formatted number
 	 */
 	num(v: number, opts?: Intl.NumberFormatOptions): string {
 		return v.toLocaleString(cfg.locale, opts).replace("-", MINUS);
 	},
 
 	/**
-	 * Formatiert eine Zahl immer mit Vorzeichen (+ oder −).
+	 * Formats a number always with a sign (+ or −).
 	 *
-	 * @param v - Zahl
-	 * @param opts - Optionen von `Intl.NumberFormat`
-	 * @returns formatierte Zahl mit Vorzeichen
+	 * @param v - number
+	 * @param opts - options of `Intl.NumberFormat`
+	 * @returns formatted number with sign
 	 */
 	signed(v: number, opts?: Intl.NumberFormatOptions): string {
 		const s = formatter.num(Math.abs(v), opts);
@@ -94,10 +94,10 @@ const formatter = {
 	},
 
 	/**
-	 * Frequenz mit Einheit, z. B. 440 → „440 Hz“, 1500 → „1,5 kHz“.
+	 * Frequency with unit, e.g. 440 → “440 Hz”, 1500 → “1.5 kHz” (in English).
 	 *
-	 * @param f - Frequenz in Hz
-	 * @returns formatierte Frequenz
+	 * @param f - frequency in Hz
+	 * @returns formatted frequency
 	 */
 	hz(f: number): string {
 		const p = formatter.hzParts(f);
@@ -105,11 +105,11 @@ const formatter = {
 	},
 
 	/**
-	 * Frequenz getrennt nach Wert und Einheit, z. B. für die große Anzeige.
+	 * Frequency split into value and unit, e.g. for the large display.
 	 *
-	 * @param f - Frequenz in Hz
-	 * @param kHzDigits - Nachkommastellen in kHz (Standard 2)
-	 * @returns Wert und Einheit
+	 * @param f - frequency in Hz
+	 * @param kHzDigits - fraction digits in kHz (default 2)
+	 * @returns value and unit
 	 */
 	hzParts(f: number, kHzDigits?: number): HzParts {
 		if (f >= 1000) {
@@ -119,10 +119,10 @@ const formatter = {
 	},
 
 	/**
-	 * Begrenzt auf 20 Hz – 20 kHz und rundet: unter 100 Hz auf 0,1 Hz, darüber auf ganze Hz.
+	 * Limits to 20 Hz – 20 kHz and rounds: below 100 Hz to 0.1 Hz, above to whole Hz.
 	 *
-	 * @param f - Frequenz in Hz
-	 * @returns begrenzte und gerundete Frequenz
+	 * @param f - frequency in Hz
+	 * @returns limited and rounded frequency
 	 */
 	clampFreq(f: number): number {
 		f = Math.min(formatter.MAX_HZ, Math.max(formatter.MIN_HZ, f));
@@ -130,10 +130,10 @@ const formatter = {
 	},
 
 	/**
-	 * Liest eine Dezimalzahl; Komma und Punkt gelten als Dezimaltrennzeichen.
+	 * Parses a decimal number; both comma and period are accepted as decimal separator.
 	 *
-	 * @param s - Eingabe
-	 * @returns Zahl, oder `NaN` bei ungültigem Text
+	 * @param s - input
+	 * @returns number, or `NaN` for invalid text
 	 */
 	parseDecimal(s: unknown): number {
 		const t = String(s == null ? "" : s).trim().replace(/\s/g, "").replace(",", ".");
@@ -141,11 +141,11 @@ const formatter = {
 	},
 
 	/**
-	 * Liest eine Ganzzahl; das Tausendertrennzeichen der Sprache und Leerzeichen sind erlaubt
-	 * („19.999“, „19,999“, „19 999“).
+	 * Parses an integer; the language’s grouping separator and spaces are allowed
+	 * (“19.999”, “19,999”, “19 999”).
 	 *
-	 * @param s - Eingabe
-	 * @returns Zahl, oder `NaN` bei ungültigem Text
+	 * @param s - input
+	 * @returns number, or `NaN` for invalid text
 	 */
 	parseInteger(s: unknown): number {
 		let t = String(s == null ? "" : s).replace(/[\s\u00a0\u202f]/g, "");
@@ -156,10 +156,10 @@ const formatter = {
 	},
 
 	/**
-	 * Ton zu einer Frequenz, mit Notennamen der Sprache und wissenschaftlicher Oktavzählung (A4 = 440 Hz).
+	 * Note of a frequency, with note names of the language and scientific octave numbering (A4 = 440 Hz).
 	 *
-	 * @param f - Frequenz in Hz
-	 * @returns Notenname mit Oktave und Abweichung in Cent
+	 * @param f - frequency in Hz
+	 * @returns note name with octave and deviation in cents
 	 */
 	note(f: number): Note {
 		const n = 12 * Math.log2(f / 440) + 69;
@@ -172,10 +172,10 @@ const formatter = {
 	},
 
 	/**
-	 * Wellenlänge in Luft (343 m/s); unter 1 m in cm.
+	 * Wavelength in air (343 m/s); below 1 m in cm.
 	 *
-	 * @param f - Frequenz in Hz
-	 * @returns formatierte Wellenlänge
+	 * @param f - frequency in Hz
+	 * @returns formatted wavelength
 	 */
 	wavelength(f: number): string {
 		const l = 343 / f;
@@ -185,10 +185,10 @@ const formatter = {
 	},
 
 	/**
-	 * Pegel in dBFS mit einer Nachkommastelle; ab −99 dB „−∞ dBFS“.
+	 * Level in dBFS with one fraction digit; from −99 dB “−∞ dBFS”.
 	 *
-	 * @param v - Pegel in dBFS
-	 * @returns formatierter Pegel
+	 * @param v - level in dBFS
+	 * @returns formatted level
 	 */
 	db(v: number): string {
 		if (v <= -99) {
@@ -198,10 +198,10 @@ const formatter = {
 	},
 
 	/**
-	 * Dauer: „5 s“, „1,2 s“, ab 60 s „1:05 min“.
+	 * Duration: “5 s”, “1.2 s”, from 60 s “1:05 min”.
 	 *
-	 * @param v - Dauer in Sekunden
-	 * @returns formatierte Dauer
+	 * @param v - duration in seconds
+	 * @returns formatted duration
 	 */
 	seconds(v: number): string {
 		if (v >= 60) {
@@ -211,20 +211,20 @@ const formatter = {
 	},
 
 	/**
-	 * Position auf der logarithmischen Achse 20 Hz – 20 kHz.
+	 * Position on the logarithmic axis 20 Hz – 20 kHz.
 	 *
-	 * @param f - Frequenz in Hz
-	 * @returns Position 0…1
+	 * @param f - frequency in Hz
+	 * @returns position 0…1
 	 */
 	logPos(f: number): number {
 		return Math.log(f / 20) / Math.log(1000);
 	},
 
 	/**
-	 * Umkehrung von {@link formatter.logPos}.
+	 * Inverse of {@link formatter.logPos}.
 	 *
-	 * @param p - Position 0…1
-	 * @returns Frequenz in Hz
+	 * @param p - position 0…1
+	 * @returns frequency in Hz
 	 */
 	logFreq(p: number): number {
 		return 20 * Math.pow(1000, p);

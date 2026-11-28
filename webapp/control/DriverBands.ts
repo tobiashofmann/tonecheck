@@ -8,7 +8,7 @@ import Control from "sap/ui/core/Control";
 import type { MetadataOptions } from "sap/ui/core/Element";
 import type RenderManager from "sap/ui/core/RenderManager";
 
-/** Ein Feld: der zuständige Lautsprecher für einen Frequenzbereich. */
+/** A field: the driver responsible for a frequency range. */
 export interface DriverBand {
 	label: string;
 	title: string;
@@ -17,25 +17,25 @@ export interface DriverBand {
 }
 
 /**
- * Grobe Felder unter der Frequenzskala (HiFi-Subwoofer, Bass, Mitteltöner, Hochtöner).
- * Breite logarithmisch; das Feld der aktuellen Frequenz ist hervorgehoben.
+ * Coarse fields below the frequency scale (hi-fi subwoofer, bass, midrange, tweeter).
+ * Width is logarithmic; the field of the current frequency is highlighted.
  *
- * Eigenschaft `bands`: Liste von {@link DriverBand}.
+ * Property `bands`: list of {@link DriverBand}.
  *
  * @namespace de.itsfullofstars.tonecheck.control
  */
 export default class DriverBands extends Control {
 	/**
-	 * Erzeugt das Control, wahlweise nur mit ID oder nur mit Settings.
+	 * Creates the control, either with an ID only or with settings only.
 	 *
-	 * @param id - ID des Controls oder die Settings (`$DriverBandsSettings`); ohne ID vergibt UI5 eine
+	 * @param id - ID of the control, or the settings (`$DriverBandsSettings`); without an ID, UI5 generates one
 	 */
 	constructor(id?: string | $DriverBandsSettings);
 	/**
-	 * Erzeugt das Control.
+	 * Creates the control.
 	 *
-	 * @param id - ID des Controls
-	 * @param settings - Anfangswerte der Eigenschaften (`$DriverBandsSettings`, Typen in `DriverBands.gen.d.ts`)
+	 * @param id - ID of the control
+	 * @param settings - initial property values (`$DriverBandsSettings`, types in `DriverBands.gen.d.ts`)
 	 */
 	constructor(id?: string, settings?: $DriverBandsSettings);
 	constructor(id?: string, settings?: $DriverBandsSettings) {
@@ -43,8 +43,8 @@ export default class DriverBands extends Control {
 	}
 
 	/**
-	 * Control-Metadaten: Eigenschaften, Assoziationen und Events. Getter und Setter erzeugt UI5 daraus
-	 * (Typen in `DriverBands.gen.d.ts`).
+	 * Control metadata: properties, associations and events. UI5 generates getters and setters
+	 * from it (types in `DriverBands.gen.d.ts`).
 	 */
 	static readonly metadata: MetadataOptions = {
 		properties: {
@@ -54,14 +54,14 @@ export default class DriverBands extends Control {
 		}
 	};
 
-	/** Renderer (apiVersion 2, DOM-Patching). */
+	/** Renderer (apiVersion 2, DOM patching). */
 	static renderer = {
 		apiVersion: 2,
 		/**
-		 * Schreibt das HTML des Controls.
+		 * Writes the HTML of the control.
 		 *
 		 * @param rm - RenderManager
-		 * @param ctrl - das zu rendernde Control
+		 * @param ctrl - the control to render
 		 */
 		render(rm: RenderManager, ctrl: DriverBands): void {
 			rm.openStart("div", ctrl);

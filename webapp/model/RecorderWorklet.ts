@@ -1,27 +1,27 @@
 /*
- * AudioWorklet für die Aufnahme. Läuft im AudioWorkletGlobalScope,
- * daher kein sap.ui.define und keine import/export-Anweisungen (sonst würde
- * der Transpiler das Modul in sap.ui.define einpacken).
- * Schickt Blöcke zu 4096 Samples (Mono) an den Hauptthread.
- * Typprüfung separat über tsconfig.worklet.json (Typen aus @types/audioworklet).
+ * AudioWorklet for recording. Runs in the AudioWorkletGlobalScope,
+ * so no sap.ui.define and no import/export statements (otherwise the
+ * transpiler would wrap the module in sap.ui.define).
+ * Sends blocks of 4096 samples (mono) to the main thread.
+ * Type-checked separately via tsconfig.worklet.json (types from @types/audioworklet).
  */
 
 /**
- * AudioWorkletProcessor der Aufnahme: sammelt die Samples des ersten Kanals und schickt sie in
- * Blöcken zu 4096 Samples an den Hauptthread. Die Nachricht `stop` schickt den angefangenen Block und beendet
- * den Prozessor.
+ * AudioWorkletProcessor of the recording: collects the samples of the first channel and sends them
+ * to the main thread in blocks of 4096 samples. The message `stop` sends the partial block and ends
+ * the processor.
  */
 class TgRecorderProcessor extends AudioWorkletProcessor {
-	/** Blockgröße in Samples. */
+	/** Block size in samples. */
 	private readonly _size = 4096;
-	/** aktueller Block. */
+	/** Current block. */
 	private _buf = new Float32Array(this._size);
-	/** Zahl der Samples im aktuellen Block. */
+	/** Number of samples in the current block. */
 	private _n = 0;
-	/** `false` nach `stop`; danach beendet sich der Prozessor. */
+	/** `false` after `stop`; the processor then ends. */
 	private _alive = true;
 
-	/** Erzeugt den Prozessor und wartet auf die Nachricht `stop`. */
+	/** Creates the processor and waits for the message `stop`. */
 	constructor() {
 		super();
 		this.port.onmessage = (e: MessageEvent) => {
@@ -35,10 +35,10 @@ class TgRecorderProcessor extends AudioWorkletProcessor {
 	}
 
 	/**
-	 * Wird je Render-Quantum (128 Samples) aufgerufen und sammelt die Samples.
+	 * Called for each render quantum (128 samples); collects the samples.
 	 *
-	 * @param inputs - Eingänge, je Eingang die Kanäle
-	 * @returns `true`, solange der Prozessor weiterlaufen soll
+	 * @param inputs - inputs, per input the channels
+	 * @returns `true` as long as the processor should keep running
 	 */
 	process(inputs: Float32Array[][]): boolean {
 		const ch = inputs[0] && inputs[0][0];
@@ -60,5 +60,5 @@ class TgRecorderProcessor extends AudioWorkletProcessor {
 	}
 }
 
-/** Registriert den Prozessor unter dem Namen, den die AudioEngine verwendet. */
+/** Registers the processor under the name used by the AudioEngine. */
 registerProcessor("tg-recorder", TgRecorderProcessor);

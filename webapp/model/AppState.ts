@@ -1,5 +1,5 @@
 /**
- * Zentraler Zustand der App und Ableitung des Modells „app“.
+ * Central state of the app and derivation of the model “app”.
  *
  * @packageDocumentation
  */
@@ -15,149 +15,149 @@ import CrossoverStore from "./CrossoverStore";
 import type { Crossover, Ways, XoKey } from "./CrossoverStore";
 import fmt from "./formatter";
 
-/** Wellenform des Generators. */
+/** Waveform of the generator. */
 export type Wave = "sine" | "square" | "sawtooth" | "triangle";
-/** Kanal des Generators: links, beide (Mitte), rechts. */
+/** Channel of the generator: left, both (center), right. */
 export type Channel = "L" | "B" | "R";
-/** Ohr im Hörtest. */
+/** Ear in the hearing test. */
 export type Ear = "L" | "R";
-/** Wer gerade einen Ton spielt: Generator, Subwoofer-Einzelton, Gleitton, Hörtest oder Testton der Aufnahme. */
+/** Who is currently playing a tone: generator, subwoofer single tone, sweep, hearing test or recording test tone. */
 export type ToneSource = "gen" | "sub" | "sweep" | "hear" | "rec";
-/** Phase der Aufnahme: bereit, Mikrofon-Freigabe läuft, Aufnahme läuft, Ergebnis da. */
+/** Phase of the recording: ready, waiting for microphone access, recording, result available. */
 export type RecState = "idle" | "pending" | "rec" | "done";
-/** Frequenzschritt: eine Oktave, 10 Hz oder 1 Hz nach unten oder oben. */
+/** Frequency step: one octave, 10 Hz or 1 Hz down or up. */
 export type StepKind = "-oct" | "+oct" | "-10" | "+10" | "-1" | "+1";
-/** Zustand für Farben von Status-Anzeigen (entspricht `sap.ui.core.ValueState`). */
+/** State for status colors (corresponds to `sap.ui.core.ValueState`). */
 type ValueState = "None" | "Information" | "Success" | "Warning" | "Error";
-/** Übersetzungsfunktion: i18n-Schlüssel und Platzhalter-Werte zu Text. */
+/** Translation function: i18n key and placeholder values to text. */
 type Translate = (key: string, args?: unknown[]) => string;
 
-/** Rohzustand der App; alles Angezeigte wird daraus in {@link AppState.update} abgeleitet. */
+/** Raw state of the app; everything displayed is derived from it in {@link AppState.update}. */
 interface State {
-	/** Smartphone-Darstellung (Breite unter 600 px) */
+	/** Phone layout (width below 600 px) */
 	phone: boolean;
-	/** Version aus manifest.json */
+	/** Version from manifest.json */
 	version: string;
-	/** gewählter Tab: `gen`, `sub`, `hear` oder `rec` */
+	/** Selected tab: `gen`, `sub`, `hear` or `rec` */
 	tab: string;
 
-	/** Generator: Frequenz in Hz */
+	/** Generator: frequency in Hz */
 	freq: number;
-	/** Generator: Text im Hz-Feld, solange er vom formatierten Wert abweicht */
+	/** Generator: text in the Hz field while it differs from the formatted value */
 	draft: string | null;
-	/** Generator: Wellenform */
+	/** Generator: waveform */
 	wave: Wave;
-	/** Lautstärke 0–100 */
+	/** Volume 0–100 */
 	vol: number;
-	/** Generator: Kanal */
+	/** Generator: channel */
 	chan: Channel;
-	/** sanft ein- und ausblenden */
+	/** Smooth fade-in and fade-out */
 	fade: boolean;
-	/** Bauart der Lautsprecher */
+	/** Speaker design */
 	ways: Ways;
-	/** gültige Trennfrequenzen */
+	/** Valid crossover frequencies */
 	xo: Crossover;
-	/** Eingaben der Trennfrequenzen, auch ungültige */
+	/** Entered crossover frequencies, including invalid ones */
 	xoDraft: Partial<Record<XoKey, string>>;
 
-	/** Quelle des laufenden Tons, `null` = Stille */
+	/** Source of the running tone, `null` = silence */
 	playing: ToneSource | null;
-	/** Frequenz des laufenden Einzeltons im Subwoofer-Test */
+	/** Frequency of the running single tone in the subwoofer test */
 	subFreq: number | null;
-	/** Fortschritt des Gleittons in Prozent */
+	/** Sweep progress in percent */
 	sweepPct: number;
-	/** aktuelle Frequenz des Gleittons */
+	/** Current frequency of the sweep */
 	sweepHz: number | null;
 
-	/** Hörtest: gewähltes Ohr */
+	/** Hearing test: selected ear */
 	ear: Ear;
-	/** Hörtest: Index der aktuellen Testfrequenz in `HEAR` */
+	/** Hearing test: index of the current test frequency in `HEAR` */
 	hearIdx: number;
-	/** Hörtest: Bewertungen, Schlüssel z. B. `L-1000`, Wert = gehört */
+	/** Hearing test: ratings, key e.g. `L-1000`, value = heard */
 	results: Record<string, boolean>;
 
-	/** Aufnahme: Phase */
+	/** Recording: phase */
 	recState: RecState;
-	/** Aufnahme: Dauer in Sekunden, 0 = unbegrenzt */
+	/** Recording: duration in seconds, 0 = unlimited */
 	recDur: number;
-	/** Aufnahme: Testton des Generators mitspielen */
+	/** Recording: play the generator tone along */
 	recTone: boolean;
-	/** Aufnahme: i18n-Schlüssel der letzten Fehlermeldung */
+	/** Recording: i18n key of the last error message */
 	recErr: string | null;
-	/** Aufnahme: vergangene Zeit in Sekunden */
+	/** Recording: elapsed time in seconds */
 	recElapsed: number;
-	/** Aufnahme: Live-Pegel in dBFS */
+	/** Recording: live level in dBFS */
 	liveDb: number;
-	/** Aufnahme: SVG-Pfad des Live-Oszilloskops */
+	/** Recording: SVG path of the live oscilloscope */
 	livePath: string;
-	/** Ergebnis der letzten Aufnahme */
+	/** Result of the last recording */
 	result: AnalysisResult | null;
 }
 
-/** Testfrequenzen des Hörtests in Hz, aufsteigend. */
+/** Test frequencies of the hearing test in Hz, ascending. */
 const HEAR = [250, 500, 1000, 2000, 4000, 8000, 10000, 12000, 15000, 16000, 17000, 19000];
 /**
- * Typische obere Hörgrenze je Altersgruppe (aufsteigend nach Frequenz).
- * Richtwerte, wie sie verbreitete Hörtests nutzen (Presbyakusis: Verlust beginnt bei den
- * höchsten Frequenzen); kein klinischer Normwert. Jede Grenze ist eine Testfrequenz in HEAR.
+ * Typical upper hearing limit per age group (ascending by frequency).
+ * Guide values as used by common hearing tests (presbycusis: loss starts at the highest
+ * frequencies); not a clinical standard. Each limit is a test frequency in `HEAR`.
  */
 const AGE_SCALE: [string, number][] = [
 	["ageOver60", 8000], ["age50", 10000], ["age40", 12000], ["age30", 15000],
 	["age25", 16000], ["age20", 17000], ["ageUnder20", 19000]
 ];
-/** Einzeltöne des Subwoofer-Tests in Hz (Terzmitten). */
+/** Single tones of the subwoofer test in Hz (third-octave centers). */
 const SUB = [20, 25, 31.5, 40, 50, 63, 80, 100, 125, 160];
-/** Frequenzen der Schnellwahl in Hz. */
+/** Quick-select frequencies in Hz. */
 const PRESETS = [50, 100, 440, 1000, 10000, 15000];
-/** Gleitton: von, bis (Hz) und Dauer (s). */
+/** Sweep: from, to (Hz) and duration (s). */
 const SWEEP = { from: 20, to: 200, seconds: 30 };
-/** Stereo-Position je Kanal. */
+/** Stereo position per channel. */
 const PAN: Record<Channel, number> = { L: -1, B: 0, R: 1 };
-/** Feine Legende: i18n-Schlüssel, untere und obere Grenze in Hz. */
+/** Fine legend: i18n key, lower and upper limit in Hz. */
 const LEGEND: [string, number, number][] = [
 	["legendSubBass", 20, 60], ["legendBass", 60, 250], ["legendLowMid", 250, 500], ["legendMid", 500, 2000],
 	["legendHighMid", 2000, 4000], ["legendPresence", 4000, 6000], ["legendBrilliance", 6000, 20000]
 ];
-/** Beschriftung der Frequenzachse (Desktop und Tablet). */
+/** Labels of the frequency axis (desktop and tablet). */
 const FREQ_TICKS: [number, string][] = [[20, "20"], [50, "50"], [100, "100"], [200, "200"], [500, "500"], [1000, "1k"],
 	[2000, "2k"], [5000, "5k"], [10000, "10k"], [20000, "20k"]];
-/** Beschriftung der Frequenzachse auf dem Smartphone. */
+/** Labels of the frequency axis on phones. */
 const FREQ_TICKS_SHORT: [number, string][] = [[20, "20"], [100, "100"], [1000, "1k"], [10000, "10k"], [20000, "20k"]];
-/** Beschriftung der Pegelanzeige in dBFS. */
+/** Labels of the level meter in dBFS. */
 const METER_TICKS = [-60, -48, -36, -24, -12, -6, 0];
 
 /**
- * Achsenmarken mit Position auf der logarithmischen Frequenzachse.
+ * Axis ticks with their position on the logarithmic frequency axis.
  *
- * @param list - Paare aus Frequenz in Hz und Beschriftung
- * @returns Marken für {@link control/AxisTicks!AxisTicks | AxisTicks}
+ * @param list - pairs of frequency in Hz and label
+ * @returns ticks for {@link control/AxisTicks!AxisTicks | AxisTicks}
  */
 const ticks = (list: [number, string][]) => list.map(([v, label]) => ({ label, pos: fmt.logPos(v) }));
 
 /**
- * Zentraler Zustand der App. Hält den Rohzustand, steuert die {@link model/AudioEngine!AudioEngine | AudioEngine}
- * und schreibt alle abgeleiteten Werte in ein JSONModel (Modellname „app“), an das die Views gebunden sind.
+ * Central state of the app. Holds the raw state, controls the {@link model/AudioEngine!AudioEngine | AudioEngine}
+ * and writes all derived values into a JSONModel (model name “app”) that the views are bound to.
  *
- * Die Bindungen sind OneWay: Eingaben gehen über die Event-Handler der Controller in die Methoden
- * dieser Klasse; jede Änderung endet mit {@link AppState.update}.
+ * Bindings are OneWay: input goes through the controllers’ event handlers into the methods of this
+ * class; every change ends with {@link AppState.update}.
  */
 export default class AppState {
-	/** Tonerzeugung und Aufnahme. */
+	/** Tone generation and recording. */
 	readonly engine: AudioEngine;
-	/** Rohzustand. */
+	/** Raw state. */
 	private readonly s: State;
-	/** Abgeleitetes Modell „app“ für die Views. */
+	/** Derived model “app” for the views. */
 	private readonly model: JSONModel;
-	/** Texte der Oberfläche, sobald geladen. */
+	/** UI texts, once loaded. */
 	private _bundle: ResourceBundle | null = null;
-	/** Timer für den Fortschritt des Gleittons. */
+	/** Timer for the sweep progress. */
 	private _sweepTimer: ReturnType<typeof setInterval> | null = null;
 
 	/**
-	 * Erzeugt den Zustand mit gespeicherten Trennfrequenzen und füllt das Modell.
+	 * Creates the state with the stored crossover frequencies and fills the model.
 	 *
-	 * @param workletUrl - URL von `model/RecorderWorklet.js`
-	 * @param version - Version aus manifest.json
+	 * @param workletUrl - URL of `model/RecorderWorklet.js`
+	 * @param version - version from manifest.json
 	 */
 	constructor(workletUrl: string, version: string) {
 		this.engine = new AudioEngine(workletUrl);
@@ -169,11 +169,11 @@ export default class AppState {
 			// Generator
 			freq: 440, draft: null, wave: "sine", vol: 30, chan: "B", fade: true,
 			ways: saved.ways, xo: saved.xo, xoDraft: {},
-			// laufender Ton: null | "gen" | "sub" | "sweep" | "hear" | "rec"
+			// running tone: null | "gen" | "sub" | "sweep" | "hear" | "rec"
 			playing: null, subFreq: null, sweepPct: 0, sweepHz: null,
-			// Hörtest
+			// Hearing test
 			ear: "L", hearIdx: 0, results: {},
-			// Aufnahme: "idle" | "pending" | "rec" | "done"
+			// Recording: "idle" | "pending" | "rec" | "done"
 			recState: "idle", recDur: 5, recTone: true, recErr: null,
 			recElapsed: 0, liveDb: -100, livePath: "", result: null
 		};
@@ -183,18 +183,18 @@ export default class AppState {
 	}
 
 	/**
-	 * Liefert das Modell „app“.
+	 * Returns the model “app”.
 	 *
-	 * @returns JSONModel mit OneWay-Bindings
+	 * @returns JSONModel with OneWay bindings
 	 */
 	getModel(): JSONModel {
 		return this.model;
 	}
 
 	/**
-	 * Übernimmt die Texte der Oberfläche, stellt Notennamen und Cent-Einheit ein und aktualisiert das Modell.
+	 * Takes over the UI texts, sets note names and cent unit and updates the model.
 	 *
-	 * @param bundle - ResourceBundle des i18n-Modells
+	 * @param bundle - resource bundle of the i18n model
 	 */
 	setBundle(bundle: ResourceBundle): void {
 		this._bundle = bundle;
@@ -203,20 +203,20 @@ export default class AppState {
 	}
 
 	/**
-	 * Text aus dem i18n-Bundle.
+	 * Text from the i18n bundle.
 	 *
-	 * @param key - i18n-Schlüssel
-	 * @param args - Werte für die Platzhalter `{0}`, `{1}` …
-	 * @returns Text, oder der Schlüssel, solange das Bundle nicht geladen ist
+	 * @param key - i18n key
+	 * @param args - values for the placeholders `{0}`, `{1}` …
+	 * @returns text, or the key while the bundle is not loaded
 	 */
 	t(key: string, args?: unknown[]): string {
 		return this._bundle ? this._bundle.getText(key, args) ?? key : key;
 	}
 
 	/**
-	 * Schaltet die Smartphone-Darstellung um (kürzere Achsen und Tab-Texte, eine Spalte).
+	 * Switches the phone layout (shorter axes and tab texts, one column).
 	 *
-	 * @param phone - `true` bei Breite unter 600 px
+	 * @param phone - `true` for a width below 600 px
 	 */
 	setPhone(phone: boolean): void {
 		if (this.s.phone !== phone) {
@@ -225,20 +225,20 @@ export default class AppState {
 		}
 	}
 
-	/** Gibt Timer, Audio-Ressourcen und Modell frei. */
+	/** Releases timer, audio resources and the model. */
 	destroy(): void {
 		this._clearSweep();
 		this.engine.destroy();
 		this.model.destroy();
 	}
 
-	/* ---------- Wiedergabe allgemein ---------- */
+	/* ---------- Playback in general ---------- */
 
 	/**
-	 * Stereo-Position für eine Tonquelle: Hörtest nach Ohr, Generator und Aufnahme nach Kanal, sonst Mitte.
+	 * Stereo position for a tone source: hearing test by ear, generator and recording by channel, otherwise center.
 	 *
-	 * @param src - Tonquelle
-	 * @returns −1 links, 0 Mitte, 1 rechts
+	 * @param src - tone source
+	 * @returns −1 left, 0 center, 1 right
 	 */
 	private _pan(src: ToneSource): number {
 		if (src === "hear") {
@@ -251,11 +251,11 @@ export default class AppState {
 	}
 
 	/**
-	 * Startet einen Ton mit der aktuellen Lautstärke und Ein-/Ausblend-Einstellung.
+	 * Starts a tone with the current volume and fade setting.
 	 *
-	 * @param src - Tonquelle (bestimmt die Stereo-Position)
-	 * @param frequency - Frequenz in Hz
-	 * @param type - Wellenform
+	 * @param src - tone source (determines the stereo position)
+	 * @param frequency - frequency in Hz
+	 * @param type - waveform
 	 */
 	private _startTone(src: ToneSource, frequency: number, type: Wave): void {
 		this._clearSweep();
@@ -264,7 +264,7 @@ export default class AppState {
 		this.s.playing = src;
 	}
 
-	/** Hält den Fortschritts-Timer des Gleittons an. */
+	/** Stops the progress timer of the sweep. */
 	private _clearSweep(): void {
 		if (this._sweepTimer) {
 			clearInterval(this._sweepTimer);
@@ -272,7 +272,7 @@ export default class AppState {
 		}
 	}
 
-	/** Stoppt den laufenden Ton (auch den Gleitton) und aktualisiert das Modell. */
+	/** Stops the running tone (including the sweep) and updates the model. */
 	stopTone(): void {
 		this._clearSweep();
 		this.engine.fade = this.s.fade;
@@ -281,16 +281,16 @@ export default class AppState {
 		this.update();
 	}
 
-	/** „Alles stoppen“ und Tabwechsel: beendet jede Wiedergabe und Aufnahme. */
+	/** “Stop all” and tab change: ends any playback and recording. */
 	stopAll(): void {
 		this._cancelRecording();
 		this.stopTone();
 	}
 
 	/**
-	 * Wechselt den Tab und stoppt dabei alles.
+	 * Switches the tab and stops everything.
 	 *
-	 * @param key - Tab: `gen`, `sub`, `hear` oder `rec`
+	 * @param key - tab: `gen`, `sub`, `hear` or `rec`
 	 */
 	selectTab(key: string): void {
 		if (key === this.s.tab) {
@@ -304,10 +304,10 @@ export default class AppState {
 	/* ---------- Generator ---------- */
 
 	/**
-	 * Setzt die Generator-Frequenz (begrenzt und gerundet); ein laufender Ton gleitet mit.
+	 * Sets the generator frequency (limited and rounded); a running tone glides along.
 	 *
-	 * @param f - Frequenz in Hz
-	 * @param keepDraft - Text im Hz-Feld stehen lassen (während des Tippens)
+	 * @param f - frequency in Hz
+	 * @param keepDraft - keep the text in the Hz field (while typing)
 	 */
 	setFreq(f: number, keepDraft?: boolean): void {
 		const s = this.s;
@@ -321,7 +321,7 @@ export default class AppState {
 		this.update();
 	}
 
-	/** Startet oder stoppt den Ton des Generators. */
+	/** Starts or stops the generator tone. */
 	toggleGen(): void {
 		if (this.s.playing === "gen") {
 			this.stopTone();
@@ -332,18 +332,18 @@ export default class AppState {
 	}
 
 	/**
-	 * Frequenz aus der Position des Reglers.
+	 * Frequency from the slider position.
 	 *
-	 * @param pos - Position 0–1000 auf der logarithmischen Achse
+	 * @param pos - position 0–1000 on the logarithmic axis
 	 */
 	setSliderPos(pos: number): void {
 		this.setFreq(fmt.logFreq(pos / 1000));
 	}
 
 	/**
-	 * Ändert die Frequenz schrittweise.
+	 * Changes the frequency step by step.
 	 *
-	 * @param kind - Art des Schritts
+	 * @param kind - kind of step
 	 */
 	step(kind: StepKind): void {
 		const f = this.s.freq;
@@ -354,10 +354,10 @@ export default class AppState {
 	}
 
 	/**
-	 * Eingabe im Hz-Feld. Gültige Werte (20–20.000) gelten sofort; ungültige bleiben als Entwurf mit Fehlerstatus.
+	 * Input in the Hz field. Valid values (20–20,000) apply immediately; invalid ones stay as a draft with error state.
 	 *
-	 * @param value - eingegebener Text
-	 * @param commit - `true` bei Enter oder Fokusverlust: gültigen Wert normalisiert anzeigen
+	 * @param value - entered text
+	 * @param commit - `true` on Enter or focus loss: show the valid value normalized
 	 */
 	freqInput(value: string, commit: boolean): void {
 		const x = fmt.parseDecimal(value);
@@ -371,18 +371,18 @@ export default class AppState {
 	}
 
 	/**
-	 * Setzt eine Frequenz der Schnellwahl.
+	 * Sets a quick-select frequency.
 	 *
-	 * @param f - Frequenz in Hz
+	 * @param f - frequency in Hz
 	 */
 	setPreset(f: number): void {
 		this.setFreq(f);
 	}
 
 	/**
-	 * Setzt die Wellenform; ein laufender Ton wechselt sofort und behält die gefühlte Lautstärke.
+	 * Sets the waveform; a running tone switches immediately and keeps the perceived loudness.
 	 *
-	 * @param wave - Wellenform
+	 * @param wave - waveform
 	 */
 	setWave(wave: Wave): void {
 		this.s.wave = wave;
@@ -393,9 +393,9 @@ export default class AppState {
 	}
 
 	/**
-	 * Setzt die Lautstärke; ein laufender Ton folgt sofort.
+	 * Sets the volume; a running tone follows immediately.
 	 *
-	 * @param vol - Lautstärke 0–100
+	 * @param vol - volume 0–100
 	 */
 	setVolume(vol: number): void {
 		const s = this.s;
@@ -408,9 +408,9 @@ export default class AppState {
 	}
 
 	/**
-	 * Setzt den Kanal; ein laufender Generator- oder Aufnahme-Testton wechselt sofort.
+	 * Sets the channel; a running generator or recording test tone switches immediately.
 	 *
-	 * @param chan - Kanal
+	 * @param chan - channel
 	 */
 	setChannel(chan: Channel): void {
 		this.s.chan = chan;
@@ -421,9 +421,9 @@ export default class AppState {
 	}
 
 	/**
-	 * Schaltet sanftes Ein- und Ausblenden ein oder aus.
+	 * Switches smooth fade-in and fade-out on or off.
 	 *
-	 * @param on - `true` = 150 ms Rampe, `false` = 10 ms
+	 * @param on - `true` = 150 ms ramp, `false` = 10 ms
 	 */
 	setFade(on: boolean): void {
 		this.s.fade = on;
@@ -431,12 +431,12 @@ export default class AppState {
 		this.update();
 	}
 
-	/* ---------- Trennfrequenzen ---------- */
+	/* ---------- Crossover frequencies ---------- */
 
 	/**
-	 * Wechselt die Bauart und speichert sie.
+	 * Switches the design and stores it.
 	 *
-	 * @param key - `2` oder `3`; alles andere gilt als 3-Wege
+	 * @param key - `2` or `3`; anything else counts as 3-way
 	 */
 	setWays(key: string): void {
 		const ways: Ways = Number(key) === 2 ? 2 : 3;
@@ -447,18 +447,18 @@ export default class AppState {
 	}
 
 	/**
-	 * Eingabe einer Trennfrequenz. Nur gültige Werte werden übernommen und gespeichert; ungültige bleiben
-	 * als Entwurf mit Fehlerstatus stehen. Ein gültiger Wert kann einen eben noch ungültigen Entwurf gültig machen.
+	 * Input of a crossover frequency. Only valid values are applied and stored; invalid ones stay as a draft
+	 * with error state. A valid value can make a previously invalid draft valid.
 	 *
-	 * @param key - Trennfrequenz
-	 * @param value - eingegebener Text
+	 * @param key - crossover frequency
+	 * @param value - entered text
 	 */
 	xoInput(key: XoKey, value: string): void {
 		const s = this.s;
 		const drafts = Object.assign({}, s.xoDraft, { [key]: value });
 		let xo = Object.assign({}, s.xo);
 		let changed = true;
-		// Ein gültiger Wert kann einen anderen, eben noch ungültigen Entwurf gültig machen.
+		// A valid value can make another, previously invalid draft valid.
 		while (changed) {
 			changed = false;
 			CrossoverStore.keys(s.ways).forEach((k) => {
@@ -481,7 +481,7 @@ export default class AppState {
 		this.update();
 	}
 
-	/** Setzt die Trennfrequenzen der aktuellen Bauart auf die Standardwerte und speichert sie. */
+	/** Resets the crossover frequencies of the current design to the defaults and stores them. */
 	resetCrossover(): void {
 		const xo = CrossoverStore.defaults(this.s.ways);
 		CrossoverStore.save(this.s.ways, xo);
@@ -489,12 +489,12 @@ export default class AppState {
 		this.update();
 	}
 
-	/* ---------- Subwoofer-Test ---------- */
+	/* ---------- Subwoofer test ---------- */
 
 	/**
-	 * Startet einen Einzelton im Subwoofer-Test oder stoppt ihn, wenn er schon läuft.
+	 * Starts a single tone in the subwoofer test, or stops it if it is already playing.
 	 *
-	 * @param f - Frequenz in Hz
+	 * @param f - frequency in Hz
 	 */
 	toggleSubTile(f: number): void {
 		const s = this.s;
@@ -507,7 +507,7 @@ export default class AppState {
 		this.update();
 	}
 
-	/** Startet oder stoppt den Gleitton 20–200 Hz (30 s); der Fortschritt wird alle 200 ms aktualisiert. */
+	/** Starts or stops the 20–200 Hz sweep (30 s); the progress is updated every 200 ms. */
 	toggleSweep(): void {
 		const s = this.s;
 		if (s.playing === "sweep") {
@@ -532,12 +532,12 @@ export default class AppState {
 		this.update();
 	}
 
-	/* ---------- Hörtest ---------- */
+	/* ---------- Hearing test ---------- */
 
 	/**
-	 * Wählt das Ohr im Hörtest; der Test beginnt für dieses Ohr von vorn, bisherige Ergebnisse bleiben.
+	 * Selects the ear in the hearing test; the test restarts for this ear, existing results are kept.
 	 *
-	 * @param ear - Ohr
+	 * @param ear - ear
 	 */
 	setEar(ear: Ear): void {
 		this.stopTone();
@@ -545,7 +545,7 @@ export default class AppState {
 		this.update();
 	}
 
-	/** Spielt die aktuelle Testfrequenz des Hörtests ab oder stoppt sie. */
+	/** Plays or stops the current test frequency of the hearing test. */
 	toggleHear(): void {
 		const s = this.s;
 		if (s.hearIdx >= HEAR.length) {
@@ -560,9 +560,9 @@ export default class AppState {
 	}
 
 	/**
-	 * Bewertet die aktuelle Testfrequenz und geht zur nächsten.
+	 * Rates the current test frequency and moves to the next one.
 	 *
-	 * @param heard - `true` = gehört
+	 * @param heard - `true` = heard
 	 */
 	markHeard(heard: boolean): void {
 		const s = this.s;
@@ -575,19 +575,19 @@ export default class AppState {
 		this.update();
 	}
 
-	/** Setzt den Hörtest zurück (beide Ohren, linkes Ohr gewählt). */
+	/** Resets the hearing test (both ears, left ear selected). */
 	resetHear(): void {
 		this.stopTone();
 		Object.assign(this.s, { results: {}, hearIdx: 0, ear: "L" });
 		this.update();
 	}
 
-	/* ---------- Aufnahme ---------- */
+	/* ---------- Recording ---------- */
 
 	/**
-	 * Setzt die Aufnahmedauer; während einer Aufnahme ohne Wirkung.
+	 * Sets the recording duration; no effect while recording.
 	 *
-	 * @param key - Sekunden als Text, `0` = unbegrenzt
+	 * @param key - seconds as text, `0` = unlimited
 	 */
 	setRecDuration(key: string): void {
 		if (this.s.recState !== "rec" && this.s.recState !== "pending") {
@@ -597,16 +597,16 @@ export default class AppState {
 	}
 
 	/**
-	 * Testton während der Aufnahme ein- oder ausschalten.
+	 * Switches the test tone during recording on or off.
 	 *
-	 * @param on - `true` = Generator-Ton mitspielen
+	 * @param on - `true` = play the generator tone along
 	 */
 	setRecTone(on: boolean): void {
 		this.s.recTone = on;
 		this.update();
 	}
 
-	/** Startet die Aufnahme oder beendet eine laufende; während der Mikrofon-Freigabe ohne Wirkung. */
+	/** Starts the recording or ends a running one; no effect while waiting for microphone access. */
 	toggleRec(): void {
 		const st = this.s.recState;
 		if (st === "rec") {
@@ -617,10 +617,10 @@ export default class AppState {
 	}
 
 	/**
-	 * Startet die Aufnahme: Mikrofon-Freigabe, dann optional den Testton.
-	 * Fehler landen als Meldung im Modell.
+	 * Starts the recording: microphone access, then optionally the test tone.
+	 * Errors end up as a message in the model.
 	 *
-	 * @returns Promise, das nach dem Start (oder Fehler) erfüllt ist
+	 * @returns promise that resolves after the start (or an error)
 	 */
 	private async _startRec(): Promise<void> {
 		const s = this.s;
@@ -638,9 +638,9 @@ export default class AppState {
 			this.update();
 			return;
 		}
-		// recState kann sich während des await geändert haben (Abbruch)
+		// recState may have changed during the await (cancelled)
 		if (!started || (s.recState as RecState) !== "pending") {
-			return; // inzwischen abgebrochen
+			return; // cancelled in the meantime
 		}
 		if (s.recTone) {
 			this._startTone("rec", s.freq, s.wave);
@@ -650,9 +650,9 @@ export default class AppState {
 	}
 
 	/**
-	 * Live-Messwert der Aufnahme: aktualisiert Pegel und Oszilloskop, beendet nach Ablauf der Dauer.
+	 * Live measurement of the recording: updates level and oscilloscope, ends after the duration has elapsed.
 	 *
-	 * @param frame - Messwert der {@link model/AudioEngine!AudioEngine | AudioEngine}
+	 * @param frame - measurement from the {@link model/AudioEngine!AudioEngine | AudioEngine}
 	 */
 	private _onRecFrame(frame: RecFrame): void {
 		const s = this.s;
@@ -666,7 +666,7 @@ export default class AppState {
 		}
 	}
 
-	/** Beendet die Aufnahme, stoppt den Testton und wertet die Samples aus. */
+	/** Ends the recording, stops the test tone and analyzes the samples. */
 	private _finishRec(): void {
 		const s = this.s;
 		const data = this.engine.stopRecording();
@@ -684,7 +684,7 @@ export default class AppState {
 		this.update();
 	}
 
-	/** Bricht eine Aufnahme ohne Auswertung ab; ein früheres Ergebnis bleibt sichtbar. */
+	/** Cancels a recording without analysis; a previous result stays visible. */
 	private _cancelRecording(): void {
 		const s = this.s;
 		this.engine.cancelRecording();
@@ -694,7 +694,7 @@ export default class AppState {
 		}
 	}
 
-	/** Übernimmt die erkannte Frequenz in den Generator und wechselt dorthin. */
+	/** Copies the detected frequency to the generator and switches to it. */
 	useRecordedFreq(): void {
 		const r = this.s.result;
 		if (this.s.recState === "done" && r && r.found) {
@@ -703,9 +703,9 @@ export default class AppState {
 		}
 	}
 
-	/* ---------- Ableitung des Modells ---------- */
+	/* ---------- Model derivation ---------- */
 
-	/** Leitet alle angezeigten Werte aus dem Rohzustand ab und schreibt sie ins Modell „app“. */
+	/** Derives all displayed values from the raw state and writes them into the model “app”. */
 	update(): void {
 		const s = this.s;
 		const t = this.t.bind(this);
@@ -717,7 +717,7 @@ export default class AppState {
 		const hearDone = s.hearIdx >= HEAR.length;
 		const hearF = HEAR[s.hearIdx];
 
-		// Status im Kopfbereich
+		// Status in the header
 		let status: { text: string; state: ValueState } = { text: t("statusReady"), state: "None" };
 		if (recBusy) {
 			status = { text: t("statusRecording"), state: "Information" };
@@ -763,12 +763,12 @@ export default class AppState {
 	}
 
 	/**
-	 * Modelldaten des Generators.
+	 * Model data of the generator.
 	 *
-	 * @param t - Übersetzungsfunktion ({@link AppState.t})
-	 * @param three - 3-Wege-Bauart
-	 * @param xo - Trennfrequenzen
-	 * @returns Daten unter `/gen`
+	 * @param t - translation function ({@link AppState.t})
+	 * @param three - 3-way design
+	 * @param xo - crossover frequencies
+	 * @returns data under `/gen`
 	 */
 	private _genData(t: Translate, three: boolean, xo: Crossover) {
 		const s = this.s;
@@ -817,12 +817,12 @@ export default class AppState {
 	}
 
 	/**
-	 * Modelldaten der Trennfrequenz-Eingabe.
+	 * Model data of the crossover input.
 	 *
-	 * @param t - Übersetzungsfunktion ({@link AppState.t})
-	 * @param three - 3-Wege-Bauart
-	 * @param xo - Trennfrequenzen
-	 * @returns Daten unter `/xo`
+	 * @param t - translation function ({@link AppState.t})
+	 * @param three - 3-way design
+	 * @param xo - crossover frequencies
+	 * @returns data under `/xo`
 	 */
 	private _xoData(t: Translate, three: boolean, xo: Crossover) {
 		const s = this.s;
@@ -851,12 +851,12 @@ export default class AppState {
 	}
 
 	/**
-	 * Modelldaten des Hörtests.
+	 * Model data of the hearing test.
 	 *
-	 * @param t - Übersetzungsfunktion ({@link AppState.t})
-	 * @param done - alle Testfrequenzen des Ohrs bewertet
-	 * @param hearF - aktuelle Testfrequenz in Hz
-	 * @returns Daten unter `/hear`
+	 * @param t - translation function ({@link AppState.t})
+	 * @param done - all test frequencies of the ear rated
+	 * @param hearF - current test frequency in Hz
+	 * @returns data under `/hear`
 	 */
 	private _hearData(t: Translate, done: boolean, hearF: number) {
 		const s = this.s;
@@ -898,10 +898,10 @@ export default class AppState {
 	}
 
 	/**
-	 * Vergleich mit Altersgruppen, sobald ein Ohr vollständig getestet ist.
+	 * Comparison with age groups once an ear has been tested completely.
 	 *
-	 * @param t - Übersetzungsfunktion ({@link AppState.t})
-	 * @returns Daten unter `/hear/age`
+	 * @param t - translation function ({@link AppState.t})
+	 * @returns data under `/hear/age`
 	 */
 	private _ageData(t: Translate) {
 		const s = this.s;
@@ -910,7 +910,7 @@ export default class AppState {
 			const h = HEAR.filter((v) => s.results[ear + "-" + v] === true);
 			return h.length ? Math.max(...h) : null;
 		};
-		// Index der erreichten Altersgruppe: höchste Gruppe, deren Grenze gehört wurde
+		// Index of the reached age group: highest group whose limit was heard
 		const groupOf = (f: number | null) => {
 			let idx = -1;
 			AGE_SCALE.forEach(([, limit], i) => {
@@ -962,16 +962,16 @@ export default class AppState {
 	}
 
 	/**
-	 * Modelldaten der Aufnahme.
+	 * Model data of the recording.
 	 *
-	 * @param t - Übersetzungsfunktion ({@link AppState.t})
-	 * @param recOn - Aufnahme läuft
-	 * @param recBusy - Aufnahme läuft oder wartet auf die Mikrofon-Freigabe
-	 * @returns Daten unter `/rec`
+	 * @param t - translation function ({@link AppState.t})
+	 * @param recOn - recording is running
+	 * @param recBusy - recording is running or waiting for microphone access
+	 * @returns data under `/rec`
 	 */
 	private _recData(t: Translate, recOn: boolean, recBusy: boolean) {
 		const s = this.s;
-		// Ergebnisfelder werden nur gelesen, wenn done (bzw. found) gilt.
+		// Result fields are only read when done (or found) is true.
 		const res = (s.result ?? {}) as AnalysisResult;
 		const done = s.recState === "done" && !!s.result;
 		const found = done && res.found;

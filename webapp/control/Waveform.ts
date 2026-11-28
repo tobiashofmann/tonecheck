@@ -10,23 +10,23 @@ import type RenderManager from "sap/ui/core/RenderManager";
 import encodeXML from "sap/base/security/encodeXML";
 
 /**
- * Wellenform der Aufnahme. Variante `envelope`: Hüllkurve (gefüllt), Variante `line`: Live-Oszilloskop.
- * Der Pfad (viewBox 600 × 160) kommt aus dem {@link model/Analyzer!Analyzer | Analyzer}.
+ * Waveform of the recording. Variant `envelope`: envelope (filled), variant `line`: live oscilloscope.
+ * The path (viewBox 600 × 160) comes from the {@link model/Analyzer!Analyzer | Analyzer}.
  *
  * @namespace de.itsfullofstars.tonecheck.control
  */
 export default class Waveform extends Control {
 	/**
-	 * Erzeugt das Control, wahlweise nur mit ID oder nur mit Settings.
+	 * Creates the control, either with an ID only or with settings only.
 	 *
-	 * @param id - ID des Controls oder die Settings (`$WaveformSettings`); ohne ID vergibt UI5 eine
+	 * @param id - ID of the control, or the settings (`$WaveformSettings`); without an ID, UI5 generates one
 	 */
 	constructor(id?: string | $WaveformSettings);
 	/**
-	 * Erzeugt das Control.
+	 * Creates the control.
 	 *
-	 * @param id - ID des Controls
-	 * @param settings - Anfangswerte der Eigenschaften (`$WaveformSettings`, Typen in `Waveform.gen.d.ts`)
+	 * @param id - ID of the control
+	 * @param settings - initial property values (`$WaveformSettings`, types in `Waveform.gen.d.ts`)
 	 */
 	constructor(id?: string, settings?: $WaveformSettings);
 	constructor(id?: string, settings?: $WaveformSettings) {
@@ -34,8 +34,8 @@ export default class Waveform extends Control {
 	}
 
 	/**
-	 * Control-Metadaten: Eigenschaften, Assoziationen und Events. Getter und Setter erzeugt UI5 daraus
-	 * (Typen in `Waveform.gen.d.ts`).
+	 * Control metadata: properties, associations and events. UI5 generates getters and setters
+	 * from it (types in `Waveform.gen.d.ts`).
 	 */
 	static readonly metadata: MetadataOptions = {
 		properties: {
@@ -46,11 +46,11 @@ export default class Waveform extends Control {
 	};
 
 	/**
-	 * Setzt den Pfad. Ist das Control gerendert, wird nur das Attribut `d` im DOM geändert
-	 * (Live-Anzeige ohne Neu-Rendern).
+	 * Sets the path. If the control is rendered, only the `d` attribute is changed in the DOM
+	 * (live display without re-rendering).
 	 *
-	 * @param path - SVG-Pfaddaten
-	 * @returns this, für Verkettung
+	 * @param path - SVG path data
+	 * @returns this, for chaining
 	 */
 	setPath(path: string): this {
 		this.setProperty("path", path, true);
@@ -63,14 +63,14 @@ export default class Waveform extends Control {
 		return this;
 	}
 
-	/** Renderer (apiVersion 2, DOM-Patching). */
+	/** Renderer (apiVersion 2, DOM patching). */
 	static renderer = {
 		apiVersion: 2,
 		/**
-		 * Schreibt das HTML des Controls.
+		 * Writes the HTML of the control.
 		 *
 		 * @param rm - RenderManager
-		 * @param ctrl - das zu rendernde Control
+		 * @param ctrl - the control to render
 		 */
 		render(rm: RenderManager, ctrl: Waveform): void {
 			const env = ctrl.getVariant() === "envelope";

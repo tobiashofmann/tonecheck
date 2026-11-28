@@ -1,7 +1,7 @@
 {
   "name": "tonecheck",
   "version": "0.1.0",
-  "description": "Töne erzeugen, aufnehmen und analysieren – zum Testen von Kopfhörern, Lautsprechern und Übertragungsstrecken.",
+  "description": "Generate, record and analyze tones – for testing headphones, speakers and transmission paths.",
   "private": true,
   "author": "Tobias Hofmann",
   "license": "ISC",

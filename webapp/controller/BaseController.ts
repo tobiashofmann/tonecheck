@@ -1,5 +1,5 @@
 /**
- * Gemeinsame Basis der Controller.
+ * Common base of the controllers.
  *
  * @packageDocumentation
  */
@@ -13,27 +13,27 @@ import type Component from "../Component";
 import type AppState from "../model/AppState";
 
 /**
- * Basis aller Controller: Zugriff auf den App-Zustand und Hilfen zum Auslesen von Events.
+ * Base of all controllers: access to the app state and helpers for reading events.
  *
- * Die Controller enthalten keine Logik; sie rufen nur Methoden von {@link model/AppState!AppState | AppState} auf.
+ * Controllers contain no logic; they only call methods of {@link model/AppState!AppState | AppState}.
  *
  * @namespace de.itsfullofstars.tonecheck.controller
  */
 export default class BaseController extends Controller {
 	/**
-	 * Liefert den zentralen Zustand der App.
+	 * Returns the central state of the app.
 	 *
-	 * @returns der {@link model/AppState!AppState | AppState} der Owner-Component
+	 * @returns the {@link model/AppState!AppState | AppState} of the owner component
 	 */
 	protected state(): AppState {
 		return (this.getOwnerComponent() as Component).getAppState();
 	}
 
 	/**
-	 * Liest den Schlüssel des gewählten Eintrags eines SegmentedButton.
+	 * Reads the key of the selected item of a SegmentedButton.
 	 *
-	 * @param event - selectionChange-Event des SegmentedButton
-	 * @returns Schlüssel des gewählten Eintrags
+	 * @param event - selectionChange event of the SegmentedButton
+	 * @returns key of the selected item
 	 */
 	protected selectedKey(event: SegmentedButton$SelectionChangeEvent): string {
 		const item = event.getParameter("item");
@@ -41,12 +41,12 @@ export default class BaseController extends Controller {
 	}
 
 	/**
-	 * Liest einen Wert aus dem Binding-Kontext (Modell „app“) des auslösenden Controls.
+	 * Reads a value from the binding context (model “app”) of the control that fired the event.
 	 *
-	 * @typeParam T - erwarteter Typ des Werts
-	 * @param event - Event eines Controls innerhalb eines Listen-Bindings
-	 * @param prop - relativer Pfad der Eigenschaft, z. B. `freq`
-	 * @returns Wert der Eigenschaft oder `undefined` ohne Binding-Kontext
+	 * @typeParam T - expected type of the value
+	 * @param event - event of a control inside a list binding
+	 * @param prop - relative path of the property, e.g. `freq`
+	 * @returns value of the property, or `undefined` without a binding context
 	 */
 	protected contextValue<T>(event: UI5Event, prop: string): T | undefined {
 		const ctx = (event.getSource() as Control).getBindingContext("app");

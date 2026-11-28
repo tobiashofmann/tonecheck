@@ -8,7 +8,7 @@ import Control from "sap/ui/core/Control";
 import type { MetadataOptions } from "sap/ui/core/Element";
 import type RenderManager from "sap/ui/core/RenderManager";
 
-/** Eine Altersgruppe auf der Skala. */
+/** An age group on the scale. */
 export interface AgeItem {
 	label: string;
 	freq: string;
@@ -18,25 +18,25 @@ export interface AgeItem {
 }
 
 /**
- * Skala der Altersgruppen mit typischer oberer Hörgrenze, aufsteigend nach Frequenz.
- * Die erreichte Gruppe ist hervorgehoben und trägt die Ohr-Markierung.
+ * Scale of age groups with the typical upper hearing limit, ascending by frequency.
+ * The reached group is highlighted and carries the ear marker.
  *
- * Eigenschaft `items`: Liste von {@link AgeItem}.
+ * Property `items`: list of {@link AgeItem}.
  *
  * @namespace de.itsfullofstars.tonecheck.control
  */
 export default class AgeScale extends Control {
 	/**
-	 * Erzeugt das Control, wahlweise nur mit ID oder nur mit Settings.
+	 * Creates the control, either with an ID only or with settings only.
 	 *
-	 * @param id - ID des Controls oder die Settings (`$AgeScaleSettings`); ohne ID vergibt UI5 eine
+	 * @param id - ID of the control, or the settings (`$AgeScaleSettings`); without an ID, UI5 generates one
 	 */
 	constructor(id?: string | $AgeScaleSettings);
 	/**
-	 * Erzeugt das Control.
+	 * Creates the control.
 	 *
-	 * @param id - ID des Controls
-	 * @param settings - Anfangswerte der Eigenschaften (`$AgeScaleSettings`, Typen in `AgeScale.gen.d.ts`)
+	 * @param id - ID of the control
+	 * @param settings - initial property values (`$AgeScaleSettings`, types in `AgeScale.gen.d.ts`)
 	 */
 	constructor(id?: string, settings?: $AgeScaleSettings);
 	constructor(id?: string, settings?: $AgeScaleSettings) {
@@ -44,8 +44,8 @@ export default class AgeScale extends Control {
 	}
 
 	/**
-	 * Control-Metadaten: Eigenschaften, Assoziationen und Events. Getter und Setter erzeugt UI5 daraus
-	 * (Typen in `AgeScale.gen.d.ts`).
+	 * Control metadata: properties, associations and events. UI5 generates getters and setters
+	 * from it (types in `AgeScale.gen.d.ts`).
 	 */
 	static readonly metadata: MetadataOptions = {
 		properties: {
@@ -54,14 +54,14 @@ export default class AgeScale extends Control {
 		}
 	};
 
-	/** Renderer (apiVersion 2, DOM-Patching). */
+	/** Renderer (apiVersion 2, DOM patching). */
 	static renderer = {
 		apiVersion: 2,
 		/**
-		 * Schreibt das HTML des Controls.
+		 * Writes the HTML of the control.
 		 *
 		 * @param rm - RenderManager
-		 * @param ctrl - das zu rendernde Control
+		 * @param ctrl - the control to render
 		 */
 		render(rm: RenderManager, ctrl: AgeScale): void {
 			rm.openStart("ol", ctrl);

@@ -161,5 +161,8 @@ node_modules/
 dist/
 .claude/settings.local.json
 
-# API-Dokumentation (npm run docs)
+# API documentation (npm run docs)
 docs/api/
+
+# macOS
+.DS_Store

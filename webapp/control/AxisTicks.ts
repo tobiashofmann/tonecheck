@@ -8,31 +8,31 @@ import Control from "sap/ui/core/Control";
 import type { MetadataOptions } from "sap/ui/core/Element";
 import type RenderManager from "sap/ui/core/RenderManager";
 
-/** Eine Marke der Achse. */
+/** A tick on the axis. */
 export interface Tick {
 	label: string;
 	pos: number;
 }
 
 /**
- * Achsenbeschriftung. Die erste Marke steht linksbündig, die letzte rechtsbündig, die übrigen mittig.
+ * Axis labels. The first tick is left-aligned, the last right-aligned, the others centered.
  *
- * Eigenschaft `ticks`: Liste von {@link Tick}.
+ * Property `ticks`: list of {@link Tick}.
  *
  * @namespace de.itsfullofstars.tonecheck.control
  */
 export default class AxisTicks extends Control {
 	/**
-	 * Erzeugt das Control, wahlweise nur mit ID oder nur mit Settings.
+	 * Creates the control, either with an ID only or with settings only.
 	 *
-	 * @param id - ID des Controls oder die Settings (`$AxisTicksSettings`); ohne ID vergibt UI5 eine
+	 * @param id - ID of the control, or the settings (`$AxisTicksSettings`); without an ID, UI5 generates one
 	 */
 	constructor(id?: string | $AxisTicksSettings);
 	/**
-	 * Erzeugt das Control.
+	 * Creates the control.
 	 *
-	 * @param id - ID des Controls
-	 * @param settings - Anfangswerte der Eigenschaften (`$AxisTicksSettings`, Typen in `AxisTicks.gen.d.ts`)
+	 * @param id - ID of the control
+	 * @param settings - initial property values (`$AxisTicksSettings`, types in `AxisTicks.gen.d.ts`)
 	 */
 	constructor(id?: string, settings?: $AxisTicksSettings);
 	constructor(id?: string, settings?: $AxisTicksSettings) {
@@ -40,8 +40,8 @@ export default class AxisTicks extends Control {
 	}
 
 	/**
-	 * Control-Metadaten: Eigenschaften, Assoziationen und Events. Getter und Setter erzeugt UI5 daraus
-	 * (Typen in `AxisTicks.gen.d.ts`).
+	 * Control metadata: properties, associations and events. UI5 generates getters and setters
+	 * from it (types in `AxisTicks.gen.d.ts`).
 	 */
 	static readonly metadata: MetadataOptions = {
 		properties: {
@@ -49,14 +49,14 @@ export default class AxisTicks extends Control {
 		}
 	};
 
-	/** Renderer (apiVersion 2, DOM-Patching). */
+	/** Renderer (apiVersion 2, DOM patching). */
 	static renderer = {
 		apiVersion: 2,
 		/**
-		 * Schreibt das HTML des Controls.
+		 * Writes the HTML of the control.
 		 *
 		 * @param rm - RenderManager
-		 * @param ctrl - das zu rendernde Control
+		 * @param ctrl - the control to render
 		 */
 		render(rm: RenderManager, ctrl: AxisTicks): void {
 			const ticks = ctrl.getTicks() as Tick[] || [];

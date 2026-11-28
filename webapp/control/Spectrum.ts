@@ -10,23 +10,23 @@ import type RenderManager from "sap/ui/core/RenderManager";
 import encodeXML from "sap/base/security/encodeXML";
 
 /**
- * Spektrum 20 Hz – 20 kHz (logarithmisch), Höhe 0 … −100 dB mit Rasterlinien alle 20 dB.
- * Gestrichelte Linie an der erkannten Grundfrequenz (`peakX` in viewBox-Einheiten 0…600, negativ = keine).
+ * Spectrum 20 Hz – 20 kHz (logarithmic), height 0 … −100 dB with grid lines every 20 dB.
+ * Dashed line at the detected fundamental frequency (`peakX` in viewBox units 0…600, negative = none).
  *
  * @namespace de.itsfullofstars.tonecheck.control
  */
 export default class Spectrum extends Control {
 	/**
-	 * Erzeugt das Control, wahlweise nur mit ID oder nur mit Settings.
+	 * Creates the control, either with an ID only or with settings only.
 	 *
-	 * @param id - ID des Controls oder die Settings (`$SpectrumSettings`); ohne ID vergibt UI5 eine
+	 * @param id - ID of the control, or the settings (`$SpectrumSettings`); without an ID, UI5 generates one
 	 */
 	constructor(id?: string | $SpectrumSettings);
 	/**
-	 * Erzeugt das Control.
+	 * Creates the control.
 	 *
-	 * @param id - ID des Controls
-	 * @param settings - Anfangswerte der Eigenschaften (`$SpectrumSettings`, Typen in `Spectrum.gen.d.ts`)
+	 * @param id - ID of the control
+	 * @param settings - initial property values (`$SpectrumSettings`, types in `Spectrum.gen.d.ts`)
 	 */
 	constructor(id?: string, settings?: $SpectrumSettings);
 	constructor(id?: string, settings?: $SpectrumSettings) {
@@ -34,8 +34,8 @@ export default class Spectrum extends Control {
 	}
 
 	/**
-	 * Control-Metadaten: Eigenschaften, Assoziationen und Events. Getter und Setter erzeugt UI5 daraus
-	 * (Typen in `Spectrum.gen.d.ts`).
+	 * Control metadata: properties, associations and events. UI5 generates getters and setters
+	 * from it (types in `Spectrum.gen.d.ts`).
 	 */
 	static readonly metadata: MetadataOptions = {
 		properties: {
@@ -45,14 +45,14 @@ export default class Spectrum extends Control {
 		}
 	};
 
-	/** Renderer (apiVersion 2, DOM-Patching). */
+	/** Renderer (apiVersion 2, DOM patching). */
 	static renderer = {
 		apiVersion: 2,
 		/**
-		 * Schreibt das HTML des Controls.
+		 * Writes the HTML of the control.
 		 *
 		 * @param rm - RenderManager
-		 * @param ctrl - das zu rendernde Control
+		 * @param ctrl - the control to render
 		 */
 		render(rm: RenderManager, ctrl: Spectrum): void {
 			const x = ctrl.getPeakX();

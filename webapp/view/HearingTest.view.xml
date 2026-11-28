@@ -1,5 +1,5 @@
 <mvc:View
-	controllerName="de.itsfullofstars.tonecheck.controller.Hoertest"
+	controllerName="de.itsfullofstars.tonecheck.controller.HearingTest"
 	xmlns:mvc="sap.ui.core.mvc"
 	xmlns="sap.m"
 	xmlns:core="sap.ui.core"

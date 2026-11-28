@@ -8,7 +8,7 @@ import Control from "sap/ui/core/Control";
 import type { MetadataOptions } from "sap/ui/core/Element";
 import type RenderManager from "sap/ui/core/RenderManager";
 
-/** Eine Schaltfläche der Kanalwahl. */
+/** A button of the channel selection. */
 export interface ChannelItem {
 	key: string;
 	label: string;
@@ -16,11 +16,11 @@ export interface ChannelItem {
 }
 
 /**
- * SVG-Symbol einer Kanal-Schaltfläche: zwei Lautsprecher; der aktive ist gefüllt und hat Schallwellen,
- * bei „Mitte“ beide plus ein Punkt.
+ * SVG icon of a channel button: two speakers; the active one is filled and has sound waves,
+ * for “center” both plus a dot.
  *
- * @param key - Kanal: `L`, `B` (Mitte) oder `R`
- * @returns SVG-Markup
+ * @param key - channel: `L`, `B` (center) or `R`
+ * @returns SVG markup
  */
 function icon(key: string): string {
 	const l = key !== "R";
@@ -36,25 +36,25 @@ function icon(key: string): string {
 }
 
 /**
- * Kanalwahl Links | Mitte | Rechts als drei gleich breite Schaltflächen mit `aria-pressed`.
- * Feuert `change` mit dem Schlüssel des gewählten Kanals.
+ * Channel selection Left | Center | Right as three equally wide buttons with `aria-pressed`.
+ * Fires `change` with the key of the selected channel.
  *
- * Eigenschaft `items`: Liste von {@link ChannelItem}.
+ * Property `items`: list of {@link ChannelItem}.
  *
  * @namespace de.itsfullofstars.tonecheck.control
  */
 export default class ChannelPicker extends Control {
 	/**
-	 * Erzeugt das Control, wahlweise nur mit ID oder nur mit Settings.
+	 * Creates the control, either with an ID only or with settings only.
 	 *
-	 * @param id - ID des Controls oder die Settings (`$ChannelPickerSettings`); ohne ID vergibt UI5 eine
+	 * @param id - ID of the control, or the settings (`$ChannelPickerSettings`); without an ID, UI5 generates one
 	 */
 	constructor(id?: string | $ChannelPickerSettings);
 	/**
-	 * Erzeugt das Control.
+	 * Creates the control.
 	 *
-	 * @param id - ID des Controls
-	 * @param settings - Anfangswerte der Eigenschaften (`$ChannelPickerSettings`, Typen in `ChannelPicker.gen.d.ts`)
+	 * @param id - ID of the control
+	 * @param settings - initial property values (`$ChannelPickerSettings`, types in `ChannelPicker.gen.d.ts`)
 	 */
 	constructor(id?: string, settings?: $ChannelPickerSettings);
 	constructor(id?: string, settings?: $ChannelPickerSettings) {
@@ -62,8 +62,8 @@ export default class ChannelPicker extends Control {
 	}
 
 	/**
-	 * Control-Metadaten: Eigenschaften, Assoziationen und Events. Getter und Setter erzeugt UI5 daraus
-	 * (Typen in `ChannelPicker.gen.d.ts`).
+	 * Control metadata: properties, associations and events. UI5 generates getters and setters
+	 * from it (types in `ChannelPicker.gen.d.ts`).
 	 */
 	static readonly metadata: MetadataOptions = {
 		properties: {
@@ -79,9 +79,9 @@ export default class ChannelPicker extends Control {
 	};
 
 	/**
-	 * Klick auf eine Schaltfläche: setzt den Kanal und feuert `change`, wenn er sich ändert.
+	 * Click on a button: sets the channel and fires `change` if it changes.
 	 *
-	 * @param event - Browser-Event; ausgewertet wird nur das Ziel
+	 * @param event - browser event; only the target is used
 	 */
 	onclick(event: { target: EventTarget | null }): void {
 		const btn = (event.target as Element | null)?.closest("button[data-tg-key]");
@@ -95,14 +95,14 @@ export default class ChannelPicker extends Control {
 		}
 	}
 
-	/** Renderer (apiVersion 2, DOM-Patching). */
+	/** Renderer (apiVersion 2, DOM patching). */
 	static renderer = {
 		apiVersion: 2,
 		/**
-		 * Schreibt das HTML des Controls.
+		 * Writes the HTML of the control.
 		 *
 		 * @param rm - RenderManager
-		 * @param ctrl - das zu rendernde Control
+		 * @param ctrl - the control to render
 		 */
 		render(rm: RenderManager, ctrl: ChannelPicker): void {
 			const sel = ctrl.getSelectedKey();

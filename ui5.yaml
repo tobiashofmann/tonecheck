@@ -26,5 +26,5 @@ server:
     - name: ui5-tooling-transpile-middleware
       afterMiddleware: compression
       configuration:
-        # gleiche Ausgabe wie "npm run gen", damit die eingecheckten *.gen.d.ts stabil bleiben
+        # same output as "npm run gen", so the committed *.gen.d.ts files stay stable
         generateTsInterfacesJsDoc: verbose

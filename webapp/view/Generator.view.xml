@@ -9,7 +9,7 @@
 	xmlns:tg="de.itsfullofstars.tonecheck.control">
 	<FlexBox renderType="Bare" wrap="Wrap" alignItems="Start" class="tgContent tgColumns">
 
-		<!-- Hauptspalte -->
+		<!-- Main column -->
 		<VBox renderType="Bare" class="tgColMain">
 
 			<f:Card class="tgCard">
@@ -135,7 +135,7 @@
 			</f:Card>
 		</VBox>
 
-		<!-- Seitenspalte -->
+		<!-- Side column -->
 		<VBox renderType="Bare" class="tgColSide">
 			<f:Card class="tgCard">
 				<f:header>

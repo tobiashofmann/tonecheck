@@ -1,24 +1,24 @@
 /**
- * Tonerzeugung und Aufnahme über die Web Audio API (ohne UI5-Abhängigkeit).
+ * Tone generation and recording with the Web Audio API (no UI5 dependency).
  *
  * @packageDocumentation
  */
 
-/** Länge des Ringpuffers der Aufnahme in Sekunden. */
+/** Length of the recording ring buffer in seconds. */
 const RING_SECONDS = 60;
 
-/** Ursache eines Aufnahmefehlers. */
+/** Cause of a recording error. */
 export type RecorderErrorCode = "unsupported" | "denied";
 
-/** Fehler beim Start der Aufnahme, siehe {@link AudioEngine.startRecording}. */
+/** Error when starting a recording, see {@link AudioEngine.startRecording}. */
 class RecorderError extends Error {
-	/** Ursache: `unsupported` (Browser kann nicht aufnehmen) oder `denied` (kein Mikrofonzugriff) */
+	/** Cause: `unsupported` (the browser cannot record) or `denied` (no microphone access). */
 	readonly code: RecorderErrorCode;
 
 	/**
-	 * Erzeugt den Fehler.
+	 * Creates the error.
 	 *
-	 * @param code - Ursache
+	 * @param code - cause
 	 */
 	constructor(code: RecorderErrorCode) {
 		super(code);
@@ -26,117 +26,118 @@ class RecorderError extends Error {
 	}
 }
 
-/** Einstellungen für einen Ton, siehe {@link AudioEngine.play}. */
+/** Settings for a tone, see {@link AudioEngine.play}. */
 export interface ToneOptions {
-	/** Frequenz in Hz */
+	/** Frequency in Hz */
 	frequency: number;
-	/** Wellenform des Oszillators */
+	/** Waveform of the oscillator */
 	type: OscillatorType;
-	/** Pegel 0…1, siehe {@link AudioEngine.gainFor} */
+	/** Gain 0…1, see {@link AudioEngine.gainFor} */
 	gain: number;
 	/** Stereo-Position: −1 links, 0 Mitte, 1 rechts */
 	pan: number;
 }
 
-/** Live-Messwert während der Aufnahme, etwa 20-mal pro Sekunde. */
+/** Live measurement during recording, about 20 times per second. */
 export interface RecFrame {
-	/** Sekunden seit Beginn der Aufnahme */
+	/** Seconds since the start of the recording */
 	elapsed: number;
-	/** RMS-Pegel des aktuellen Fensters in dBFS */
+	/** RMS level of the current window in dBFS */
 	db: number;
-	/** aktuelles Fenster (2048 Samples) für die Live-Anzeige; wird wiederverwendet */
+	/** Current window (2048 samples) for the live display; reused */
 	samples: Float32Array;
 }
 
-/** Ergebnis einer beendeten Aufnahme. */
+/** Result of a finished recording. */
 export interface Recording {
-	/** Samples (Mono), höchstens die letzten 60 s */
+	/** Samples (mono), at most the last 60 s */
 	samples: Float32Array;
-	/** Abtastrate in Hz */
+	/** Sample rate in Hz */
 	sampleRate: number;
 }
 
-/** Knoten des laufenden Tons. */
+/** Nodes of the running tone. */
 interface Voice {
-	/** Tonquelle */
+	/** Tone source */
 	osc: OscillatorNode;
-	/** Pegel mit Ein- und Ausblend-Rampe */
+	/** Gain with fade ramp */
 	gain: GainNode;
 	/** Stereo-Position */
 	panner: StereoPannerNode;
 }
 
-/** Zustand einer laufenden Aufnahme. */
+/** State of a running recording. */
 interface RecSession {
-	/** Mikrofon-Stream */
+	/** Microphone stream */
 	stream: MediaStream;
-	/** Quelle im Audio-Graphen */
+	/** Source in the audio graph */
 	src: MediaStreamAudioSourceNode;
-	/** Live-Anzeige (fftSize 2048) */
+	/** Live display (fftSize 2048) */
 	analyser: AnalyserNode;
-	/** AudioWorklet, das die Samples sammelt */
+	/** AudioWorklet that collects the samples */
 	node: AudioWorkletNode;
-	/** stummer Ausgang, damit der Graph läuft */
+	/** Muted output so the graph keeps running */
 	mute: GainNode;
-	/** gesammelte Blöcke (Ringpuffer) */
+	/** Collected blocks (ring buffer) */
 	chunks: Float32Array[];
-	/** Summe der Samples in `chunks` */
+	/** Total number of samples in `chunks` */
 	total: number;
-	/** Größe des Ringpuffers in Samples (60 s) */
+	/** Size of the ring buffer in samples (60 s) */
 	max: number;
-	/** Abtastrate in Hz */
+	/** Sample rate in Hz */
 	sampleRate: number;
-	/** Startzeitpunkt (performance.now) */
+	/** Start time (performance.now) */
 	t0: number;
-	/** ID des laufenden requestAnimationFrame */
+	/** ID of the pending requestAnimationFrame */
 	raf: number;
 }
 
-/** Konstruktor des AudioContext (auch die ältere Variante mit Präfix `webkit`). */
+/** Constructor of the AudioContext (including the older variant with the `webkit` prefix). */
 type AudioContextCtor = typeof AudioContext;
 
 /**
- * Tonerzeugung und Aufnahme über die Web Audio API, ohne Abhängigkeit zu UI5-Controls.
+ * Tone generation and recording with the Web Audio API, without dependencies on UI5 controls.
  *
- * Ton:      OscillatorNode → GainNode → StereoPannerNode → destination (immer nur ein Ton)
- * Aufnahme: MediaStreamSource → AnalyserNode (Live-Anzeige)
- *                             → AudioWorkletNode (Samples sammeln, Ringpuffer 60 s) → stumm → destination
+ * Tone:      OscillatorNode → GainNode → StereoPannerNode → destination (only one tone at a time)
+ *
+ * Recording: MediaStreamSource → AnalyserNode (live display)
+ * → AudioWorkletNode (collects samples, 60 s ring buffer) → muted → destination
  */
 export default class AudioEngine {
-	/** Fehlerklasse der Aufnahme, für `instanceof`-Prüfungen. */
+	/** Error class of the recording, for `instanceof` checks. */
 	static readonly RecorderError = RecorderError;
 
-	/** URL des AudioWorklet-Moduls. */
+	/** URL of the AudioWorklet module. */
 	private readonly _workletUrl: string;
-	/** AudioContext, erst bei der ersten Bedienung angelegt. */
+	/** AudioContext, created on first use. */
 	private _ctx: AudioContext | null = null;
-	/** laufender Ton oder `null`. */
+	/** Running tone or `null`. */
 	private _voice: Voice | null = null;
-	/** laufende Aufnahme oder `null`. */
+	/** Running recording or `null`. */
 	private _rec: RecSession | null = null;
-	/** Zähler, um eine während der Mikrofon-Freigabe abgebrochene Aufnahme zu erkennen. */
+	/** Counter to detect a recording that was cancelled while microphone access was being requested. */
 	private _recToken = 0;
-	/** Laden des AudioWorklet-Moduls (nur einmal je AudioContext). */
+	/** Loading of the AudioWorklet module (once per AudioContext). */
 	private _workletReady: Promise<void> | null = null;
-	/** Sanft ein- und ausblenden: Rampe 150 ms statt 10 ms. */
+	/** Smooth fade-in and fade-out: 150 ms ramp instead of 10 ms. */
 	fade = true;
 
 	/**
-	 * Erzeugt die Engine; der AudioContext entsteht erst bei der ersten Bedienung.
+	 * Creates the engine; the AudioContext is created on first use.
 	 *
-	 * @param workletUrl - URL des AudioWorklet-Moduls (`model/RecorderWorklet.js`)
+	 * @param workletUrl - URL of the AudioWorklet module (`model/RecorderWorklet.js`)
 	 */
 	constructor(workletUrl: string) {
 		this._workletUrl = workletUrl;
 	}
 
 	/**
-	 * Pegel aus Lautstärke und Wellenform. Quadratische Kennlinie; obertonreiche Wellenformen
-	 * werden leiser gestellt, damit sie ähnlich laut klingen.
+	 * Gain from volume and waveform. Quadratic curve; waveforms rich in harmonics are turned down
+	 * so that they sound about as loud.
 	 *
-	 * @param type - Wellenform
-	 * @param vol - Lautstärke 0–100
-	 * @returns Pegel 0…0,6
+	 * @param type - waveform
+	 * @param vol - volume 0–100
+	 * @returns gain 0…0.6
 	 */
 	static gainFor(type: OscillatorType, vol: number): number {
 		const v = vol / 100;
@@ -145,10 +146,10 @@ export default class AudioEngine {
 	}
 
 	/**
-	 * Liefert den AudioContext der App; legt ihn beim ersten Aufruf an und setzt ihn fort,
-	 * falls der Browser ihn angehalten hat (Autoplay-Regeln).
+	 * Returns the app’s AudioContext; creates it on the first call and resumes it if the browser
+	 * suspended it (autoplay rules).
 	 *
-	 * @returns der AudioContext
+	 * @returns the AudioContext
 	 */
 	context(): AudioContext {
 		if (!this._ctx) {
@@ -162,27 +163,27 @@ export default class AudioEngine {
 	}
 
 	/**
-	 * Dauer der Ein- und Ausblend-Rampe.
+	 * Duration of the fade ramp.
 	 *
-	 * @returns Sekunden: 0,15 mit {@link AudioEngine.fade}, sonst 0,01
+	 * @returns seconds: 0.15 with {@link AudioEngine.fade}, otherwise 0.01
 	 */
 	private _ramp(): number {
 		return this.fade ? 0.15 : 0.01;
 	}
 
 	/**
-	 * Gibt an, ob gerade ein Ton läuft.
+	 * Tells whether a tone is playing.
 	 *
-	 * @returns `true`, wenn ein Ton läuft
+	 * @returns `true` if a tone is playing
 	 */
 	isPlaying(): boolean {
 		return !!this._voice;
 	}
 
 	/**
-	 * Startet einen Ton und stoppt einen laufenden (es spielt immer nur ein Ton).
+	 * Starts a tone and stops a running one (only one tone plays at a time).
 	 *
-	 * @param o - Frequenz, Wellenform, Pegel und Stereo-Position
+	 * @param o - frequency, waveform, gain and stereo position
 	 */
 	play(o: ToneOptions): void {
 		this.stop();
@@ -201,7 +202,7 @@ export default class AudioEngine {
 		this._voice = { osc, gain, panner };
 	}
 
-	/** Stoppt den Ton: Pegel-Rampe auf 0, danach `osc.stop()` und Trennen der Knoten. */
+	/** Stops the tone: gain ramp to 0, then `osc.stop()` and disconnecting the nodes. */
 	stop(): void {
 		const v = this._voice;
 		if (!v || !this._ctx) {
@@ -227,9 +228,9 @@ export default class AudioEngine {
 	}
 
 	/**
-	 * Ändert die Frequenz des laufenden Tons; sie gleitet sanft (τ = 10 ms).
+	 * Changes the frequency of the running tone; it glides smoothly (τ = 10 ms).
 	 *
-	 * @param f - neue Frequenz in Hz
+	 * @param f - new frequency in Hz
 	 */
 	setFrequency(f: number): void {
 		if (this._voice && this._ctx) {
@@ -238,10 +239,10 @@ export default class AudioEngine {
 	}
 
 	/**
-	 * Ändert die Wellenform des laufenden Tons und passt den Pegel an.
+	 * Changes the waveform of the running tone and adjusts the gain.
 	 *
-	 * @param type - neue Wellenform
-	 * @param gain - Pegel für die neue Wellenform, siehe {@link AudioEngine.gainFor}
+	 * @param type - new waveform
+	 * @param gain - gain for the new waveform, see {@link AudioEngine.gainFor}
 	 */
 	setType(type: OscillatorType, gain: number): void {
 		if (this._voice) {
@@ -251,9 +252,9 @@ export default class AudioEngine {
 	}
 
 	/**
-	 * Ändert den Pegel des laufenden Tons; er gleitet sanft (τ = 20 ms).
+	 * Changes the gain of the running tone; it glides smoothly (τ = 20 ms).
 	 *
-	 * @param gain - neuer Pegel 0…1
+	 * @param gain - new gain 0…1
 	 */
 	setGain(gain: number): void {
 		if (this._voice && this._ctx) {
@@ -262,9 +263,9 @@ export default class AudioEngine {
 	}
 
 	/**
-	 * Ändert die Stereo-Position des laufenden Tons.
+	 * Changes the stereo position of the running tone.
 	 *
-	 * @param pan - −1 links, 0 Mitte, 1 rechts
+	 * @param pan - −1 left, 0 center, 1 right
 	 */
 	setPan(pan: number): void {
 		if (this._voice && this._ctx) {
@@ -273,12 +274,12 @@ export default class AudioEngine {
 	}
 
 	/**
-	 * Gleitton: Sinus, der exponentiell von `from` nach `to` steigt.
+	 * Sweep: sine that rises exponentially from `from` to `to`.
 	 *
-	 * @param from - Startfrequenz in Hz
-	 * @param to - Endfrequenz in Hz
-	 * @param seconds - Dauer in Sekunden
-	 * @param gain - Pegel 0…1
+	 * @param from - start frequency in Hz
+	 * @param to - end frequency in Hz
+	 * @param seconds - duration in seconds
+	 * @param gain - gain 0…1
 	 */
 	sweep(from: number, to: number, seconds: number, gain: number): void {
 		this.play({ frequency: from, type: "sine", gain, pan: 0 });
@@ -289,20 +290,20 @@ export default class AudioEngine {
 	}
 
 	/**
-	 * Gibt an, ob gerade aufgenommen wird.
+	 * Tells whether a recording is running.
 	 *
-	 * @returns `true` während einer Aufnahme
+	 * @returns `true` during a recording
 	 */
 	isRecording(): boolean {
 		return !!this._rec;
 	}
 
 	/**
-	 * Startet die Mikrofonaufnahme (ohne Echo-Unterdrückung, Rauschfilter und Pegelautomatik).
+	 * Starts the microphone recording (without echo cancellation, noise suppression and automatic gain control).
 	 *
-	 * @param onFrame - wird etwa 20-mal pro Sekunde mit Live-Pegel und Wellenform aufgerufen
-	 * @returns `false`, wenn die Aufnahme vor dem Start abgebrochen wurde, sonst `true`
-	 * @throws {@link RecorderError} mit `unsupported` oder `denied`
+	 * @param onFrame - called about 20 times per second with live level and waveform
+	 * @returns `false` if the recording was cancelled before it started, otherwise `true`
+	 * @throws {@link RecorderError} with `unsupported` or `denied`
 	 */
 	async startRecording(onFrame: (frame: RecFrame) => void): Promise<boolean> {
 		this.cancelRecording();
@@ -331,7 +332,7 @@ export default class AudioEngine {
 			throw new RecorderError("unsupported");
 		}
 		if (token !== this._recToken) {
-			// Während der Freigabe-Abfrage abgebrochen (Tabwechsel, „Alles stoppen“)
+			// Cancelled while asking for microphone access (tab change, “Stop all”)
 			stream.getTracks().forEach((t) => t.stop());
 			return false;
 		}
@@ -362,7 +363,7 @@ export default class AudioEngine {
 		node.port.onmessage = (e: MessageEvent<Float32Array>) => {
 			rec.chunks.push(e.data);
 			rec.total += e.data.length;
-			// Ringpuffer: nur die letzten 60 s behalten
+			// Ring buffer: keep only the last 60 s
 			while (rec.chunks.length > 1 && rec.total - rec.chunks[0].length >= rec.max) {
 				rec.total -= rec.chunks.shift()!.length;
 			}
@@ -396,9 +397,9 @@ export default class AudioEngine {
 	}
 
 	/**
-	 * Beendet die Aufnahme und liefert die Samples.
+	 * Ends the recording and returns the samples.
 	 *
-	 * @returns Samples (höchstens die letzten 60 s) und Abtastrate, oder `null` ohne laufende Aufnahme
+	 * @returns samples (at most the last 60 s) and sample rate, or `null` without a running recording
 	 */
 	stopRecording(): Recording | null {
 		const rec = this._teardown();
@@ -414,16 +415,16 @@ export default class AudioEngine {
 		return { samples: x, sampleRate: rec.sampleRate };
 	}
 
-	/** Bricht eine laufende oder gerade startende Aufnahme ohne Ergebnis ab. */
+	/** Cancels a running or starting recording without a result. */
 	cancelRecording(): void {
 		this._recToken++;
 		this._teardown();
 	}
 
 	/**
-	 * Trennt den Aufnahme-Graphen und beendet die Mikrofon-Spuren.
+	 * Disconnects the recording graph and stops the microphone tracks.
 	 *
-	 * @returns die beendete Aufnahme oder `null`, wenn keine lief
+	 * @returns the ended recording, or `null` if none was running
 	 */
 	private _teardown(): RecSession | null {
 		const rec = this._rec;
@@ -439,13 +440,13 @@ export default class AudioEngine {
 			rec.node.disconnect();
 			rec.mute.disconnect();
 		} catch {
-			// bereits getrennt
+			// already disconnected
 		}
 		rec.stream.getTracks().forEach((t) => t.stop());
 		return rec;
 	}
 
-	/** Beendet Ton und Aufnahme und schließt den AudioContext. */
+	/** Ends tone and recording and closes the AudioContext. */
 	destroy(): void {
 		this.cancelRecording();
 		this.stop();

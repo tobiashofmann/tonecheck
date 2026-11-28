@@ -1,5 +1,5 @@
 /**
- * Controller des Tabs „Aufnahme“.
+ * Controller of the “Recording” tab.
  *
  * @packageDocumentation
  */
@@ -9,35 +9,35 @@ import type { SegmentedButton$SelectionChangeEvent } from "sap/m/SegmentedButton
 import type { Switch$ChangeEvent } from "sap/m/Switch";
 
 /**
- * Controller des Tabs „Aufnahme“: Mikrofonaufnahme und Analyse.
+ * Controller of the “Recording” tab: microphone recording and analysis.
  *
  * @namespace de.itsfullofstars.tonecheck.controller
  */
-export default class Aufnahme extends BaseController {
+export default class Recording extends BaseController {
 	/**
-	 * Wählt die Aufnahmedauer (2, 5, 10 s oder unbegrenzt).
+	 * Selects the recording duration (2, 5, 10 s or unlimited).
 	 *
-	 * @param event - selectionChange-Event; Schlüssel in Sekunden, `0` = unbegrenzt
+	 * @param event - selectionChange event; key in seconds, `0` = unlimited
 	 */
 	onDuration(event: SegmentedButton$SelectionChangeEvent): void {
 		this.state().setRecDuration(this.selectedKey(event));
 	}
 
 	/**
-	 * Schaltet den Testton während der Aufnahme ein oder aus.
+	 * Switches the test tone during recording on or off.
 	 *
-	 * @param event - change-Event des Switch
+	 * @param event - change event of the switch
 	 */
 	onTone(event: Switch$ChangeEvent): void {
 		this.state().setRecTone(!!event.getParameter("state"));
 	}
 
-	/** Startet oder stoppt die Aufnahme. */
+	/** Starts or stops the recording. */
 	onToggleRec(): void {
 		this.state().toggleRec();
 	}
 
-	/** Übernimmt die erkannte Frequenz in den Generator und wechselt dorthin. */
+	/** Copies the detected frequency to the generator and switches to it. */
 	onUseFreq(): void {
 		this.state().useRecordedFreq();
 	}

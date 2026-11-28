@@ -1,5 +1,5 @@
 <mvc:View
-	controllerName="de.itsfullofstars.tonecheck.controller.Aufnahme"
+	controllerName="de.itsfullofstars.tonecheck.controller.Recording"
 	xmlns:mvc="sap.ui.core.mvc"
 	xmlns="sap.m"
 	xmlns:f="sap.f"

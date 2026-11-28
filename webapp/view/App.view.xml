@@ -37,10 +37,10 @@
 						<mvc:XMLView viewName="de.itsfullofstars.tonecheck.view.Subwoofer"/>
 					</IconTabFilter>
 					<IconTabFilter key="hear" text="{= ${app>/phone} ? ${i18n>tabHearShort} : ${i18n>tabHear} }">
-						<mvc:XMLView viewName="de.itsfullofstars.tonecheck.view.Hoertest"/>
+						<mvc:XMLView viewName="de.itsfullofstars.tonecheck.view.HearingTest"/>
 					</IconTabFilter>
 					<IconTabFilter key="rec" text="{= ${app>/phone} ? ${i18n>tabRecordShort} : ${i18n>tabRecord} }">
-						<mvc:XMLView viewName="de.itsfullofstars.tonecheck.view.Aufnahme"/>
+						<mvc:XMLView viewName="de.itsfullofstars.tonecheck.view.Recording"/>
 					</IconTabFilter>
 				</items>
 			</IconTabBar>

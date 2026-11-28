@@ -1,5 +1,5 @@
 /**
- * Controller der Hauptansicht.
+ * Controller of the main view.
  *
  * @packageDocumentation
  */
@@ -10,33 +10,33 @@ import type Dialog from "sap/m/Dialog";
 import type { IconTabBar$SelectEvent } from "sap/m/IconTabBar";
 
 /**
- * Controller der Hauptansicht: Kopfbereich, Tabs und Info-Dialog.
+ * Controller of the main view: header, tabs and info dialog.
  *
  * @namespace de.itsfullofstars.tonecheck.controller
  */
 export default class App extends BaseController {
-	/** Info-Dialog, beim ersten Öffnen geladen. */
+	/** Info dialog, loaded when first opened. */
 	private _infoDialog?: Dialog;
 
 	/**
-	 * Tabwechsel: stoppt jede laufende Wiedergabe und Aufnahme und zeigt den neuen Tab.
+	 * Tab change: stops any running playback and recording and shows the new tab.
 	 *
-	 * @param event - select-Event der IconTabBar
+	 * @param event - select event of the IconTabBar
 	 */
 	onTabSelect(event: IconTabBar$SelectEvent): void {
-		// Ein Tabwechsel stoppt jede laufende Wiedergabe und Aufnahme.
+		// A tab change stops any running playback and recording.
 		this.state().selectTab(event.getParameter("key") as string);
 	}
 
-	/** „Alles stoppen“: beendet Wiedergabe und Aufnahme. */
+	/** “Stop all”: ends playback and recording. */
 	onStopAll(): void {
 		this.state().stopAll();
 	}
 
 	/**
-	 * Öffnet den Info-Dialog; das Fragment wird beim ersten Aufruf geladen.
+	 * Opens the info dialog; the fragment is loaded on the first call.
 	 *
-	 * @returns Promise, das nach dem Öffnen erfüllt ist
+	 * @returns promise that resolves once the dialog is open
 	 */
 	async onInfo(): Promise<void> {
 		if (!this._infoDialog) {
@@ -46,17 +46,17 @@ export default class App extends BaseController {
 	}
 
 	/**
-	 * Formatter für Texte mit Platzhaltern, z. B. „Version \{0\}“.
+	 * Formatter for texts with placeholders, e.g. “Version \{0\}”.
 	 *
-	 * @param pattern - Text mit Platzhaltern aus dem i18n-Modell
-	 * @param args - Werte für die Platzhalter
-	 * @returns formatierter Text, leer ohne Muster
+	 * @param pattern - text with placeholders from the i18n model
+	 * @param args - values for the placeholders
+	 * @returns formatted text, empty without a pattern
 	 */
 	formatMessage(pattern: string, ...args: unknown[]): string {
 		return pattern ? formatMessage(pattern, args) : "";
 	}
 
-	/** Schließt den Info-Dialog. */
+	/** Closes the info dialog. */
 	onInfoClose(): void {
 		this._infoDialog?.close();
 	}

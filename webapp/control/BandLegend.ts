@@ -8,7 +8,7 @@ import Control from "sap/ui/core/Control";
 import type { MetadataOptions } from "sap/ui/core/Element";
 import type RenderManager from "sap/ui/core/RenderManager";
 
-/** Ein Frequenzbereich der Legende. */
+/** A frequency range of the legend. */
 export interface LegendBand {
 	label: string;
 	title: string;
@@ -17,25 +17,25 @@ export interface LegendBand {
 }
 
 /**
- * Feine Legende über dem Frequenzregler: nur Text, ein senkrechter Strich am Bereichsanfang und eine dünne
- * Linie bis zum nächsten Bereich. Keine Hervorhebung.
+ * Fine legend above the frequency slider: text only, a vertical line at the start of each range and a thin
+ * line to the next range. No highlighting.
  *
- * Eigenschaft `bands`: Liste von {@link LegendBand}.
+ * Property `bands`: list of {@link LegendBand}.
  *
  * @namespace de.itsfullofstars.tonecheck.control
  */
 export default class BandLegend extends Control {
 	/**
-	 * Erzeugt das Control, wahlweise nur mit ID oder nur mit Settings.
+	 * Creates the control, either with an ID only or with settings only.
 	 *
-	 * @param id - ID des Controls oder die Settings (`$BandLegendSettings`); ohne ID vergibt UI5 eine
+	 * @param id - ID of the control, or the settings (`$BandLegendSettings`); without an ID, UI5 generates one
 	 */
 	constructor(id?: string | $BandLegendSettings);
 	/**
-	 * Erzeugt das Control.
+	 * Creates the control.
 	 *
-	 * @param id - ID des Controls
-	 * @param settings - Anfangswerte der Eigenschaften (`$BandLegendSettings`, Typen in `BandLegend.gen.d.ts`)
+	 * @param id - ID of the control
+	 * @param settings - initial property values (`$BandLegendSettings`, types in `BandLegend.gen.d.ts`)
 	 */
 	constructor(id?: string, settings?: $BandLegendSettings);
 	constructor(id?: string, settings?: $BandLegendSettings) {
@@ -43,8 +43,8 @@ export default class BandLegend extends Control {
 	}
 
 	/**
-	 * Control-Metadaten: Eigenschaften, Assoziationen und Events. Getter und Setter erzeugt UI5 daraus
-	 * (Typen in `BandLegend.gen.d.ts`).
+	 * Control metadata: properties, associations and events. UI5 generates getters and setters
+	 * from it (types in `BandLegend.gen.d.ts`).
 	 */
 	static readonly metadata: MetadataOptions = {
 		properties: {
@@ -53,14 +53,14 @@ export default class BandLegend extends Control {
 		}
 	};
 
-	/** Renderer (apiVersion 2, DOM-Patching). */
+	/** Renderer (apiVersion 2, DOM patching). */
 	static renderer = {
 		apiVersion: 2,
 		/**
-		 * Schreibt das HTML des Controls.
+		 * Writes the HTML of the control.
 		 *
 		 * @param rm - RenderManager
-		 * @param ctrl - das zu rendernde Control
+		 * @param ctrl - the control to render
 		 */
 		render(rm: RenderManager, ctrl: BandLegend): void {
 			rm.openStart("div", ctrl);

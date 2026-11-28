@@ -1,68 +1,68 @@
 /**
- * Trennfrequenzen der Lautsprecher: Prüfung und Speicherung im localStorage.
+ * Crossover frequencies of the speakers: validation and storage in localStorage.
  *
  * @packageDocumentation
  */
 
-/** Bauart der Lautsprecher: 2-Wege oder 3-Wege. */
+/** Speaker design: 2-way or 3-way. */
 export type Ways = 2 | 3;
 /**
- * Trennfrequenz: `sub` = Obergrenze Subwoofer-Bereich, `mid` = Tief-/Mitteltöner (nur 3-Wege),
- * `high` = Übergang zum Hochtöner.
+ * Crossover frequency: `sub` = upper limit of the subwoofer range, `mid` = woofer/midrange (3-way only),
+ * `high` = transition to the tweeter.
  */
 export type XoKey = "sub" | "mid" | "high";
-/** Trennfrequenzen in Hz, streng aufsteigend (`sub` kleiner als `mid` kleiner als `high`). */
+/** Crossover frequencies in Hz, strictly ascending (`sub` below `mid` below `high`). */
 export type Crossover = Record<XoKey, number>;
 
-/** Schlüssel im localStorage. */
+/** Key in localStorage. */
 const KEY = "tg-crossover";
-/** Standardwerte je Bauart. */
+/** Default values per design. */
 const DEFAULTS: Record<Ways, Crossover> = {
 	2: { sub: 40, mid: 250, high: 2500 },
 	3: { sub: 40, mid: 250, high: 3000 }
 };
-/** Kleinste erlaubte Trennfrequenz in Hz. */
+/** Smallest allowed crossover frequency in Hz. */
 const MIN = 20;
-/** Größte erlaubte Trennfrequenz in Hz. */
+/** Largest allowed crossover frequency in Hz. */
 const MAX = 19999;
 
 /**
- * Trennfrequenzen (2-/3-Wege) prüfen und im localStorage halten.
- * Alle Zugriffe auf localStorage laufen in try/catch.
+ * Validates crossover frequencies (2-/3-way) and keeps them in localStorage.
+ * All localStorage access is wrapped in try/catch.
  */
 const CrossoverStore = {
-	/** Kleinste erlaubte Trennfrequenz in Hz. */
+	/** Smallest allowed crossover frequency in Hz. */
 	MIN,
-	/** Größte erlaubte Trennfrequenz in Hz. */
+	/** Largest allowed crossover frequency in Hz. */
 	MAX,
 
 	/**
-	 * Standardwerte einer Bauart.
+	 * Default values of a design.
 	 *
-	 * @param ways - Bauart
-	 * @returns Kopie der Standardwerte
+	 * @param ways - design
+	 * @returns copy of the default values
 	 */
 	defaults(ways: Ways): Crossover {
 		return Object.assign({}, DEFAULTS[ways === 2 ? 2 : 3]);
 	},
 
 	/**
-	 * Welche Trennfrequenzen bei der Bauart gelten.
+	 * Which crossover frequencies apply to the design.
 	 *
-	 * @param ways - Bauart
-	 * @returns `sub` und `high`, bei 3-Wege zusätzlich `mid`
+	 * @param ways - design
+	 * @returns `sub` and `high`, plus `mid` for 3-way
 	 */
 	keys(ways: Ways): XoKey[] {
 		return ways === 3 ? ["sub", "mid", "high"] : ["sub", "high"];
 	},
 
 	/**
-	 * Erlaubter Bereich für eine Trennfrequenz, abhängig von den Nachbarwerten (streng aufsteigend).
+	 * Allowed range for a crossover frequency, depending on the neighboring values (strictly ascending).
 	 *
-	 * @param key - Trennfrequenz
-	 * @param ways - Bauart
-	 * @param xo - aktuelle Werte
-	 * @returns kleinster und größter erlaubter Wert in Hz
+	 * @param key - crossover frequency
+	 * @param ways - design
+	 * @param xo - current values
+	 * @returns smallest and largest allowed value in Hz
 	 */
 	bounds(key: XoKey, ways: Ways, xo: Crossover): [number, number] {
 		if (key === "sub") {
@@ -75,11 +75,11 @@ const CrossoverStore = {
 	},
 
 	/**
-	 * Prüft, ob alle Werte ganzzahlig, im erlaubten Bereich und streng aufsteigend sind.
+	 * Checks that all values are integers, within the allowed range and strictly ascending.
 	 *
-	 * @param ways - Bauart
-	 * @param xo - zu prüfende Werte
-	 * @returns `true`, wenn die Werte gültig sind
+	 * @param ways - design
+	 * @param xo - values to check
+	 * @returns `true` if the values are valid
 	 */
 	isValid(ways: Ways, xo: Crossover): boolean {
 		const ok = (v: number) => Number.isInteger(v) && v >= MIN && v <= MAX;
@@ -90,12 +90,12 @@ const CrossoverStore = {
 	},
 
 	/**
-	 * Wechsel der Bauart: bei 3-Wege muss der Mitteltöner zwischen den anderen Werten liegen,
-	 * sonst gelten die Standardwerte.
+	 * Change of design: for 3-way the midrange value must lie between the others,
+	 * otherwise the defaults apply.
 	 *
-	 * @param ways - neue Bauart
-	 * @param xo - bisherige Werte
-	 * @returns Werte für die neue Bauart
+	 * @param ways - new design
+	 * @param xo - previous values
+	 * @returns values for the new design
 	 */
 	switchWays(ways: Ways, xo: Crossover): Crossover {
 		if (ways === 3 && !CrossoverStore.isValid(3, xo)) {
@@ -105,9 +105,9 @@ const CrossoverStore = {
 	},
 
 	/**
-	 * Liest Bauart und Trennfrequenzen aus dem localStorage.
+	 * Reads design and crossover frequencies from localStorage.
 	 *
-	 * @returns gespeicherte Werte, oder 3-Wege mit Standardwerten, wenn nichts Gültiges gespeichert ist
+	 * @returns stored values, or 3-way with defaults if nothing valid is stored
 	 */
 	load(): { ways: Ways; xo: Crossover } {
 		let saved: { ways?: unknown; xo?: Partial<Crossover> } | null = null;
@@ -126,17 +126,17 @@ const CrossoverStore = {
 	},
 
 	/**
-	 * Speichert Bauart und Trennfrequenzen. Ohne verfügbaren Speicher (z. B. privater Modus) gelten
-	 * die Werte nur für diese Sitzung.
+	 * Stores design and crossover frequencies. Without available storage (e.g. private mode) the values
+	 * only apply to the current session.
 	 *
-	 * @param ways - Bauart
-	 * @param xo - Trennfrequenzen
+	 * @param ways - design
+	 * @param xo - crossover frequencies
 	 */
 	save(ways: Ways, xo: Crossover): void {
 		try {
 			window.localStorage.setItem(KEY, JSON.stringify({ ways, xo: { sub: xo.sub, mid: xo.mid, high: xo.high } }));
 		} catch {
-			// Speicher nicht verfügbar (z. B. privater Modus): Werte gelten nur für diese Sitzung.
+			// Storage not available (e.g. private mode): values only apply to this session.
 		}
 	}
 };

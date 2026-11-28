@@ -8,30 +8,30 @@ import Control from "sap/ui/core/Control";
 import type { MetadataOptions } from "sap/ui/core/Element";
 import type RenderManager from "sap/ui/core/RenderManager";
 
-/** Ein Segment der Fortschrittsanzeige. */
+/** A segment of the progress indicator. */
 export interface Step {
 	state: "yes" | "no" | "current" | "open";
 }
 
 /**
- * Fortschritt im Hörtest: ein Segment je Testfrequenz. Eigenschaft `text`: Zusammenfassung für Screenreader.
+ * Progress of the hearing test: one segment per test frequency. Property `text`: summary for screen readers.
  *
- * Eigenschaft `steps`: Liste von {@link Step}.
+ * Property `steps`: list of {@link Step}.
  *
  * @namespace de.itsfullofstars.tonecheck.control
  */
 export default class StepIndicator extends Control {
 	/**
-	 * Erzeugt das Control, wahlweise nur mit ID oder nur mit Settings.
+	 * Creates the control, either with an ID only or with settings only.
 	 *
-	 * @param id - ID des Controls oder die Settings (`$StepIndicatorSettings`); ohne ID vergibt UI5 eine
+	 * @param id - ID of the control, or the settings (`$StepIndicatorSettings`); without an ID, UI5 generates one
 	 */
 	constructor(id?: string | $StepIndicatorSettings);
 	/**
-	 * Erzeugt das Control.
+	 * Creates the control.
 	 *
-	 * @param id - ID des Controls
-	 * @param settings - Anfangswerte der Eigenschaften (`$StepIndicatorSettings`, Typen in `StepIndicator.gen.d.ts`)
+	 * @param id - ID of the control
+	 * @param settings - initial property values (`$StepIndicatorSettings`, types in `StepIndicator.gen.d.ts`)
 	 */
 	constructor(id?: string, settings?: $StepIndicatorSettings);
 	constructor(id?: string, settings?: $StepIndicatorSettings) {
@@ -39,8 +39,8 @@ export default class StepIndicator extends Control {
 	}
 
 	/**
-	 * Control-Metadaten: Eigenschaften, Assoziationen und Events. Getter und Setter erzeugt UI5 daraus
-	 * (Typen in `StepIndicator.gen.d.ts`).
+	 * Control metadata: properties, associations and events. UI5 generates getters and setters
+	 * from it (types in `StepIndicator.gen.d.ts`).
 	 */
 	static readonly metadata: MetadataOptions = {
 		properties: {
@@ -49,14 +49,14 @@ export default class StepIndicator extends Control {
 		}
 	};
 
-	/** Renderer (apiVersion 2, DOM-Patching). */
+	/** Renderer (apiVersion 2, DOM patching). */
 	static renderer = {
 		apiVersion: 2,
 		/**
-		 * Schreibt das HTML des Controls.
+		 * Writes the HTML of the control.
 		 *
 		 * @param rm - RenderManager
-		 * @param ctrl - das zu rendernde Control
+		 * @param ctrl - the control to render
 		 */
 		render(rm: RenderManager, ctrl: StepIndicator): void {
 			rm.openStart("div", ctrl);

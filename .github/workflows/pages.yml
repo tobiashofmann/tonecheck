@@ -1,11 +1,11 @@
-# Baut die App bei jedem veröffentlichten Release und stellt sie auf GitHub Pages bereit.
-# Voraussetzung (einmalig): Settings › Pages › Build and deployment › Source = "GitHub Actions".
+# Builds the app for every published release and deploys it to GitHub Pages.
+# Prerequisite (once): Settings › Pages › Build and deployment › Source = "GitHub Actions".
 name: GitHub Pages
 
 on:
   release:
     types: [published]
-  workflow_dispatch: # manuell neu veröffentlichen (Actions › GitHub Pages › Run workflow)
+  workflow_dispatch: # republish manually (Actions › GitHub Pages › Run workflow)
 
 permissions:
   contents: read
@@ -27,7 +27,7 @@ jobs:
           node-version: 24
           cache: npm
 
-      - name: UI5-Framework-Cache
+      - name: UI5 framework cache
         uses: actions/cache@v6
         with:
           path: ~/.ui5
@@ -35,7 +35,7 @@ jobs:
 
       - run: npm ci
 
-      - name: Version aus dem Release-Tag übernehmen
+      - name: Take version from the release tag
         if: github.event_name == 'release'
         env:
           TAG: ${{ github.event.release.tag_name }}

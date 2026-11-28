@@ -1,9 +1,9 @@
-/* Tone Check – ergänzende Styles zu sap_horizon. Farben ausschließlich über Theming-Parameter. */
+/* Tone Check – additional styles for sap_horizon. Colors only via theming parameters. */
 
 :root {
 	--tgMaxWidth: 1280px;
 	--tgPad: 2rem;
-	--tgSliderInset: 1rem; /* Abstand der Reglerschiene zum Rand des sap.m.Slider */
+	--tgSliderInset: 1rem; /* distance of the slider track from the edge of the sap.m.Slider */
 }
 
 @media (max-width: 599px) {
@@ -12,7 +12,7 @@
 	}
 }
 
-/* ---------- Kopfbereich ---------- */
+/* ---------- Header ---------- */
 
 .tgHeader {
 	background: var(--sapObjectHeader_Background);
@@ -62,7 +62,7 @@
 	background: transparent;
 }
 
-/* ---------- Seitenlayout ---------- */
+/* ---------- Page layout ---------- */
 
 .tgContent {
 	box-sizing: border-box;
@@ -94,7 +94,7 @@
 	flex: 1 1 420px;
 }
 
-/* Bei schmalen Fenstern dürfen die Basisbreiten nicht über den Rand ragen. */
+/* In narrow windows the base widths must not extend beyond the edge. */
 @media (max-width: 599px) {
 	.tgColMain,
 	.tgColSide,
@@ -103,7 +103,7 @@
 	}
 }
 
-/* ---------- Karten ---------- */
+/* ---------- Cards ---------- */
 
 .tgCard {
 	width: 100%;
@@ -161,7 +161,7 @@
 	min-width: 11rem;
 }
 
-/* ---------- Typografie ---------- */
+/* ---------- Typography ---------- */
 
 .tgLabelColor.sapMText,
 .tgLabelColor {
@@ -230,7 +230,7 @@
 	line-height: 1.5;
 }
 
-/* ---------- Grafiken (SVG) ---------- */
+/* ---------- Graphics (SVG) ---------- */
 
 .tgPlot {
 	box-sizing: border-box;
@@ -309,7 +309,7 @@
 	min-height: calc(180px + 1.5rem);
 }
 
-/* ---------- Frequenzskala ---------- */
+/* ---------- Frequency scale ---------- */
 
 .tgFreqBlock {
 	gap: 0.375rem;
@@ -349,7 +349,7 @@
 	container-type: inline-size;
 }
 
-/* Zu schmale Bereiche (Smartphone) zeigen nur Strich und Linie; der Name steht im Tooltip. */
+/* Ranges that are too narrow (phone) show only the tick and line; the name is in the tooltip. */
 @container (max-width: 2.25rem) {
 	.tgBandLegendItem > span {
 		visibility: hidden;
@@ -418,7 +418,7 @@
 	box-shadow: inset 0 0 0 1px var(--sapSelectedColor, #0064d9), inset 0 -3px 0 var(--sapSelectedColor, #0064d9);
 }
 
-/* ---------- Feinschritte ---------- */
+/* ---------- Fine steps ---------- */
 
 .tgStepRow {
 	gap: 0.5rem;
@@ -429,7 +429,7 @@
 	margin: 0 0.25rem;
 }
 
-/* ---------- Trennfrequenzen ---------- */
+/* ---------- Crossover frequencies ---------- */
 
 .tgXoGrid {
 	flex: 1 1 360px;
@@ -450,7 +450,7 @@
 	min-width: 0;
 }
 
-/* ---------- Kanalwahl ---------- */
+/* ---------- Channel selection ---------- */
 
 .tgChannels {
 	display: grid;
@@ -528,7 +528,7 @@
 	fill: var(--tgSpk);
 }
 
-/* ---------- Subwoofer-Kacheln ---------- */
+/* ---------- Subwoofer tiles ---------- */
 
 .tgSubTile.sapMBtn {
 	height: auto;
@@ -557,7 +557,7 @@
 	font-size: 1.75rem;
 }
 
-/* Einheit unter der Zahl; der vollständige Wert steht im Tooltip */
+/* Unit below the number; the full value is in the tooltip */
 .tgSubTile .sapMBtnContent::after {
 	content: "Hz";
 	font-family: var(--sapFontFamily);
@@ -575,7 +575,7 @@
 	}
 }
 
-/* ---------- Fortschritt und Pegel ---------- */
+/* ---------- Progress and level ---------- */
 
 .tgThinBar.sapMPI {
 	margin: 0;
@@ -600,7 +600,7 @@
 	line-height: 1.45;
 }
 
-/* ---------- Hörtest ---------- */
+/* ---------- Hearing test ---------- */
 
 .tgStage {
 	background: var(--sapBackgroundColor);
@@ -638,13 +638,13 @@
 	background: var(--sapList_SelectionBackgroundColor, #ebf8ff);
 }
 
-/* ---------- Aufnahme ---------- */
+/* ---------- Recording ---------- */
 
 .tgSwitchRow {
 	gap: 0.75rem;
 }
 
-/* ---------- Info-Dialog ---------- */
+/* ---------- Info dialog ---------- */
 
 .tgInfoDialog .sapMDialogSection {
 	max-height: 90vh;
@@ -675,7 +675,7 @@
 	padding: 0.75rem 0;
 }
 
-/* Vier Wellenformen passen auch in die schmale Seitenspalte (ca. 290 px) */
+/* Four waveforms also fit into the narrow side column (about 290 px) */
 .tgDenseSeg .sapMSegBBtn {
 	box-sizing: border-box;
 	padding-left: 2px;
@@ -692,13 +692,13 @@
 	flex: none;
 }
 
-/* Karteninhalt immer über die volle Kartenbreite */
+/* Card content always spans the full card width */
 .tgCard .sapFCardContent > * {
 	flex: 1 1 auto;
 	min-width: 0;
 }
 
-/* Schmale Balken ohne Status-Symbol und Endpunkte */
+/* Narrow bars without status icon and end points */
 .tgThinBar.sapMPI::before,
 .tgThinBar.sapMPI::after,
 .tgThinBar .sapMPIBar::before,
@@ -712,7 +712,7 @@
 	padding: 0;
 }
 
-/* Feinschritte auf dem Smartphone: 3 Spalten, Eingabefeld über die ganze Breite */
+/* Fine steps on phones: 3 columns, input field across the full width */
 @media (max-width: 599px) {
 	.tgStepRow {
 		display: grid;
@@ -742,7 +742,7 @@
 	grid-column: 1 / -1;
 }
 
-/* Smartphone: alle vier Tabs passen ab 360 px ohne Überlauf in die Leiste */
+/* Phone: all four tabs fit into the bar without overflow from 360 px */
 @media (max-width: 599px) {
 	.tgTabs > .sapMITH {
 		padding-left: 0.5rem;
@@ -763,7 +763,7 @@
 	}
 }
 
-/* ---------- Hörtest: Vergleich mit Altersgruppen ---------- */
+/* ---------- Hearing test: comparison with age groups ---------- */
 
 .tgAgeScale {
 	list-style: none;
@@ -821,7 +821,7 @@
 	font-weight: bold;
 }
 
-/* Smartphone: Skala als Liste, oben jung (hohe Frequenz), unten alt */
+/* Phone: scale as a list, young (high frequency) at the top, old at the bottom */
 @media (max-width: 599px) {
 	.tgAgeScale {
 		display: flex;

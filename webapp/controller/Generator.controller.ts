@@ -1,5 +1,5 @@
 /**
- * Controller des Tabs „Generator“.
+ * Controller of the “Generator” tab.
  *
  * @packageDocumentation
  */
@@ -16,116 +16,116 @@ import type { Channel, StepKind, Wave } from "../model/AppState";
 import type { XoKey } from "../model/CrossoverStore";
 
 /**
- * Controller des Tabs „Generator“: Frequenz, Wellenform, Lautstärke, Kanal und Trennfrequenzen.
+ * Controller of the “Generator” tab: frequency, waveform, volume, channel and crossover frequencies.
  *
  * @namespace de.itsfullofstars.tonecheck.controller
  */
 export default class Generator extends BaseController {
-	/** Startet oder stoppt den Ton des Generators. */
+	/** Starts or stops the generator tone. */
 	onTogglePlay(): void {
 		this.state().toggleGen();
 	}
 
 	/**
-	 * Frequenzregler bewegt.
+	 * Frequency slider moved.
 	 *
-	 * @param event - liveChange-Event; Wert ist die Position 0–1000 auf der logarithmischen Achse
+	 * @param event - liveChange event; the value is the position 0–1000 on the logarithmic axis
 	 */
 	onFreqSlider(event: Slider$LiveChangeEvent): void {
 		this.state().setSliderPos(Number(event.getParameter("value")));
 	}
 
 	/**
-	 * Frequenz schrittweise ändern (Oktave, ±10 Hz, ±1 Hz).
+	 * Changes the frequency step by step (octave, ±10 Hz, ±1 Hz).
 	 *
-	 * @param kind - Art des Schritts
+	 * @param kind - kind of step
 	 */
 	onStep(kind: StepKind): void {
 		this.state().step(kind);
 	}
 
 	/**
-	 * Eingabe im Hz-Feld während des Tippens; gültige Werte gelten sofort.
+	 * Input in the Hz field while typing; valid values apply immediately.
 	 *
-	 * @param event - liveChange-Event des Eingabefelds
+	 * @param event - liveChange event of the input field
 	 */
 	onFreqLiveChange(event: Input$LiveChangeEvent): void {
 		this.state().freqInput(event.getParameter("value") ?? "", false);
 	}
 
 	/**
-	 * Eingabe im Hz-Feld abgeschlossen (Enter oder Fokusverlust); gültige Werte werden normalisiert.
+	 * Input in the Hz field finished (Enter or focus loss); valid values are normalized.
 	 *
-	 * @param event - change-Event des Eingabefelds
+	 * @param event - change event of the input field
 	 */
 	onFreqChange(event: InputBase$ChangeEvent): void {
 		this.state().freqInput(event.getParameter("value") ?? "", true);
 	}
 
 	/**
-	 * Bauart der Lautsprecher wählen (2- oder 3-Wege).
+	 * Selects the speaker design (2-way or 3-way).
 	 *
-	 * @param event - selectionChange-Event; Schlüssel `2` oder `3`
+	 * @param event - selectionChange event; key `2` or `3`
 	 */
 	onWays(event: SegmentedButton$SelectionChangeEvent): void {
 		this.state().setWays(this.selectedKey(event));
 	}
 
 	/**
-	 * Eingabe einer Trennfrequenz.
+	 * Input of a crossover frequency.
 	 *
-	 * @param event - liveChange-Event des Eingabefelds
-	 * @param key - welche Trennfrequenz geändert wird
+	 * @param event - liveChange event of the input field
+	 * @param key - which crossover frequency changes
 	 */
 	onXo(event: Input$LiveChangeEvent, key: XoKey): void {
 		this.state().xoInput(key, event.getParameter("value") ?? "");
 	}
 
-	/** Setzt die Trennfrequenzen der aktuellen Bauart auf die Standardwerte. */
+	/** Resets the crossover frequencies of the current design to the defaults. */
 	onResetXo(): void {
 		this.state().resetCrossover();
 	}
 
 	/**
-	 * Wellenform wählen.
+	 * Selects the waveform.
 	 *
-	 * @param event - selectionChange-Event; Schlüssel ist die Wellenform
+	 * @param event - selectionChange event; the key is the waveform
 	 */
 	onWave(event: SegmentedButton$SelectionChangeEvent): void {
 		this.state().setWave(this.selectedKey(event) as Wave);
 	}
 
 	/**
-	 * Lautstärke ändern.
+	 * Changes the volume.
 	 *
-	 * @param event - liveChange-Event des Reglers (0–100)
+	 * @param event - liveChange event of the slider (0–100)
 	 */
 	onVolume(event: Slider$LiveChangeEvent): void {
 		this.state().setVolume(Number(event.getParameter("value")));
 	}
 
 	/**
-	 * Kanal wählen (links, Mitte, rechts).
+	 * Selects the channel (left, center, right).
 	 *
-	 * @param event - change-Event des `ChannelPicker`
+	 * @param event - change event of the `ChannelPicker`
 	 */
 	onChannel(event: ChannelPicker$ChangeEvent): void {
 		this.state().setChannel(event.getParameter("key") as Channel);
 	}
 
 	/**
-	 * Sanftes Ein- und Ausblenden ein- oder ausschalten.
+	 * Switches smooth fade-in and fade-out on or off.
 	 *
-	 * @param event - change-Event des Switch
+	 * @param event - change event of the switch
 	 */
 	onFade(event: Switch$ChangeEvent): void {
 		this.state().setFade(!!event.getParameter("state"));
 	}
 
 	/**
-	 * Schnellwahl: setzt die Frequenz der gedrückten Schaltfläche.
+	 * Quick select: sets the frequency of the pressed button.
 	 *
-	 * @param event - press-Event; die Frequenz kommt aus dem Binding-Kontext
+	 * @param event - press event; the frequency comes from the binding context
 	 */
 	onPreset(event: Button$PressEvent): void {
 		const freq = this.contextValue<number>(event, "freq");

@@ -27,6 +27,9 @@ Autor: Tobias Hofmann · Lizenz: ISC · Repo: github.com/tobiashofmann/tonecheck
 
 ## Entwicklung
 
+- Sprache im Code: Englisch – Bezeichner (Variablen, Methoden, Klassen, Dateinamen), Kommentare,
+  TSDoc und Kommentare in CSS, XML, YAML und i18n-Dateien. Deutsch nur in den Texten von `i18n_de.properties`.
+- Commit-Nachrichten auf Englisch.
 - TypeScript (kein JavaScript in `webapp/`): ES-Module und ES-Klassen, Typen aus
   `@openui5/types`. `ui5-tooling-transpile` übersetzt beim `npm start` (Middleware)
   und beim Build (Task) nach UI5-AMD; `.ts`-Dateien landen nicht in `dist/`.
@@ -47,7 +50,7 @@ Autor: Tobias Hofmann · Lizenz: ISC · Repo: github.com/tobiashofmann/tonecheck
 - Typen für Module ohne `@openui5/types`-Deklaration: `types/*.d.ts`
 - Namespace der App: `de.itsfullofstars.tonecheck` (manifest `sap.app.id`, Pfade `de/itsfullofstars/tonecheck/…`)
 - TSDoc: jede Klasse, Methode, Funktion, jeder Typ und jedes Modul (`@packageDocumentation`) ist dokumentiert
-  (Deutsch, `@param name - …`, `@returns …`). `npm run docs:check` prüft das (TypeDoc, Warnungen = Fehler);
+  (Englisch, `@param name - …`, `@returns …`). `npm run docs:check` prüft das (TypeDoc, Warnungen = Fehler);
   `npm run docs` erzeugt die HTML-Doku in `docs/api/` (nicht eingecheckt). Die UI5-Angabe `@namespace`
   wird in der Doku ausgeblendet; Links auf Default-Exporte: `{@link model/AppState!AppState | AppState}`.
 - Sprachen: en (`i18n.properties`, Rückfallsprache), de, es, fr, it, pt, pt_BR – Texte nur in
