@@ -1,7 +1,9 @@
 import UIComponent from "sap/ui/core/UIComponent";
 import Device from "sap/ui/Device";
+import Localization from "sap/base/i18n/Localization";
 import type ResourceModel from "sap/ui/model/resource/ResourceModel";
 import AppState from "./model/AppState";
+import fmt from "./model/formatter";
 
 type MediaParams = { name?: string };
 
@@ -19,6 +21,11 @@ export default class Component extends UIComponent {
 
 	init(): void {
 		super.init();
+
+		// Sprache der Oberfläche (Browser oder ?sap-ui-language=…) auch für Zahlenformate
+		const lang = Localization.getLanguageTag().toString();
+		fmt.configure({ locale: lang });
+		document.documentElement.lang = lang;
 
 		this._state = new AppState(
 			sap.ui.require.toUrl("tonegen/model/RecorderWorklet.js"),

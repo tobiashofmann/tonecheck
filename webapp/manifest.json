@@ -5,7 +5,7 @@
 		"type": "application",
 		"i18n": {
 			"bundleName": "tonegen.i18n.i18n",
-			"supportedLocales": ["", "de"],
+			"supportedLocales": ["", "de", "es", "fr", "it", "pt", "pt_BR"],
 			"fallbackLocale": ""
 		},
 		"title": "{{appTitle}}",
@@ -38,7 +38,7 @@
 				"settings": {
 					"bundleName": "tonegen.i18n.i18n",
 					"async": true,
-					"supportedLocales": ["", "de"],
+					"supportedLocales": ["", "de", "es", "fr", "it", "pt", "pt_BR"],
 					"fallbackLocale": ""
 				}
 			}

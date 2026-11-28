@@ -45,7 +45,10 @@ Autor: Tobias Hofmann · Lizenz: ISC · Repo: github.com/tobiashofmann/tonecheck
   Aufnahme über `model/RecorderWorklet.ts` (AudioWorklet: kein `import`/`export`,
   sonst wird es in sap.ui.define verpackt; eigene Typprüfung über `tsconfig.worklet.json`)
 - Typen für Module ohne `@openui5/types`-Deklaration: `types/*.d.ts`
-- Texte nur in `webapp/i18n/i18n.properties` (und `i18n_de.properties` synchron halten)
+- Sprachen: en (`i18n.properties`, Rückfallsprache), de, es, fr, it, pt, pt_BR – Texte nur in
+  `webapp/i18n/`, alle Dateien mit denselben Schlüsseln (neue Schlüssel in jeder Sprache anlegen).
+  Kein gerades Apostroph `'` in Texten (MessageFormat), stattdessen `’`. Sprache folgt dem Browser,
+  Test mit `?sap-ui-language=fr`; Zahlenformat über `formatter.configure()` (Component).
 
 ## Veröffentlichung
 

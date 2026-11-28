@@ -1,6 +1,21 @@
-const LOCALE = "de-DE";
 const MINUS = "−";
-const NOTE_NAMES = ["C", "C♯", "D", "D♯", "E", "F", "F♯", "G", "G♯", "A", "A♯", "H"];
+
+/** Sprachabhängige Einstellungen, gesetzt über formatter.configure(). */
+const cfg = {
+	locale: "en",
+	noteNames: ["C", "C♯", "D", "D♯", "E", "F", "F♯", "G", "G♯", "A", "A♯", "B"],
+	cent: "cents",
+	group: ","
+};
+
+export interface FormatterConfig {
+	/** BCP-47-Sprachcode, z. B. "de", "pt-BR" */
+	locale?: string;
+	/** zwölf Notennamen ab C */
+	noteNames?: string[];
+	/** Einheit der Tonhöhenabweichung, z. B. "Cent" */
+	cent?: string;
+}
 
 export interface HzParts {
 	value: string;
@@ -13,15 +28,29 @@ export interface Note {
 }
 
 /**
- * Zahl- und Einheitenformate im deutschen Format, mit typografischem Minus.
- * Bewusst ohne Abhängigkeit zu UI5-Controls.
+ * Zahl- und Einheitenformate in der Sprache der Oberfläche, mit typografischem Minus.
+ * Bewusst ohne Abhängigkeit zu UI5; die Sprache kommt über configure().
  */
 const formatter = {
 	MIN_HZ: 20,
 	MAX_HZ: 20000,
 
+	configure(c: FormatterConfig): void {
+		if (c.locale) {
+			cfg.locale = c.locale;
+			const parts = new Intl.NumberFormat(c.locale).formatToParts(10000);
+			cfg.group = parts.find((p) => p.type === "group")?.value ?? "";
+		}
+		if (c.noteNames && c.noteNames.length === 12) {
+			cfg.noteNames = c.noteNames;
+		}
+		if (c.cent) {
+			cfg.cent = c.cent;
+		}
+	},
+
 	num(v: number, opts?: Intl.NumberFormatOptions): string {
-		return v.toLocaleString(LOCALE, opts).replace("-", MINUS);
+		return v.toLocaleString(cfg.locale, opts).replace("-", MINUS);
 	},
 
 	signed(v: number, opts?: Intl.NumberFormatOptions): string {
@@ -55,20 +84,23 @@ const formatter = {
 		return /^\d+(\.\d+)?$/.test(t) ? Number(t) : NaN;
 	},
 
-	/** Ganzzahl, Tausenderpunkte erlaubt ("19.999"); NaN bei ungültigem Text. */
+	/** Ganzzahl, Tausendertrennzeichen der Sprache erlaubt ("19.999", "19,999", "19 999"); NaN bei ungültigem Text. */
 	parseInteger(s: unknown): number {
-		const t = String(s == null ? "" : s).trim().replace(/\./g, "");
+		let t = String(s == null ? "" : s).replace(/[\s\u00a0\u202f]/g, "");
+		if (cfg.group.trim()) {
+			t = t.split(cfg.group).join("");
+		}
 		return /^\d+$/.test(t) ? Number(t) : NaN;
 	},
 
-	/** Ton nach deutscher Notation, Bezug a¹ = 440 Hz. */
+	/** Ton mit Notennamen der Sprache und wissenschaftlicher Oktavzählung (A4 = 440 Hz). */
 	note(f: number): Note {
 		const n = 12 * Math.log2(f / 440) + 69;
 		const nr = Math.round(n);
 		const cents = Math.round((n - nr) * 100);
 		return {
-			name: NOTE_NAMES[((nr % 12) + 12) % 12] + (Math.floor(nr / 12) - 1),
-			cents: (cents < 0 ? MINUS : "+") + Math.abs(cents) + " Cent"
+			name: cfg.noteNames[((nr % 12) + 12) % 12] + (Math.floor(nr / 12) - 1),
+			cents: (cents < 0 ? MINUS : "+") + Math.abs(cents) + " " + cfg.cent
 		};
 	},
 

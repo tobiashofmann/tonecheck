@@ -5,7 +5,7 @@ Standalone-Web-App auf Basis von **OpenUI5** zum Erzeugen, Aufnehmen und Analysi
 - **Design-Vorlage:** <https://claude.ai/artifact/BKQ4xSYQjShYFZbn3cY2Zz>
   (Arbeitsfläche mit Desktop, Tablet, Smartphone – Hörtest, Smartphone – Aufnahme und Info-Dialog)
 - **Theme:** `sap_horizon` (Morning Horizon)
-- **Sprache der Oberfläche:** Deutsch (Texte in i18n, Englisch später möglich)
+- **Sprachen der Oberfläche:** Englisch (Rückfallsprache), Deutsch, Spanisch, Französisch, Italienisch, Portugiesisch (Portugal) und Portugiesisch (Brasilien). Die Sprache folgt dem Browser (oder `?sap-ui-language=xx`); Zahlen werden im Format dieser Sprache angezeigt. Die Beispiele in dieser Spezifikation sind deutsch.
 - **Autor:** Tobias Hofmann · **Lizenz:** ISC · **Repo:** `github.com/tobiashofmann/tonecheck`
 
 > Die Vorlage ist ein HTML/React-Mockup mit Fiori-Optik. Sie wird **nicht 1:1 übernommen**, sondern mit echten UI5-Controls nachgebaut (Zuordnung siehe Abschnitt 9). Die Audio-Logik im Quelltext der Desktop-Ansicht ist dagegen lauffähig und kann als Vorlage für den Controller bzw. die Audio-Klassen dienen.
@@ -26,7 +26,7 @@ Standalone-Web-App auf Basis von **OpenUI5** zum Erzeugen, Aufnehmen und Analysi
     - `Aufnahme läuft` (Information)
   - **„Alles stoppen“** (Negative), nur sichtbar, solange etwas spielt oder aufnimmt.
   - **Info-Button** (Transparent, Icon `sap-icon://information`, Tooltip/ARIA „Info“), öffnet den Info-Dialog.
-- Darunter die Tabs: **Generator · Subwoofer-Test · Hörtest · Aufnahme**. Auf dem Smartphone heißt der zweite Tab kurz „Subwoofer“.
+- Darunter die Tabs: **Generator · Subwoofer-Test · Hörtest · Aufnahme**. Auf dem Smartphone tragen die Tabs Kurzformen (`tab…Short`, z. B. „Subwoofer“), damit alle vier Tabs in jeder Sprache auf 390 px Breite passen.
 - **Ein Tabwechsel stoppt jede laufende Wiedergabe und Aufnahme.**
 
 ### Layout
@@ -43,7 +43,7 @@ Standalone-Web-App auf Basis von **OpenUI5** zum Erzeugen, Aufnehmen und Analysi
 
 1. **Frequenzanzeige:** großer Wert in 72 Light, z. B. `440` mit Einheit `Hz` bzw. `1,5 kHz` ab 1000 Hz.
    Darunter: `Ton A4 · +0 Cent · Wellenlänge 78 cm`.
-   - Ton nach deutscher Notation (`H` statt `B`), Bezugston a¹ = 440 Hz.
+   - Notennamen je Sprache (`noteNames` in i18n: deutsch `H`, englisch `B`, es/fr/it/pt Do Re Mi …), Oktavzählung überall wissenschaftlich (A4 = 440 Hz).
    - Wellenlänge = 343 m/s ÷ f, unter 1 m in cm angegeben.
 2. **Play-Button** rechts: `Ton abspielen` (Emphasized) bzw. `Stoppen` (Negative).
 3. **Wellenform-Vorschau** (SVG): zeigt die gewählte Form. Die Zahl der Perioden steigt mit der Frequenz von 1,5 bis 8, die Amplitude folgt der Lautstärke. Linie blau bei Wiedergabe, sonst grau.
@@ -253,7 +253,7 @@ In eigene Klassen auslagern, z. B. `model/AudioEngine.ts` und `model/Analyzer.ts
   - FFT: N = größte Zweierpotenz ≤ min(Länge, 32768), Ausschnitt aus der Mitte der Aufnahme, Hann-Fenster, Betrag normiert auf N/4, in dB.
   - Grundfrequenz: Maximum zwischen 20 Hz und 20 kHz, parabolische Interpolation über die Nachbar-Bins. „Ton erkannt“, wenn der Peak über −70 dB liegt.
   - Spektrum-Grafik: 150 logarithmische Bänder, je Band der maximale Wert.
-  - Ton und Cent: `n = 12·log2(f/440) + 69`. Notennamen C, C♯, D, D♯, E, F, F♯, G, G♯, A, A♯, H.
+  - Ton und Cent: `n = 12·log2(f/440) + 69`. Notennamen aus i18n (`noteNames`, Deutsch: C, C♯, D, D♯, E, F, F♯, G, G♯, A, A♯, H), Einheit `centUnit`.
 - **Unbegrenzte Aufnahme:** etwa 11 MB pro Minute bei 48 kHz Mono. Empfehlung: einen Ringpuffer der letzten 60 s halten und Pegel sowie Frequenz zusätzlich laufend messen.
 
 ---
@@ -273,7 +273,7 @@ In eigene Klassen auslagern, z. B. `model/AudioEngine.ts` und `model/Analyzer.ts
 │  ├─ control/                # eigene Controls: WavePreview, BandLegend, DriverBands,
 │  │                          #   ChannelPicker, LevelMeter, Waveform, Spectrum
 │  ├─ model/AudioEngine.ts, Analyzer.ts, CrossoverStore.ts, RecorderWorklet.ts
-│  ├─ i18n/i18n.properties, i18n_de.properties
+│  ├─ i18n/i18n.properties (Englisch), i18n_de, _es, _fr, _it, _pt, _pt_BR
 │  └─ css/style.css
 ├─ ui5.yaml                   # UI5 Tooling, OpenUI5 (sap.m, sap.f, sap.ui.layout), ui5-tooling-transpile
 ├─ tsconfig.json              # TypeScript, Typen aus @openui5/types
@@ -284,7 +284,7 @@ In eigene Klassen auslagern, z. B. `model/AudioEngine.ts` und `model/Analyzer.ts
 
 - Quellcode in **TypeScript** (ES-Module, ES-Klassen), kein JavaScript in `webapp/`.
 - Zustand in einem `JSONModel` (z. B. `freq`, `wave`, `vol`, `chan`, `fade`, `ways`, `xo`, `playing`, `rec*`, `hear*`). Die Grafiken binden daran.
-- Formatter für Hz/kHz und dBFS im deutschen Zahlenformat (`−` als Minuszeichen).
+- Formatter für Hz/kHz und dBFS im Zahlenformat der Oberflächensprache (`−` als Minuszeichen).
 - Die App braucht **HTTPS** (bzw. `localhost`), sonst gibt es kein Mikrofon.
 
 ---

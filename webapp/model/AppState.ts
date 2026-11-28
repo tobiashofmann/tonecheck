@@ -124,6 +124,7 @@ export default class AppState {
 
 	setBundle(bundle: ResourceBundle): void {
 		this._bundle = bundle;
+		fmt.configure({ noteNames: this.t("noteNames").split(","), cent: this.t("centUnit") });
 		this.update();
 	}
 

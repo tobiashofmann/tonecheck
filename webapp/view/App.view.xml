@@ -36,10 +36,10 @@
 					<IconTabFilter key="sub" text="{= ${app>/phone} ? ${i18n>tabSubwooferShort} : ${i18n>tabSubwoofer} }">
 						<mvc:XMLView viewName="tonegen.view.Subwoofer"/>
 					</IconTabFilter>
-					<IconTabFilter key="hear" text="{i18n>tabHear}">
+					<IconTabFilter key="hear" text="{= ${app>/phone} ? ${i18n>tabHearShort} : ${i18n>tabHear} }">
 						<mvc:XMLView viewName="tonegen.view.Hoertest"/>
 					</IconTabFilter>
-					<IconTabFilter key="rec" text="{i18n>tabRecord}">
+					<IconTabFilter key="rec" text="{= ${app>/phone} ? ${i18n>tabRecordShort} : ${i18n>tabRecord} }">
 						<mvc:XMLView viewName="tonegen.view.Aufnahme"/>
 					</IconTabFilter>
 				</items>
