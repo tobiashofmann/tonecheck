@@ -17,9 +17,11 @@
     "typecheck": "npm run gen && tsc --noEmit && tsc --noEmit -p tsconfig.worklet.json",
     "docs": "typedoc",
     "docs:check": "typedoc --emit none",
-    "lint": "ui5lint"
+    "lint": "ui5lint",
+    "sbom": "cyclonedx-npm --omit dev --output-format JSON --output-reproducible --output-file sbom.cdx.json"
   },
   "devDependencies": {
+    "@cyclonedx/cyclonedx-npm": "^7.0.1",
     "@openui5/types": "^1.154.0",
     "@types/audioworklet": "^0.0.102",
     "@ui5/cli": "^4.1.0",

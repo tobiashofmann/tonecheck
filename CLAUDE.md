@@ -34,6 +34,7 @@ Autor: Tobias Hofmann · Lizenz: ISC · Repo: github.com/tobiashofmann/tonecheck
   `@openui5/types`. `ui5-tooling-transpile` übersetzt beim `npm start` (Middleware)
   und beim Build (Task) nach UI5-AMD; `.ts`-Dateien landen nicht in `dist/`.
 - `npm install`, dann `npm start` (UI5 Tooling, http://localhost:8080/index.html)
+- `npm run sbom` → `sbom.cdx.json` (CycloneDX, nur Produktionsabhängigkeiten; nicht eingecheckt)
 - `npm run typecheck` → Interface-Generator + `tsc` (muss fehlerfrei bleiben),
   `npm run build` → `dist/`, `npm run lint` → UI5 Linter (muss ohne Befund bleiben)
 - Jede Klasse trägt `@namespace de.itsfullofstars.tonecheck…` im JSDoc (bestimmt den UI5-Klassennamen

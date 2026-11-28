@@ -164,5 +164,8 @@ dist/
 # API documentation (npm run docs)
 docs/api/
 
+# SBOM (npm run sbom)
+sbom.cdx.json
+
 # macOS
 .DS_Store
