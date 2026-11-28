@@ -12,13 +12,20 @@
   "scripts": {
     "start": "ui5 serve --open index.html",
     "serve": "ui5 serve",
-    "build": "ui5 build self-contained --all --clean-dest",
+    "build": "ui5 build self-contained --all --clean-dest --include-task=generateVersionInfo --exclude-task=minify",
     "gen": "ts-interface-generator --watch=false",
     "typecheck": "npm run gen && tsc --noEmit && tsc --noEmit -p tsconfig.worklet.json",
     "docs": "typedoc",
     "docs:check": "typedoc --emit none",
     "lint": "ui5lint",
     "sbom": "cyclonedx-npm --omit dev --output-format JSON --output-reproducible --output-file sbom.cdx.json"
+  },
+  "dependencies": {
+    "@openui5/sap.f": "1.154.0",
+    "@openui5/sap.m": "1.154.0",
+    "@openui5/sap.ui.core": "1.154.0",
+    "@openui5/sap.ui.layout": "1.154.0",
+    "@openui5/themelib_sap_horizon": "1.154.0"
   },
   "devDependencies": {
     "@cyclonedx/cyclonedx-npm": "^7.0.1",

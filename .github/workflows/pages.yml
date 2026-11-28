@@ -27,12 +27,6 @@ jobs:
           node-version: 24
           cache: npm
 
-      - name: UI5 framework cache
-        uses: actions/cache@v6
-        with:
-          path: ~/.ui5
-          key: ui5-${{ hashFiles('ui5.yaml') }}
-
       - run: npm ci
 
       - name: Take version from the release tag
