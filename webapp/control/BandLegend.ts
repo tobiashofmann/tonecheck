@@ -1,7 +1,14 @@
+/**
+ * Control `BandLegend`.
+ *
+ * @packageDocumentation
+ */
+
 import Control from "sap/ui/core/Control";
 import type { MetadataOptions } from "sap/ui/core/Element";
 import type RenderManager from "sap/ui/core/RenderManager";
 
+/** Ein Frequenzbereich der Legende. */
 export interface LegendBand {
 	label: string;
 	title: string;
@@ -10,20 +17,35 @@ export interface LegendBand {
 }
 
 /**
- * Feine Legende über dem Frequenzregler: nur Text, ein senkrechter Strich am
- * Bereichsanfang und eine dünne Linie bis zum nächsten Bereich. Keine Hervorhebung.
- * bands: [{ label, title, from, to }] mit from/to als Position 0…1 auf der Log-Achse.
+ * Feine Legende über dem Frequenzregler: nur Text, ein senkrechter Strich am Bereichsanfang und eine dünne
+ * Linie bis zum nächsten Bereich. Keine Hervorhebung.
+ *
+ * Eigenschaft `bands`: Liste von {@link LegendBand}.
  *
  * @namespace tonegen.control
  */
 export default class BandLegend extends Control {
-	// Konstruktor-Signaturen für TypeScript (Settings-Typ aus BandLegend.gen.d.ts)
+	/**
+	 * Erzeugt das Control, wahlweise nur mit ID oder nur mit Settings.
+	 *
+	 * @param id - ID des Controls oder die Settings (`$BandLegendSettings`); ohne ID vergibt UI5 eine
+	 */
 	constructor(id?: string | $BandLegendSettings);
+	/**
+	 * Erzeugt das Control.
+	 *
+	 * @param id - ID des Controls
+	 * @param settings - Anfangswerte der Eigenschaften (`$BandLegendSettings`, Typen in `BandLegend.gen.d.ts`)
+	 */
 	constructor(id?: string, settings?: $BandLegendSettings);
 	constructor(id?: string, settings?: $BandLegendSettings) {
 		super(id, settings);
 	}
 
+	/**
+	 * Control-Metadaten: Eigenschaften, Assoziationen und Events. Getter und Setter erzeugt UI5 daraus
+	 * (Typen in `BandLegend.gen.d.ts`).
+	 */
 	static readonly metadata: MetadataOptions = {
 		properties: {
 			bands: { type: "object", defaultValue: [] },
@@ -31,8 +53,15 @@ export default class BandLegend extends Control {
 		}
 	};
 
+	/** Renderer (apiVersion 2, DOM-Patching). */
 	static renderer = {
 		apiVersion: 2,
+		/**
+		 * Schreibt das HTML des Controls.
+		 *
+		 * @param rm - RenderManager
+		 * @param ctrl - das zu rendernde Control
+		 */
 		render(rm: RenderManager, ctrl: BandLegend): void {
 			rm.openStart("div", ctrl);
 			rm.class("tgBandLegend");

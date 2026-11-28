@@ -1,3 +1,9 @@
+/**
+ * Control `Spectrum`.
+ *
+ * @packageDocumentation
+ */
+
 import Control from "sap/ui/core/Control";
 import type { MetadataOptions } from "sap/ui/core/Element";
 import type RenderManager from "sap/ui/core/RenderManager";
@@ -5,18 +11,32 @@ import encodeXML from "sap/base/security/encodeXML";
 
 /**
  * Spektrum 20 Hz – 20 kHz (logarithmisch), Höhe 0 … −100 dB mit Rasterlinien alle 20 dB.
- * Gestrichelte Linie an der erkannten Grundfrequenz (peakX in viewBox-Einheiten 0…600, &lt; 0 = keine).
+ * Gestrichelte Linie an der erkannten Grundfrequenz (`peakX` in viewBox-Einheiten 0…600, negativ = keine).
  *
  * @namespace tonegen.control
  */
 export default class Spectrum extends Control {
-	// Konstruktor-Signaturen für TypeScript (Settings-Typ aus Spectrum.gen.d.ts)
+	/**
+	 * Erzeugt das Control, wahlweise nur mit ID oder nur mit Settings.
+	 *
+	 * @param id - ID des Controls oder die Settings (`$SpectrumSettings`); ohne ID vergibt UI5 eine
+	 */
 	constructor(id?: string | $SpectrumSettings);
+	/**
+	 * Erzeugt das Control.
+	 *
+	 * @param id - ID des Controls
+	 * @param settings - Anfangswerte der Eigenschaften (`$SpectrumSettings`, Typen in `Spectrum.gen.d.ts`)
+	 */
 	constructor(id?: string, settings?: $SpectrumSettings);
 	constructor(id?: string, settings?: $SpectrumSettings) {
 		super(id, settings);
 	}
 
+	/**
+	 * Control-Metadaten: Eigenschaften, Assoziationen und Events. Getter und Setter erzeugt UI5 daraus
+	 * (Typen in `Spectrum.gen.d.ts`).
+	 */
 	static readonly metadata: MetadataOptions = {
 		properties: {
 			path: { type: "string", defaultValue: "" },
@@ -25,8 +45,15 @@ export default class Spectrum extends Control {
 		}
 	};
 
+	/** Renderer (apiVersion 2, DOM-Patching). */
 	static renderer = {
 		apiVersion: 2,
+		/**
+		 * Schreibt das HTML des Controls.
+		 *
+		 * @param rm - RenderManager
+		 * @param ctrl - das zu rendernde Control
+		 */
 		render(rm: RenderManager, ctrl: Spectrum): void {
 			const x = ctrl.getPeakX();
 			let svg = "<svg class=\"tgPlotSvg\" viewBox=\"0 0 600 180\" preserveAspectRatio=\"none\" style=\"height:180px\""

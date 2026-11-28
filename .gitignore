@@ -160,3 +160,6 @@ vite.config.ts.timestamp-*
 node_modules/
 dist/
 .claude/settings.local.json
+
+# API-Dokumentation (npm run docs)
+docs/api/

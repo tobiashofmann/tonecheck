@@ -1,10 +1,26 @@
-const W = 600; // Breite der SVG-Zeichenfläche (viewBox)
-const WAVE_MID = 80; // Mittellinie der Wellenform (viewBox-Höhe 160)
+/**
+ * Auswertung einer Aufnahme: Pegel, Grundfrequenz und SVG-Grafiken.
+ *
+ * @packageDocumentation
+ */
+
+/** Breite der SVG-Zeichenfläche (viewBox). */
+const W = 600;
+/** Mittellinie der Wellenform (viewBox-Höhe 160). */
+const WAVE_MID = 80;
+/** Ausschlag der Wellenform bei Vollaussteuerung. */
 const WAVE_AMP = 70;
-const SPEC_H = 180; // Höhe der Spektrum-Fläche (viewBox), 0 … −100 dB
+/** Höhe der Spektrum-Fläche (viewBox), entspricht 0 … −100 dB. */
+const SPEC_H = 180;
+/** Zahl der logarithmischen Bänder im Spektrum. */
 const BANDS = 150;
 
-/** In-place Radix-2-FFT. */
+/**
+ * Radix-2-FFT, rechnet in place.
+ *
+ * @param re - Realteil; Länge muss eine Zweierpotenz sein
+ * @param im - Imaginärteil, gleiche Länge
+ */
 function fft(re: Float32Array, im: Float32Array): void {
 	const n = re.length;
 	for (let i = 1, j = 0; i < n; i++) {
@@ -43,16 +59,31 @@ function fft(re: Float32Array, im: Float32Array): void {
 	}
 }
 
+/**
+ * Pegel in dBFS, Untergrenze 1e-5 (−100 dB).
+ *
+ * @param v - Amplitude 0…1
+ * @returns Pegel in dBFS
+ */
 const dbfs = (v: number): number => 20 * Math.log10(Math.max(v, 1e-5));
 
+/** Ergebnis von {@link Analyzer.analyze}. */
 export interface AnalysisResult {
+	/** Ton erkannt (Spitze im Spektrum über −70 dB) */
 	found: boolean;
+	/** Grundfrequenz in Hz (parabolisch interpoliert) */
 	freq: number;
+	/** RMS-Pegel der ganzen Aufnahme in dBFS */
 	rms: number;
+	/** Spitzenpegel in dBFS */
 	peak: number;
+	/** Dauer in Sekunden */
 	duration: number;
+	/** SVG-Pfad der Hüllkurve (viewBox 600 × 160) */
 	envPath: string;
+	/** SVG-Pfad des Spektrums (viewBox 600 × 180) */
 	specPath: string;
+	/** x-Position der Grundfrequenz im Spektrum (0…600) */
 	peakX: number;
 }
 
@@ -61,10 +92,17 @@ export interface AnalysisResult {
  * Ohne Abhängigkeit zu UI5-Controls.
  */
 const Analyzer = {
+	/** Mindestlänge einer auswertbaren Aufnahme in Samples. */
 	MIN_SAMPLES: 4096,
+	/** Radix-2-FFT (in place), siehe Funktion `fft` in diesem Modul. */
 	fft,
 
-	/** Live-Oszilloskop: Linie über den Puffer, automatisch auf die Spitze skaliert. */
+	/**
+	 * Live-Oszilloskop: Linie über den Puffer, automatisch auf die Spitze skaliert.
+	 *
+	 * @param buf - Samples des aktuellen Fensters
+	 * @returns SVG-Pfad (viewBox 600 × 160)
+	 */
 	linePath(buf: ArrayLike<number>): string {
 		let pk = 0;
 		for (let i = 0; i < buf.length; i++) {
@@ -81,9 +119,12 @@ const Analyzer = {
 	},
 
 	/**
-	 * @param x Samples (Mono)
-	 * @param sr Abtastrate
-	 * @returns null, wenn die Aufnahme zu kurz ist
+	 * Wertet eine Aufnahme aus: RMS und Spitze, Hüllkurve, FFT (Hann-Fenster, Ausschnitt aus der Mitte),
+	 * Grundfrequenz und Spektrum in 150 logarithmischen Bändern.
+	 *
+	 * @param x - Samples (Mono)
+	 * @param sr - Abtastrate in Hz
+	 * @returns Ergebnis, oder `null`, wenn die Aufnahme zu kurz ist
 	 */
 	analyze(x: Float32Array, sr: number): AnalysisResult | null {
 		if (x.length < Analyzer.MIN_SAMPLES) {

@@ -1,7 +1,14 @@
+/**
+ * Control `DriverBands`.
+ *
+ * @packageDocumentation
+ */
+
 import Control from "sap/ui/core/Control";
 import type { MetadataOptions } from "sap/ui/core/Element";
 import type RenderManager from "sap/ui/core/RenderManager";
 
+/** Ein Feld: der zuständige Lautsprecher für einen Frequenzbereich. */
 export interface DriverBand {
 	label: string;
 	title: string;
@@ -12,18 +19,33 @@ export interface DriverBand {
 /**
  * Grobe Felder unter der Frequenzskala (HiFi-Subwoofer, Bass, Mitteltöner, Hochtöner).
  * Breite logarithmisch; das Feld der aktuellen Frequenz ist hervorgehoben.
- * bands: [{ label, title, weight, active }]
+ *
+ * Eigenschaft `bands`: Liste von {@link DriverBand}.
  *
  * @namespace tonegen.control
  */
 export default class DriverBands extends Control {
-	// Konstruktor-Signaturen für TypeScript (Settings-Typ aus DriverBands.gen.d.ts)
+	/**
+	 * Erzeugt das Control, wahlweise nur mit ID oder nur mit Settings.
+	 *
+	 * @param id - ID des Controls oder die Settings (`$DriverBandsSettings`); ohne ID vergibt UI5 eine
+	 */
 	constructor(id?: string | $DriverBandsSettings);
+	/**
+	 * Erzeugt das Control.
+	 *
+	 * @param id - ID des Controls
+	 * @param settings - Anfangswerte der Eigenschaften (`$DriverBandsSettings`, Typen in `DriverBands.gen.d.ts`)
+	 */
 	constructor(id?: string, settings?: $DriverBandsSettings);
 	constructor(id?: string, settings?: $DriverBandsSettings) {
 		super(id, settings);
 	}
 
+	/**
+	 * Control-Metadaten: Eigenschaften, Assoziationen und Events. Getter und Setter erzeugt UI5 daraus
+	 * (Typen in `DriverBands.gen.d.ts`).
+	 */
 	static readonly metadata: MetadataOptions = {
 		properties: {
 			bands: { type: "object", defaultValue: [] },
@@ -32,8 +54,15 @@ export default class DriverBands extends Control {
 		}
 	};
 
+	/** Renderer (apiVersion 2, DOM-Patching). */
 	static renderer = {
 		apiVersion: 2,
+		/**
+		 * Schreibt das HTML des Controls.
+		 *
+		 * @param rm - RenderManager
+		 * @param ctrl - das zu rendernde Control
+		 */
 		render(rm: RenderManager, ctrl: DriverBands): void {
 			rm.openStart("div", ctrl);
 			rm.class("tgDrivers");

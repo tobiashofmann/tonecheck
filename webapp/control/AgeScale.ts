@@ -1,7 +1,14 @@
+/**
+ * Control `AgeScale`.
+ *
+ * @packageDocumentation
+ */
+
 import Control from "sap/ui/core/Control";
 import type { MetadataOptions } from "sap/ui/core/Element";
 import type RenderManager from "sap/ui/core/RenderManager";
 
+/** Eine Altersgruppe auf der Skala. */
 export interface AgeItem {
 	label: string;
 	freq: string;
@@ -13,18 +20,33 @@ export interface AgeItem {
 /**
  * Skala der Altersgruppen mit typischer oberer Hörgrenze, aufsteigend nach Frequenz.
  * Die erreichte Gruppe ist hervorgehoben und trägt die Ohr-Markierung.
- * items: [{ label, freq, mark, active, aria }]
+ *
+ * Eigenschaft `items`: Liste von {@link AgeItem}.
  *
  * @namespace tonegen.control
  */
 export default class AgeScale extends Control {
-	// Konstruktor-Signaturen für TypeScript (Settings-Typ aus AgeScale.gen.d.ts)
+	/**
+	 * Erzeugt das Control, wahlweise nur mit ID oder nur mit Settings.
+	 *
+	 * @param id - ID des Controls oder die Settings (`$AgeScaleSettings`); ohne ID vergibt UI5 eine
+	 */
 	constructor(id?: string | $AgeScaleSettings);
+	/**
+	 * Erzeugt das Control.
+	 *
+	 * @param id - ID des Controls
+	 * @param settings - Anfangswerte der Eigenschaften (`$AgeScaleSettings`, Typen in `AgeScale.gen.d.ts`)
+	 */
 	constructor(id?: string, settings?: $AgeScaleSettings);
 	constructor(id?: string, settings?: $AgeScaleSettings) {
 		super(id, settings);
 	}
 
+	/**
+	 * Control-Metadaten: Eigenschaften, Assoziationen und Events. Getter und Setter erzeugt UI5 daraus
+	 * (Typen in `AgeScale.gen.d.ts`).
+	 */
 	static readonly metadata: MetadataOptions = {
 		properties: {
 			items: { type: "object", defaultValue: [] },
@@ -32,8 +54,15 @@ export default class AgeScale extends Control {
 		}
 	};
 
+	/** Renderer (apiVersion 2, DOM-Patching). */
 	static renderer = {
 		apiVersion: 2,
+		/**
+		 * Schreibt das HTML des Controls.
+		 *
+		 * @param rm - RenderManager
+		 * @param ctrl - das zu rendernde Control
+		 */
 		render(rm: RenderManager, ctrl: AgeScale): void {
 			rm.openStart("ol", ctrl);
 			rm.class("tgAgeScale");

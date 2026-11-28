@@ -45,6 +45,10 @@ Autor: Tobias Hofmann · Lizenz: ISC · Repo: github.com/tobiashofmann/tonecheck
   Aufnahme über `model/RecorderWorklet.ts` (AudioWorklet: kein `import`/`export`,
   sonst wird es in sap.ui.define verpackt; eigene Typprüfung über `tsconfig.worklet.json`)
 - Typen für Module ohne `@openui5/types`-Deklaration: `types/*.d.ts`
+- TSDoc: jede Klasse, Methode, Funktion, jeder Typ und jedes Modul (`@packageDocumentation`) ist dokumentiert
+  (Deutsch, `@param name - …`, `@returns …`). `npm run docs:check` prüft das (TypeDoc, Warnungen = Fehler);
+  `npm run docs` erzeugt die HTML-Doku in `docs/api/` (nicht eingecheckt). Die UI5-Angabe `@namespace`
+  wird in der Doku ausgeblendet; Links auf Default-Exporte: `{@link model/AppState!AppState | AppState}`.
 - Sprachen: en (`i18n.properties`, Rückfallsprache), de, es, fr, it, pt, pt_BR – Texte nur in
   `webapp/i18n/`, alle Dateien mit denselben Schlüsseln (neue Schlüssel in jeder Sprache anlegen).
   Kein gerades Apostroph `'` in Texten (MessageFormat), stattdessen `’`. Sprache folgt dem Browser,
