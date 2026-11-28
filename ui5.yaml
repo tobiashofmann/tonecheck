@@ -15,3 +15,16 @@ builder:
   componentPreload:
     excludes:
       - "tonegen/model/RecorderWorklet.js"
+  customTasks:
+    - name: ui5-tooling-transpile-task
+      afterTask: replaceVersion
+      configuration:
+        omitTSFromBuildResult: true
+        omitSourceMaps: true
+server:
+  customMiddleware:
+    - name: ui5-tooling-transpile-middleware
+      afterMiddleware: compression
+      configuration:
+        # gleiche Ausgabe wie "npm run gen", damit die eingecheckten *.gen.d.ts stabil bleiben
+        generateTsInterfacesJsDoc: verbose

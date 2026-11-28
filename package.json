@@ -13,10 +13,17 @@
     "start": "ui5 serve --open index.html",
     "serve": "ui5 serve",
     "build": "ui5 build self-contained --all --clean-dest",
+    "gen": "ts-interface-generator --watch=false",
+    "typecheck": "npm run gen && tsc --noEmit && tsc --noEmit -p tsconfig.worklet.json",
     "lint": "ui5lint"
   },
   "devDependencies": {
+    "@openui5/types": "^1.154.0",
+    "@types/audioworklet": "^0.0.102",
     "@ui5/cli": "^4.1.0",
-    "@ui5/linter": "^1"
+    "@ui5/linter": "^1",
+    "@ui5/ts-interface-generator": "^0.12.0",
+    "typescript": "^6.0.3",
+    "ui5-tooling-transpile": "^3.14.1"
   }
 }

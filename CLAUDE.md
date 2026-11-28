@@ -27,12 +27,24 @@ Autor: Tobias Hofmann · Lizenz: ISC · Repo: github.com/tobiashofmann/tonecheck
 
 ## Entwicklung
 
+- TypeScript (kein JavaScript in `webapp/`): ES-Module und ES-Klassen, Typen aus
+  `@openui5/types`. `ui5-tooling-transpile` übersetzt beim `npm start` (Middleware)
+  und beim Build (Task) nach UI5-AMD; `.ts`-Dateien landen nicht in `dist/`.
 - `npm install`, dann `npm start` (UI5 Tooling, http://localhost:8080/index.html)
-- `npm run build` → `dist/`, `npm run lint` → UI5 Linter (muss ohne Befund bleiben)
-- Zustand und Logik: `webapp/model/AppState.js` (JSONModel "app", OneWay-Bindings;
+- `npm run typecheck` → Interface-Generator + `tsc` (muss fehlerfrei bleiben),
+  `npm run build` → `dist/`, `npm run lint` → UI5 Linter (muss ohne Befund bleiben)
+- Jede Klasse trägt `@namespace tonegen…` im JSDoc (bestimmt den UI5-Klassennamen
+  für `controllerName` und `xmlns:tg`). Module mit genau einem `export default`
+  (zusätzlich nur `export type`/`interface`).
+- Eigene Controls (`control/*.ts`): Getter/Setter/Events kommen aus den generierten
+  `*.gen.d.ts` (`npm run gen`, eingecheckt; nach Änderungen an `metadata` neu erzeugen).
+  Konstruktor-Signaturen mit `$…Settings` beibehalten.
+- Zustand und Logik: `webapp/model/AppState.ts` (JSONModel "app", OneWay-Bindings;
   Controller rufen nur Methoden von AppState auf)
-- Audio ohne UI5-Abhängigkeit: `model/AudioEngine.js`, `model/Analyzer.js`,
-  Aufnahme über `model/RecorderWorklet.js` (AudioWorklet, kein sap.ui.define)
+- Audio ohne UI5-Abhängigkeit: `model/AudioEngine.ts`, `model/Analyzer.ts`,
+  Aufnahme über `model/RecorderWorklet.ts` (AudioWorklet: kein `import`/`export`,
+  sonst wird es in sap.ui.define verpackt; eigene Typprüfung über `tsconfig.worklet.json`)
+- Typen für Module ohne `@openui5/types`-Deklaration: `types/*.d.ts`
 - Texte nur in `webapp/i18n/i18n.properties` (und `i18n_de.properties` synchron halten)
 
 ## Veröffentlichung

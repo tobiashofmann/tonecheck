@@ -238,7 +238,7 @@ Links öffnen sich in einem neuen Tab (`target="_blank"`, `rel="noopener norefer
 
 ## 7. Audio-Engine (Web Audio API)
 
-In eigene Klassen auslagern, z. B. `model/AudioEngine.js` und `model/Analyzer.js`, ohne Abhängigkeit zu UI5-Controls.
+In eigene Klassen auslagern, z. B. `model/AudioEngine.ts` und `model/Analyzer.ts`, ohne Abhängigkeit zu UI5-Controls.
 
 - **Ein** `AudioContext` für die ganze App, erst beim ersten Klick anlegen bzw. mit `resume()` starten (Autoplay-Regeln).
 - **Tonerzeugung:** `OscillatorNode → GainNode → StereoPannerNode → destination`. Es spielt immer nur ein Ton: Ein neuer Start stoppt den vorherigen.
@@ -265,22 +265,24 @@ In eigene Klassen auslagern, z. B. `model/AudioEngine.js` und `model/Analyzer.js
 ├─ webapp/
 │  ├─ index.html              # Bootstrap: sap_horizon, async, ComponentSupport
 │  ├─ manifest.json           # applicationVersion 0.1.0, i18n, rootView
-│  ├─ Component.js
+│  ├─ Component.ts
 │  ├─ view/App.view.xml       # Kopfbereich + IconTabBar
 │  ├─ view/Generator.view.xml, Subwoofer.view.xml, Hoertest.view.xml, Aufnahme.view.xml
 │  ├─ view/InfoDialog.fragment.xml
 │  ├─ controller/…
 │  ├─ control/                # eigene Controls: WavePreview, BandLegend, DriverBands,
 │  │                          #   ChannelPicker, LevelMeter, Waveform, Spectrum
-│  ├─ model/AudioEngine.js, Analyzer.js, CrossoverStore.js
+│  ├─ model/AudioEngine.ts, Analyzer.ts, CrossoverStore.ts, RecorderWorklet.ts
 │  ├─ i18n/i18n.properties, i18n_de.properties
 │  └─ css/style.css
-├─ ui5.yaml                   # UI5 Tooling, OpenUI5 (sap.m, sap.f, sap.ui.layout)
-├─ package.json               # license: "ISC", scripts: start, build
+├─ ui5.yaml                   # UI5 Tooling, OpenUI5 (sap.m, sap.f, sap.ui.layout), ui5-tooling-transpile
+├─ tsconfig.json              # TypeScript, Typen aus @openui5/types
+├─ package.json               # license: "ISC", scripts: start, build, typecheck, lint
 ├─ LICENSE                    # ISC, © 2026 Tobias Hofmann
 └─ CLAUDE.md                  # Verweis auf diese Spezifikation
 ```
 
+- Quellcode in **TypeScript** (ES-Module, ES-Klassen), kein JavaScript in `webapp/`.
 - Zustand in einem `JSONModel` (z. B. `freq`, `wave`, `vol`, `chan`, `fade`, `ways`, `xo`, `playing`, `rec*`, `hear*`). Die Grafiken binden daran.
 - Formatter für Hz/kHz und dBFS im deutschen Zahlenformat (`−` als Minuszeichen).
 - Die App braucht **HTTPS** (bzw. `localhost`), sonst gibt es kein Mikrofon.

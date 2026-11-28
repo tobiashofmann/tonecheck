@@ -51,6 +51,8 @@ jobs:
             fs.writeFileSync(p, JSON.stringify(m, null, "\t") + "\n");
           ' "$VERSION"
 
+      - run: npm run typecheck
+
       - run: npm run lint
 
       - run: npm run build
