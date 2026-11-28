@@ -18,7 +18,7 @@ import type { XoKey } from "../model/CrossoverStore";
 /**
  * Controller des Tabs „Generator“: Frequenz, Wellenform, Lautstärke, Kanal und Trennfrequenzen.
  *
- * @namespace tonegen.controller
+ * @namespace de.itsfullofstars.tonecheck.controller
  */
 export default class Generator extends BaseController {
 	/** Startet oder stoppt den Ton des Generators. */

@@ -13,7 +13,7 @@ import encodeXML from "sap/base/security/encodeXML";
  * Vorschau der Wellenform im Generator. Die Zahl der Perioden steigt mit der Frequenz (1,5 bis 8),
  * die Amplitude folgt der Lautstärke.
  *
- * @namespace tonegen.control
+ * @namespace de.itsfullofstars.tonecheck.control
  */
 export default class WavePreview extends Control {
 	/**

@@ -33,7 +33,7 @@ Autor: Tobias Hofmann · Lizenz: ISC · Repo: github.com/tobiashofmann/tonecheck
 - `npm install`, dann `npm start` (UI5 Tooling, http://localhost:8080/index.html)
 - `npm run typecheck` → Interface-Generator + `tsc` (muss fehlerfrei bleiben),
   `npm run build` → `dist/`, `npm run lint` → UI5 Linter (muss ohne Befund bleiben)
-- Jede Klasse trägt `@namespace tonegen…` im JSDoc (bestimmt den UI5-Klassennamen
+- Jede Klasse trägt `@namespace de.itsfullofstars.tonecheck…` im JSDoc (bestimmt den UI5-Klassennamen
   für `controllerName` und `xmlns:tg`). Module mit genau einem `export default`
   (zusätzlich nur `export type`/`interface`).
 - Eigene Controls (`control/*.ts`): Getter/Setter/Events kommen aus den generierten
@@ -45,6 +45,7 @@ Autor: Tobias Hofmann · Lizenz: ISC · Repo: github.com/tobiashofmann/tonecheck
   Aufnahme über `model/RecorderWorklet.ts` (AudioWorklet: kein `import`/`export`,
   sonst wird es in sap.ui.define verpackt; eigene Typprüfung über `tsconfig.worklet.json`)
 - Typen für Module ohne `@openui5/types`-Deklaration: `types/*.d.ts`
+- Namespace der App: `de.itsfullofstars.tonecheck` (manifest `sap.app.id`, Pfade `de/itsfullofstars/tonecheck/…`)
 - TSDoc: jede Klasse, Methode, Funktion, jeder Typ und jedes Modul (`@packageDocumentation`) ist dokumentiert
   (Deutsch, `@param name - …`, `@returns …`). `npm run docs:check` prüft das (TypeDoc, Warnungen = Fehler);
   `npm run docs` erzeugt die HTML-Doku in `docs/api/` (nicht eingecheckt). Die UI5-Angabe `@namespace`

@@ -13,7 +13,7 @@ import encodeXML from "sap/base/security/encodeXML";
  * Spektrum 20 Hz – 20 kHz (logarithmisch), Höhe 0 … −100 dB mit Rasterlinien alle 20 dB.
  * Gestrichelte Linie an der erkannten Grundfrequenz (`peakX` in viewBox-Einheiten 0…600, negativ = keine).
  *
- * @namespace tonegen.control
+ * @namespace de.itsfullofstars.tonecheck.control
  */
 export default class Spectrum extends Control {
 	/**

@@ -22,7 +22,7 @@ export interface DriverBand {
  *
  * Eigenschaft `bands`: Liste von {@link DriverBand}.
  *
- * @namespace tonegen.control
+ * @namespace de.itsfullofstars.tonecheck.control
  */
 export default class DriverBands extends Control {
 	/**

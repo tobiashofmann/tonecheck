@@ -11,7 +11,7 @@ import type { Switch$ChangeEvent } from "sap/m/Switch";
 /**
  * Controller des Tabs „Aufnahme“: Mikrofonaufnahme und Analyse.
  *
- * @namespace tonegen.controller
+ * @namespace de.itsfullofstars.tonecheck.controller
  */
 export default class Aufnahme extends BaseController {
 	/**

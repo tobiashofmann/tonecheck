@@ -1,5 +1,5 @@
 <mvc:View
-	controllerName="tonegen.controller.App"
+	controllerName="de.itsfullofstars.tonecheck.controller.App"
 	xmlns:mvc="sap.ui.core.mvc"
 	xmlns="sap.m"
 	displayBlock="true"
@@ -31,16 +31,16 @@
 				class="tgTabs">
 				<items>
 					<IconTabFilter key="gen" text="{i18n>tabGenerator}">
-						<mvc:XMLView viewName="tonegen.view.Generator"/>
+						<mvc:XMLView viewName="de.itsfullofstars.tonecheck.view.Generator"/>
 					</IconTabFilter>
 					<IconTabFilter key="sub" text="{= ${app>/phone} ? ${i18n>tabSubwooferShort} : ${i18n>tabSubwoofer} }">
-						<mvc:XMLView viewName="tonegen.view.Subwoofer"/>
+						<mvc:XMLView viewName="de.itsfullofstars.tonecheck.view.Subwoofer"/>
 					</IconTabFilter>
 					<IconTabFilter key="hear" text="{= ${app>/phone} ? ${i18n>tabHearShort} : ${i18n>tabHear} }">
-						<mvc:XMLView viewName="tonegen.view.Hoertest"/>
+						<mvc:XMLView viewName="de.itsfullofstars.tonecheck.view.Hoertest"/>
 					</IconTabFilter>
 					<IconTabFilter key="rec" text="{= ${app>/phone} ? ${i18n>tabRecordShort} : ${i18n>tabRecord} }">
-						<mvc:XMLView viewName="tonegen.view.Aufnahme"/>
+						<mvc:XMLView viewName="de.itsfullofstars.tonecheck.view.Aufnahme"/>
 					</IconTabFilter>
 				</items>
 			</IconTabBar>

@@ -11,7 +11,7 @@ import type { Slider$LiveChangeEvent } from "sap/m/Slider";
 /**
  * Controller des Tabs „Subwoofer-Test“: Einzeltöne 20–160 Hz und Gleitton 20–200 Hz.
  *
- * @namespace tonegen.controller
+ * @namespace de.itsfullofstars.tonecheck.controller
  */
 export default class Subwoofer extends BaseController {
 	/**

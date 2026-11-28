@@ -1,12 +1,12 @@
 <mvc:View
-	controllerName="tonegen.controller.Generator"
+	controllerName="de.itsfullofstars.tonecheck.controller.Generator"
 	xmlns:mvc="sap.ui.core.mvc"
 	xmlns="sap.m"
 	xmlns:core="sap.ui.core"
 	xmlns:f="sap.f"
 	xmlns:card="sap.f.cards"
 	xmlns:grid="sap.ui.layout.cssgrid"
-	xmlns:tg="tonegen.control">
+	xmlns:tg="de.itsfullofstars.tonecheck.control">
 	<FlexBox renderType="Bare" wrap="Wrap" alignItems="Start" class="tgContent tgColumns">
 
 		<!-- Hauptspalte -->

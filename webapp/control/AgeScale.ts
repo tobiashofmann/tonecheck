@@ -23,7 +23,7 @@ export interface AgeItem {
  *
  * Eigenschaft `items`: Liste von {@link AgeItem}.
  *
- * @namespace tonegen.control
+ * @namespace de.itsfullofstars.tonecheck.control
  */
 export default class AgeScale extends Control {
 	/**

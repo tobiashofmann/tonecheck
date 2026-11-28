@@ -22,7 +22,7 @@ export interface LegendBand {
  *
  * Eigenschaft `bands`: Liste von {@link LegendBand}.
  *
- * @namespace tonegen.control
+ * @namespace de.itsfullofstars.tonecheck.control
  */
 export default class BandLegend extends Control {
 	/**

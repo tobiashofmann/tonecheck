@@ -11,7 +11,7 @@ import type { MetadataOptions } from "sap/ui/core/Element";
 /**
  * `sap.m.Slider` mit sprechendem `aria-valuetext` (z. B. „440 Hz“ statt der internen Position 0…1000).
  *
- * @namespace tonegen.control
+ * @namespace de.itsfullofstars.tonecheck.control
  */
 export default class FrequencySlider extends Slider {
 	/**

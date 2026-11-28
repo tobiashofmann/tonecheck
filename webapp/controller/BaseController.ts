@@ -17,7 +17,7 @@ import type AppState from "../model/AppState";
  *
  * Die Controller enthalten keine Logik; sie rufen nur Methoden von {@link model/AppState!AppState | AppState} auf.
  *
- * @namespace tonegen.controller
+ * @namespace de.itsfullofstars.tonecheck.controller
  */
 export default class BaseController extends Controller {
 	/**

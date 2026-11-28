@@ -12,7 +12,7 @@ import type { IconTabBar$SelectEvent } from "sap/m/IconTabBar";
 /**
  * Controller der Hauptansicht: Kopfbereich, Tabs und Info-Dialog.
  *
- * @namespace tonegen.controller
+ * @namespace de.itsfullofstars.tonecheck.controller
  */
 export default class App extends BaseController {
 	/** Info-Dialog, beim ersten Öffnen geladen. */
@@ -40,7 +40,7 @@ export default class App extends BaseController {
 	 */
 	async onInfo(): Promise<void> {
 		if (!this._infoDialog) {
-			this._infoDialog = await this.loadFragment({ name: "tonegen.view.InfoDialog" }) as Dialog;
+			this._infoDialog = await this.loadFragment({ name: "de.itsfullofstars.tonecheck.view.InfoDialog" }) as Dialog;
 		}
 		this._infoDialog.open();
 	}

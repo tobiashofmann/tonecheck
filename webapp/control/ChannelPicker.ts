@@ -41,7 +41,7 @@ function icon(key: string): string {
  *
  * Eigenschaft `items`: Liste von {@link ChannelItem}.
  *
- * @namespace tonegen.control
+ * @namespace de.itsfullofstars.tonecheck.control
  */
 export default class ChannelPicker extends Control {
 	/**

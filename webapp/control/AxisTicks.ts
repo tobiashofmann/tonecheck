@@ -19,7 +19,7 @@ export interface Tick {
  *
  * Eigenschaft `ticks`: Liste von {@link Tick}.
  *
- * @namespace tonegen.control
+ * @namespace de.itsfullofstars.tonecheck.control
  */
 export default class AxisTicks extends Control {
 	/**

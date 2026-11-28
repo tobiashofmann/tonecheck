@@ -21,7 +21,7 @@ type MediaParams = { name?: string };
  * Legt den zentralen {@link model/AppState!AppState | AppState} an, stellt dessen JSONModel als Modell „app“ bereit
  * und meldet, ob die Smartphone-Darstellung aktiv ist (Breite unter 600 px).
  *
- * @namespace tonegen
+ * @namespace de.itsfullofstars.tonecheck
  */
 export default class Component extends UIComponent {
 	/**
@@ -68,7 +68,7 @@ export default class Component extends UIComponent {
 		document.documentElement.lang = lang;
 
 		this._state = new AppState(
-			sap.ui.require.toUrl("tonegen/model/RecorderWorklet.js"),
+			sap.ui.require.toUrl("de/itsfullofstars/tonecheck/model/RecorderWorklet.js"),
 			this.getManifestEntry("/sap.app/applicationVersion/version") as string
 		);
 		this.setModel(this._state.getModel(), "app");

@@ -13,7 +13,7 @@ import encodeXML from "sap/base/security/encodeXML";
  * Wellenform der Aufnahme. Variante `envelope`: Hüllkurve (gefüllt), Variante `line`: Live-Oszilloskop.
  * Der Pfad (viewBox 600 × 160) kommt aus dem {@link model/Analyzer!Analyzer | Analyzer}.
  *
- * @namespace tonegen.control
+ * @namespace de.itsfullofstars.tonecheck.control
  */
 export default class Waveform extends Control {
 	/**

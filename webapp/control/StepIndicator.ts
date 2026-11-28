@@ -18,7 +18,7 @@ export interface Step {
  *
  * Eigenschaft `steps`: Liste von {@link Step}.
  *
- * @namespace tonegen.control
+ * @namespace de.itsfullofstars.tonecheck.control
  */
 export default class StepIndicator extends Control {
 	/**

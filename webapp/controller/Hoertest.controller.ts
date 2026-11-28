@@ -11,7 +11,7 @@ import type { Ear } from "../model/AppState";
 /**
  * Controller des Tabs „Hörtest“: Testfrequenzen je Ohr abspielen und bewerten.
  *
- * @namespace tonegen.controller
+ * @namespace de.itsfullofstars.tonecheck.controller
  */
 export default class Hoertest extends BaseController {
 	/**

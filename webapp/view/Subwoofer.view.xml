@@ -1,5 +1,5 @@
 <mvc:View
-	controllerName="tonegen.controller.Subwoofer"
+	controllerName="de.itsfullofstars.tonecheck.controller.Subwoofer"
 	xmlns:mvc="sap.ui.core.mvc"
 	xmlns="sap.m"
 	xmlns:f="sap.f"
