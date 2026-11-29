@@ -276,7 +276,7 @@ In eigene Klassen auslagern, z. B. `model/AudioEngine.ts` und `model/Analyzer.ts
 │  ├─ i18n/                   # i18n.properties (Englisch), i18n_de, _es, _fr, _it, _pt, _pt_BR
 │  └─ styles.css
 ├─ vite.config.ts, tsconfig.json
-├─ package.json               # license: "ISC", scripts: start, build, preview, typecheck, lint
+├─ package.json               # license: "ISC", scripts: start, build, preview, test, typecheck, lint
 ├─ LICENSE                    # ISC, © 2026 Tobias Hofmann
 └─ CLAUDE.md                  # Verweis auf diese Spezifikation
 ```

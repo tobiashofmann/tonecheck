@@ -14,10 +14,12 @@
     "serve": "vite",
     "build": "vite build",
     "preview": "vite preview",
+    "test": "vitest run --coverage",
+    "test:watch": "vitest",
     "typecheck": "vue-tsc --noEmit && tsc --noEmit -p tsconfig.worklet.json",
     "docs": "typedoc",
     "docs:check": "typedoc --emit none",
-    "lint": "eslint .",
+    "lint": "eslint . --max-warnings 0",
     "sbom": "cyclonedx-npm --omit dev --output-format JSON --output-reproducible --output-file sbom.cdx.json"
   },
   "devDependencies": {
@@ -25,14 +27,17 @@
     "@eslint/js": "^10.0.1",
     "@types/audioworklet": "^0.0.102",
     "@vitejs/plugin-vue": "^6.0.11",
+    "@vitest/coverage-v8": "^5.1.2",
     "eslint": "^10.16.0",
     "eslint-plugin-vue": "^10.12.1",
     "globals": "^17.14.0",
+    "happy-dom": "^21.0.4",
     "typedoc": "^0.28.20",
     "typedoc-plugin-rename-defaults": "^0.7.3",
     "typescript": "^6.0.3",
     "typescript-eslint": "^8.74.0",
     "vite": "^8.4.0",
+    "vitest": "^5.1.2",
     "vue-tsc": "^3.3.14"
   },
   "dependencies": {

@@ -36,7 +36,13 @@ Autor: Tobias Hofmann · Lizenz: ISC · Repo: github.com/tobiashofmann/tonecheck
 - TypeScript (kein JavaScript in `src/`), Vue 3 (`<script setup lang="ts">`), Vite.
 - `npm install`, dann `npm start` (Vite, http://localhost:8080), `npm run preview` zeigt den Build
 - `npm run typecheck` → `vue-tsc` + Worklet-Prüfung (muss fehlerfrei bleiben), `npm run lint` → ESLint
-  (muss ohne Befund bleiben), `npm run build` → `dist/` (relative Pfade, `base: './'`)
+  (muss ohne Befund bleiben, Warnungen zählen als Fehler), `npm run build` → `dist/` (relative Pfade, `base: './'`)
+- Unit-Tests: `npm test` (Vitest mit Coverage, Report in `coverage/`), `npm run test:watch` beim Entwickeln.
+  Alle Tests müssen bestehen, Mindest-Coverage 70 % (Statements, Branches, Funktionen, Zeilen; Schwellen in
+  `vite.config.ts`). Tests liegen neben dem Code (`src/**/*.test.ts`) und decken nur Logik ab:
+  `model/` (ohne `RecorderWorklet.ts`) und `i18n/index.ts`; keine Tests für Views, Komponenten, Web Components
+  und Einstiegsdateien. Neue Logikdatei → in `test.coverage.include` (`vite.config.ts`) eintragen.
+- CI (`pages.yml`): `typecheck`, `docs:check`, `lint` und `test` müssen bestehen, sonst gibt es keinen Build.
 - `typescript` bleibt bei `^6` (TypeDoc unterstützt TypeScript 7 noch nicht)
 - Struktur: `src/main.ts` (Start), `src/App.vue`, `src/views/` (4 Tabs), `src/components/`,
   `src/elements/` (eigene Web Components), `src/model/`, `src/i18n/`, `public/`
