@@ -5,7 +5,7 @@ A web app for testing headphones, speakers and transmission paths. It generates 
 Live app: <https://tobiashofmann.github.io/tonecheck/>  
 Project page with features and screenshots: <https://tobiashofmann.github.io/tonecheck/about/>
 
-Requires Node.js 24 (or 22.13+).
+Requires Node.js 24 (or 22.18+).
 
 ## Run locally
 

@@ -42,7 +42,8 @@ Autor: Tobias Hofmann · Lizenz: ISC · Repo: github.com/tobiashofmann/tonecheck
   `vite.config.ts`). Tests liegen neben dem Code (`src/**/*.test.ts`) und decken nur Logik ab:
   `model/` (ohne `RecorderWorklet.ts`) und `i18n/index.ts`; keine Tests für Views, Komponenten, Web Components
   und Einstiegsdateien. Neue Logikdatei → in `test.coverage.include` (`vite.config.ts`) eintragen.
-- CI (`pages.yml`): `typecheck`, `docs:check`, `lint` und `test` müssen bestehen, sonst gibt es keinen Build.
+- CI (`pages.yml`): `typecheck`, `docs:check`, `lint` und `test` müssen bestehen, sonst gibt es keinen Build;
+  nach dem Build ergänzt `npm run qa` die Berichte.
 - `typescript` bleibt bei `^6` (TypeDoc unterstützt TypeScript 7 noch nicht)
 - Struktur: `src/main.ts` (Start), `src/App.vue`, `src/views/` (4 Tabs), `src/components/`,
   `src/elements/` (eigene Web Components), `src/model/`, `src/i18n/`, `public/`
@@ -85,6 +86,19 @@ Autor: Tobias Hofmann · Lizenz: ISC · Repo: github.com/tobiashofmann/tonecheck
   Aufnahme das Mikrofon durch ein 440-Hz-Signal. Neue Bildgrößen auch in `index.html` (`width`/`height`) anpassen;
   ändern sich IDs oder Bedienschritte der App, das Skript mitpflegen.
   Die Dateien können sich auch ohne sichtbare Änderung um wenige Pixel unterscheiden – solche nicht einchecken.
+
+## Code QA (Berichte)
+
+- `public/about/qa/index.html` ist die Übersicht „Code QA“ der Projektseite. Die Berichte selbst werden nicht
+  eingecheckt: `npm test`, `npm run build`, dann `npm run qa` schreibt sie nach `dist/about/qa/`
+  (`allure/`, `coverage/`, `api/`, `sbom/`, `junit.xml`, `ctrf-report.json`); ansehen mit `npm run preview`.
+  `npm start` kennt nur die Übersichtsseite, nicht die Berichte. `npm run build` leert `dist/`, danach also
+  erneut `npm run qa`.
+- `npm test` schreibt `reports/junit/junit.xml` (fester `hostname`, damit kein Rechnername veröffentlicht wird);
+  `npm run ctrf` → `reports/ctrf-report.json`, `npm run allure` → `reports/allure/`.
+- Allure: nur das Plugin `allure2` mit `ALLURE_NO_ANALYTICS` (`allurerc.mjs`). `awesome`, `classic` und
+  `dashboard` binden immer Google Analytics ein. `scripts/qa-site.mjs` bricht bei Tracking-Code ab.
+- Allure braucht Node 22.18 oder neuer.
 
 ## Veröffentlichung
 

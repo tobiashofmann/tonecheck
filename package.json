@@ -21,7 +21,10 @@
     "docs": "typedoc",
     "docs:check": "typedoc --emit none",
     "lint": "eslint . --max-warnings 0",
-    "sbom": "cyclonedx-npm --omit dev --output-format JSON --output-reproducible --output-file sbom.cdx.json"
+    "sbom": "cyclonedx-npm --omit dev --output-format JSON --output-reproducible --output-file sbom.cdx.json",
+    "ctrf": "junit-to-ctrf reports/junit/junit.xml -o reports/ctrf-report.json -t vitest",
+    "allure": "allure generate reports/junit --config allurerc.mjs --clean -o reports/allure",
+    "qa": "npm run ctrf && npm run allure && npm run sbom && typedoc --out dist/about/qa/api && node scripts/qa-site.mjs"
   },
   "devDependencies": {
     "@cyclonedx/cyclonedx-npm": "^7.0.1",
@@ -29,10 +32,12 @@
     "@types/audioworklet": "^0.0.102",
     "@vitejs/plugin-vue": "^6.0.11",
     "@vitest/coverage-v8": "^5.1.2",
+    "allure": "^3.33.0",
     "eslint": "^10.16.0",
     "eslint-plugin-vue": "^10.12.1",
     "globals": "^17.14.0",
     "happy-dom": "^21.0.4",
+    "junit-to-ctrf": "^0.2.0",
     "puppeteer-core": "^25.19.0",
     "typedoc": "^0.28.20",
     "typedoc-plugin-rename-defaults": "^0.7.3",

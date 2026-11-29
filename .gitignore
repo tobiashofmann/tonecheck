@@ -169,3 +169,6 @@ sbom.cdx.json
 
 # macOS
 .DS_Store
+
+# Test reports (npm test, npm run ctrf, npm run allure)
+reports/

@@ -31,6 +31,9 @@ export default defineConfig({
 		// DOM globals for localStorage and the properties parser of UI5.
 		environment: "happy-dom",
 		include: ["src/**/*.test.ts"],
+		// Console output, and JUnit XML as input for the CTRF and Allure reports. The fixed host name keeps
+		// the name of the machine out of the published report.
+		reporters: ["default", ["junit", { outputFile: "reports/junit/junit.xml", hostname: "tonecheck" }]],
 		coverage: {
 			provider: "v8",
 			reporter: ["text", "html"],

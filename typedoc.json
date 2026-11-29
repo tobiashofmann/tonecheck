@@ -14,6 +14,7 @@
 	"exclude": ["src/model/RecorderWorklet.ts"],
 	"tsconfig": "tsconfig.json",
 	"out": "docs/api",
+	"favicon": "public/img/icon.svg",
 	"readme": "none",
 	"excludeExternals": true,
 	"excludePrivate": false,

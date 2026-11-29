@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<!--
+  SPDX-FileCopyrightText: Copyright (c) 2026 Tobias Hofmann
+  SPDX-License-Identifier: ISC
+-->
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Tone Check – Code QA</title>
+	<meta name="description" content="Quality reports of Tone Check: software bill of materials, code coverage, API documentation and unit test results.">
+	<link rel="icon" type="image/svg+xml" href="../../img/icon.svg">
+	<link rel="stylesheet" href="../site.css">
+</head>
+<body>
+	<header class="top">
+		<a class="brand" href="../index.html">
+			<img src="../../img/icon.svg" width="32" height="32" alt="">
+			<span>Tone Check</span>
+		</a>
+		<nav aria-label="Pages">
+			<a href="../index.html">Project page</a>
+			<a href="index.html" aria-current="page">Code QA</a>
+			<a href="../../">Open the app</a>
+		</nav>
+	</header>
+
+	<main>
+		<section>
+			<h1 class="page">Code QA</h1>
+			<p class="wide">How Tone Check is checked. A new version is only published if type check, documentation check, lint and unit tests succeed; the reports are generated in the same run.</p>
+			<ul class="cards reports">
+				<li>
+					<h2><a href="allure/index.html">Test report</a></h2>
+					<p>Allure report with the results of all unit tests.</p>
+					<p class="downloads">Raw results: <a href="junit.xml">JUnit XML</a> · <a href="ctrf-report.json">CTRF JSON</a></p>
+				</li>
+				<li>
+					<h2><a href="coverage/index.html">Code coverage</a></h2>
+					<p>Statements, branches, functions and lines covered by the unit tests. The tests cover the application logic, not the user interface.</p>
+				</li>
+				<li>
+					<h2><a href="api/index.html">API documentation</a></h2>
+					<p>TypeDoc pages generated from the TSDoc comments of the TypeScript sources.</p>
+				</li>
+				<li>
+					<h2><a href="sbom/index.html">Software bill of materials</a></h2>
+					<p>Dependencies with versions and licenses, also as CycloneDX file for download.</p>
+					<p class="downloads"><a href="sbom/sbom.cdx.json">CycloneDX JSON</a></p>
+				</li>
+			</ul>
+		</section>
+	</main>
+
+	<footer>
+		<p>© 2026 Tobias Hofmann · <a href="https://github.com/tobiashofmann/tonecheck">Source code on GitHub</a></p>
+	</footer>
+</body>
+</html>

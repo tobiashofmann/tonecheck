@@ -8,7 +8,7 @@ import globals from "globals";
 import tseslint from "typescript-eslint";
 
 export default tseslint.config(
-	{ ignores: ["coverage/**", "dist/**", "docs/**", "node_modules/**"] },
+	{ ignores: ["coverage/**", "dist/**", "docs/**", "node_modules/**", "reports/**"] },
 	js.configs.recommended,
 	...tseslint.configs.recommended,
 	...pluginVue.configs["flat/essential"],
@@ -26,7 +26,7 @@ export default tseslint.config(
 	},
 	{
 		// Node scripts; parts of them run in the browser page (puppeteer).
-		files: ["scripts/**/*.mjs"],
+		files: ["scripts/**/*.mjs", "allurerc.mjs"],
 		languageOptions: { globals: { ...globals.node } }
 	},
 	{

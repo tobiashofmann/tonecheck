@@ -59,6 +59,10 @@ jobs:
 
       - run: npm run build
 
+      # Test, coverage, API and SBOM reports of this run, published under about/qa/
+      - name: Add the quality reports to the site
+        run: npm run qa
+
       - uses: actions/upload-pages-artifact@v5
         with:
           path: dist

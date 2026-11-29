@@ -266,6 +266,7 @@ In eigene Klassen auslagern, z. B. `model/AudioEngine.ts` und `model/Analyzer.ts
 ├─ index.html                 # Einstieg für Vite
 ├─ public/img/icon.svg
 ├─ public/about/             # Projektseite (eine Seite, Englisch, ohne JavaScript) mit Screenshots
+│                             #   qa/: Übersicht „Code QA“; Berichte kommen beim Build dazu
 ├─ src/
 │  ├─ main.ts, app.ts, ui5.ts # Start, Zugriff auf den Zustand, Importe der UI5 Web Components
 │  ├─ App.vue                 # Kopfbereich + ui5-tabcontainer
@@ -278,8 +279,10 @@ In eigene Klassen auslagern, z. B. `model/AudioEngine.ts` und `model/Analyzer.ts
 │  ├─ i18n/                   # i18n.properties (Englisch), i18n_de, _es, _fr, _it, _pt, _pt_BR
 │  └─ styles.css
 ├─ scripts/screenshots.mjs    # Screenshots der Projektseite (npm run screenshots)
+├─ scripts/qa-site.mjs        # Berichte nach dist/about/qa/ (npm run qa)
+├─ allurerc.mjs               # Allure-Report ohne Tracking
 ├─ vite.config.ts, tsconfig.json
-├─ package.json               # license: "ISC", scripts: start, build, preview, screenshots, test, typecheck, lint
+├─ package.json               # license: "ISC", scripts: start, build, preview, screenshots, test, typecheck, lint, sbom, ctrf, allure, qa
 ├─ LICENSE                    # ISC, © 2026 Tobias Hofmann
 └─ CLAUDE.md                  # Verweis auf diese Spezifikation
 ```
