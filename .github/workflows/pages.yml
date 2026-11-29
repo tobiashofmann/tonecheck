@@ -51,12 +51,6 @@ jobs:
       - name: Unit tests with coverage
         run: npm test
 
-      - name: Keep the coverage report
-        uses: actions/upload-artifact@v7
-        with:
-          name: coverage
-          path: coverage
-
       - run: npm run build
 
       # Test, coverage, API and SBOM reports of this run, published under about/qa/
