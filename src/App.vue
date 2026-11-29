@@ -27,7 +27,7 @@ function onTabSelect(event: Event): void {
 	<header class="tgHeader">
 		<div class="tgHeaderBar">
 			<div class="tgHeaderTitle">
-				<ui5-title level="H1" size="H4" class="tgAppTitle">{{ t("appTitle") }}</ui5-title>
+				<ui5-title level="H1" size="H4" class="tgAppTitle"><span>{{ t("appTitle") }}</span></ui5-title>
 				<span v-if="!vm.phone" class="tgLabelColor">{{ t("appSubtitle") }}</span>
 			</div>
 			<div class="tgHeaderActions">

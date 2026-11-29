@@ -4,7 +4,6 @@
  * @packageDocumentation
  */
 
-import "./fonts.css";
 import "./styles.css";
 import "./ui5.js";
 import "./elements/index.js";
@@ -20,7 +19,7 @@ import workletUrl from "./model/RecorderWorklet.ts?worker&url";
 
 /** Creates the state, applies language and device type, and mounts the Vue app. */
 async function start(): Promise<void> {
-	// The font is bundled with the app (fonts.css); never load it from a CDN.
+	// The app uses system fonts (styles.css). Keeps UI5 from loading the SAP font “72” from a CDN.
 	setDefaultFontLoading(false);
 	registerComponentTexts();
 

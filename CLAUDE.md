@@ -47,8 +47,10 @@ Autor: Tobias Hofmann · Lizenz: ISC · Repo: github.com/tobiashofmann/tonecheck
   View-Model; Views lesen nur und rufen nur Methoden von AppState auf (Datenfluss in eine Richtung)
 - Audio ohne UI-Abhängigkeit: `model/AudioEngine.ts`, `model/Analyzer.ts`, Aufnahme über
   `model/RecorderWorklet.ts` (AudioWorklet, Import als `?worker&url`; eigene Typprüfung `tsconfig.worklet.json`)
-- Standalone: keine CDN-Zugriffe. Die SAP-Schrift „72“ kommt aus `@sap-theming/theming-base-content`
-  (`src/fonts.css`, `setDefaultFontLoading(false)`).
+- Standalone: keine CDN-Zugriffe.
+- Schrift: nur System- und Browserschriften (`--sap*FontFamily` in `styles.css`), nie die SAP-Schrift „72“.
+  `setDefaultFontLoading(false)` in `main.ts` muss bleiben, sonst lädt UI5 „72“ vom CDN. Das Theme steuert
+  Schriftstärken über Familiennamen; neue UI5-Komponenten mit fetter Schrift brauchen dort ein `font-weight`.
 - Wo UI5 nur interne CSS-Variablen (`--_ui5_…`) anbietet, sind sie in `styles.css` kommentiert; bei
   UI5-Updates Optik prüfen.
 - `npm run sbom` → `sbom.cdx.json` (CycloneDX, nur Produktionsabhängigkeiten; nicht eingecheckt)

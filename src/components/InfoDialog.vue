@@ -23,7 +23,7 @@ const iconUrl = "img/icon.svg";
 			<div class="tgInfoHead">
 				<img :src="iconUrl" width="48" height="48" :alt="t('infoIconAlt')">
 				<div class="tgVBox tgGapTiny">
-					<ui5-title level="H2" size="H4">{{ t("appTitle") }}</ui5-title>
+					<ui5-title level="H2" size="H4"><span>{{ t("appTitle") }}</span></ui5-title>
 					<span class="tgLabelColor" id="infoVersion">{{ t("infoVersion", [vm.version]) }}</span>
 				</div>
 			</div>

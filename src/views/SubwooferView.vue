@@ -21,7 +21,7 @@ const { state, vm, t } = useApp();
 					</div>
 					<div class="tgRow tgSpread tgAlignCenter tgDivider">
 						<div class="tgVBox tgGapTiny tgGrow">
-							<ui5-title level="H3" size="H5">{{ t("sweepTitle") }}</ui5-title>
+							<ui5-title level="H3" size="H5"><span>{{ t("sweepTitle") }}</span></ui5-title>
 							<span class="tgLabelColor">{{ t("sweepText") }}</span>
 						</div>
 						<ui5-button id="sweep" class="tgMainButton" :design="vm.sub.sweepType" @click="state.toggleSweep()">

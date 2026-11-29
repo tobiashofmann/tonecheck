@@ -274,7 +274,7 @@ In eigene Klassen auslagern, z. B. `model/AudioEngine.ts` und `model/Analyzer.ts
 │  │                          #   tc-waveform, tc-spectrum, tc-frequency-slider, tc-thin-progress
 │  ├─ model/                  # AppState, AudioEngine, Analyzer, CrossoverStore, formatter, RecorderWorklet
 │  ├─ i18n/                   # i18n.properties (Englisch), i18n_de, _es, _fr, _it, _pt, _pt_BR
-│  └─ styles.css, fonts.css
+│  └─ styles.css
 ├─ vite.config.ts, tsconfig.json
 ├─ package.json               # license: "ISC", scripts: start, build, preview, typecheck, lint
 ├─ LICENSE                    # ISC, © 2026 Tobias Hofmann
@@ -284,7 +284,8 @@ In eigene Klassen auslagern, z. B. `model/AudioEngine.ts` und `model/Analyzer.ts
 - Quellcode in **TypeScript**, Vue-Komponenten mit `<script setup lang="ts">`.
 - Zustand in `AppState`; das abgeleitete View-Model liegt in einem Vue-`shallowRef` (`view`). Die Views und Grafiken binden daran.
 - Formatter für Hz/kHz und dBFS im Zahlenformat der Oberflächensprache (`−` als Minuszeichen).
-- Die App ist eigenständig: keine Zugriffe auf ein CDN, Schriften liegen im Build.
+- Die App ist eigenständig: keine Zugriffe auf ein CDN.
+- Schrift: System- und Browserschriften (`system-ui` …), keine eigene Schriftdatei.
 - Die App braucht **HTTPS** (bzw. `localhost`), sonst gibt es kein Mikrofon.
 
 ---

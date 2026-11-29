@@ -1,5 +1,63 @@
 /* Tone Check – additional styles for sap_horizon. Colors only via theming parameters. */
 
+/* ---------- Fonts ---------- */
+
+/* System fonts instead of the SAP font “72” of the theme. UI5 sets its theme variables on :root
+   at runtime, so these rules need the higher specificity of html:root. */
+html:root {
+	--tgFontSans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+	--tgFontMono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+	--sapFontFamily: var(--tgFontSans);
+	--sapFontHeaderFamily: var(--tgFontSans);
+	--sapFontBoldFamily: var(--tgFontSans);
+	--sapFontSemiboldFamily: var(--tgFontSans);
+	--sapFontSemiboldDuplexFamily: var(--tgFontSans);
+	--sapFontLightFamily: var(--tgFontSans);
+	--sapFontBlackFamily: var(--tgFontSans);
+	--sapButton_FontFamily: var(--tgFontSans);
+	--sapButton_Emphasized_FontFamily: var(--tgFontSans);
+	--sapObjectHeader_Title_FontFamily: var(--tgFontSans);
+	--sapContent_MonospaceFontFamily: var(--tgFontMono);
+	--sapContent_MonospaceBoldFontFamily: var(--tgFontMono);
+}
+
+/* The theme expresses weights with separate families (“72-Bold”, “72-SemiboldDuplex” …). With one
+   system family the weights must be set explicitly. */
+ui5-button,
+ui5-toggle-button,
+ui5-segmented-button-item,
+ui5-table-header-cell {
+	font-weight: 600;
+}
+
+ui5-button[design="Emphasized"] {
+	font-weight: 700;
+}
+
+/* ui5-title sets font-weight 400 inside its shadow root, so the text is wrapped in a span. */
+ui5-title > span {
+	font-weight: 700;
+}
+
+ui5-panel::part(header) {
+	font-weight: 700;
+}
+
+/* Only available as internal variables of the components. */
+ui5-card-header {
+	--_ui5_card_header_title_font_weight: 700;
+}
+
+ui5-tag {
+	--_ui5-tag-font-weight: 700;
+}
+
+ui5-tabcontainer {
+	--_ui5_tc_headeritem_text_font_weight: 700;
+}
+
+/* ---------- Layout variables ---------- */
+
 :root {
 	--tgMaxWidth: 1280px;
 	--tgPad: 2rem;
@@ -55,8 +113,11 @@ body {
 
 .tgAppTitle {
 	font-family: var(--sapFontBlackFamily, var(--sapFontFamily));
-	font-weight: 900;
 	font-size: 1.5rem;
+}
+
+.tgAppTitle > span {
+	font-weight: 900;
 }
 
 @media (max-width: 599px) {
@@ -92,6 +153,18 @@ body {
 	.tgTabs::part(tabstrip) {
 		padding-left: 0.5rem;
 		padding-right: 0.5rem;
+	}
+}
+
+/* Smallest phones: system fonts differ in width, so leave some room. */
+@media (max-width: 389px) {
+	.tgTabs {
+		--_ui5_tc_headeritem_padding: 0.1875rem;
+	}
+
+	.tgTabs::part(tabstrip) {
+		padding-left: 0.25rem;
+		padding-right: 0.25rem;
 	}
 }
 
