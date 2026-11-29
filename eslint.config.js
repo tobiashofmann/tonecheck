@@ -25,6 +25,11 @@ export default tseslint.config(
 		}
 	},
 	{
+		// Node scripts; parts of them run in the browser page (puppeteer).
+		files: ["scripts/**/*.mjs"],
+		languageOptions: { globals: { ...globals.node } }
+	},
+	{
 		files: ["src/model/RecorderWorklet.ts"],
 		languageOptions: { globals: { ...globals.audioWorklet } }
 	}

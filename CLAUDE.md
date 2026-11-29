@@ -32,7 +32,7 @@ Autor: Tobias Hofmann · Lizenz: ISC · Repo: github.com/tobiashofmann/tonecheck
 - Commit-Nachrichten auf Englisch.
 - Jede Quellcodedatei (`src/`, `public/`, `index.html`, Konfigurationen in JS/TS, SVG, Workflows) beginnt mit
   `SPDX-FileCopyrightText: Copyright (c) 2026 Tobias Hofmann` und `SPDX-License-Identifier: ISC` als Kommentar
-  (JSON-Dateien ausgenommen, sie erlauben keine Kommentare).
+  (JSON-Dateien ausgenommen, sie erlauben keine Kommentare). Das gilt auch für `scripts/`.
 - TypeScript (kein JavaScript in `src/`), Vue 3 (`<script setup lang="ts">`), Vite.
 - `npm install`, dann `npm start` (Vite, http://localhost:8080), `npm run preview` zeigt den Build
 - `npm run typecheck` → `vue-tsc` + Worklet-Prüfung (muss fehlerfrei bleiben), `npm run lint` → ESLint
@@ -77,8 +77,14 @@ Autor: Tobias Hofmann · Lizenz: ISC · Repo: github.com/tobiashofmann/tonecheck
 - `public/about/` (`index.html`, `site.css`, `img/`): eine Seite auf Englisch, reines HTML und CSS, keine externen
   Ressourcen. Vite kopiert sie unverändert; URL `…/tonecheck/about/`, die App bleibt die Startseite.
   Verlinkt im Info-Dialog (`ABOUT_URL`).
-- Angaben zu Funktionen müssen zur App passen. Nach sichtbaren Änderungen der Oberfläche die Screenshots
-  (WebP, englische Oberfläche: Desktop 1280 px, Tablet 768 px, Smartphone 390 px) neu erstellen.
+- Angaben zu Funktionen müssen zur App passen.
+- Screenshots: nach jeder sichtbaren Änderung der Oberfläche `npm run screenshots` ausführen, die Bilder ansehen
+  und mit der Änderung einchecken. Das Skript (`scripts/screenshots.mjs`) baut die App, startet die Vorschau und
+  schreibt sechs WebP-Bilder (englische Oberfläche: Desktop 1280 px, Tablet 768 px, Smartphone 390 px) nach
+  `public/about/img/`. Es braucht ein installiertes Chrome (sonst `CHROME_PATH` setzen) und ersetzt für die
+  Aufnahme das Mikrofon durch ein 440-Hz-Signal. Neue Bildgrößen auch in `index.html` (`width`/`height`) anpassen;
+  ändern sich IDs oder Bedienschritte der App, das Skript mitpflegen.
+  Die Dateien können sich auch ohne sichtbare Änderung um wenige Pixel unterscheiden – solche nicht einchecken.
 
 ## Veröffentlichung
 
