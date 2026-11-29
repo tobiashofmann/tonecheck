@@ -280,9 +280,10 @@ In eigene Klassen auslagern, z. B. `model/AudioEngine.ts` und `model/Analyzer.ts
 │  └─ styles.css
 ├─ scripts/screenshots.mjs    # Screenshots der Projektseite (npm run screenshots)
 ├─ scripts/qa-site.mjs        # Berichte nach dist/about/qa/ (npm run qa)
+├─ scripts/clean.mjs          # erzeugte Artefakte entfernen (npm run clean)
 ├─ allurerc.mjs               # Allure-Report ohne Tracking
 ├─ vite.config.ts, tsconfig.json
-├─ package.json               # license: "ISC", scripts: start, build, preview, screenshots, test, typecheck, lint, sbom, ctrf, allure, qa
+├─ package.json               # license: "ISC", scripts: start, build, preview, clean, screenshots, test, typecheck, lint, sbom, ctrf, allure, qa
 ├─ LICENSE                    # ISC, © 2026 Tobias Hofmann
 └─ CLAUDE.md                  # Verweis auf diese Spezifikation
 ```

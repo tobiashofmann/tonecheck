@@ -35,6 +35,8 @@ Autor: Tobias Hofmann · Lizenz: ISC · Repo: github.com/tobiashofmann/tonecheck
   (JSON-Dateien ausgenommen, sie erlauben keine Kommentare). Das gilt auch für `scripts/`.
 - TypeScript (kein JavaScript in `src/`), Vue 3 (`<script setup lang="ts">`), Vite.
 - `npm install`, dann `npm start` (Vite, http://localhost:8080), `npm run preview` zeigt den Build
+- `npm run clean` entfernt alle erzeugten Artefakte (`dist/`, `coverage/`, `reports/`, `docs/api/`,
+  `sbom.cdx.json`; nicht `node_modules/`). Neues Artefakt → in `scripts/clean.mjs` und `.gitignore` eintragen.
 - `npm run typecheck` → `vue-tsc` + Worklet-Prüfung (muss fehlerfrei bleiben), `npm run lint` → ESLint
   (muss ohne Befund bleiben, Warnungen zählen als Fehler), `npm run build` → `dist/` (relative Pfade, `base: './'`)
 - Unit-Tests: `npm test` (Vitest mit Coverage, Report in `coverage/`), `npm run test:watch` beim Entwickeln.
