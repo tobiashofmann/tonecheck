@@ -21,6 +21,12 @@ export default defineConfig({
 		})
 	],
 	define: { __APP_VERSION__: JSON.stringify(version) },
+	build: {
+		// One chunk on purpose: the app needs all its UI5 components at start. Splitting it (tried with
+		// rolldown code splitting) only made the download larger, about 220 kB to 280 kB gzip.
+		// The limit sits just above the current size, so noticeable growth still raises the warning.
+		chunkSizeWarningLimit: 1000
+	},
 	server: { port: 8080, strictPort: true },
 	preview: { port: 8080, strictPort: true }
 });
