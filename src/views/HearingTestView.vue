@@ -1,3 +1,7 @@
+<!--
+  SPDX-FileCopyrightText: Copyright (c) 2026 Tobias Hofmann
+  SPDX-License-Identifier: ISC
+-->
 <script setup lang="ts">
 /** “Hearing test” tab: plays test frequencies per ear and records the ratings. */
 import { selectedKey, useApp } from "../app";

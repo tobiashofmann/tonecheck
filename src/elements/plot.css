@@ -1,3 +1,8 @@
+/*
+ * SPDX-FileCopyrightText: Copyright (c) 2026 Tobias Hofmann
+ * SPDX-License-Identifier: ISC
+ */
+
 /* Shared styles of the plot elements (shadow root). */
 :host {
 	display: block;

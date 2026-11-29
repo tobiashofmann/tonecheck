@@ -1,3 +1,7 @@
+<!--
+  SPDX-FileCopyrightText: Copyright (c) 2026 Tobias Hofmann
+  SPDX-License-Identifier: ISC
+-->
 <script setup lang="ts">
 /** “Subwoofer test” tab: single tones 20–160 Hz and sweep 20–200 Hz. */
 import { useApp, valueOf } from "../app";

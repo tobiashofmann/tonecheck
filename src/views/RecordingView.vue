@@ -1,3 +1,7 @@
+<!--
+  SPDX-FileCopyrightText: Copyright (c) 2026 Tobias Hofmann
+  SPDX-License-Identifier: ISC
+-->
 <script setup lang="ts">
 /** “Recording” tab: microphone recording and analysis. */
 import { selectedKey, useApp } from "../app";

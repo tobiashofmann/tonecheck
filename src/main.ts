@@ -1,3 +1,6 @@
+// SPDX-FileCopyrightText: Copyright (c) 2026 Tobias Hofmann
+// SPDX-License-Identifier: ISC
+
 /**
  * Entry point: configures the UI5 Web Components, loads the texts and mounts the app.
  *

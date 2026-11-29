@@ -1,3 +1,6 @@
+// SPDX-FileCopyrightText: Copyright (c) 2026 Tobias Hofmann
+// SPDX-License-Identifier: ISC
+
 /**
  * Number and unit formats in the UI language (no UI5 dependency).
  *

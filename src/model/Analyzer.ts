@@ -1,3 +1,6 @@
+// SPDX-FileCopyrightText: Copyright (c) 2026 Tobias Hofmann
+// SPDX-License-Identifier: ISC
+
 /**
  * Analysis of a recording: level, fundamental frequency and SVG graphics.
  *

@@ -1,3 +1,6 @@
+// SPDX-FileCopyrightText: Copyright (c) 2026 Tobias Hofmann
+// SPDX-License-Identifier: ISC
+
 /**
  * Access to the central app state from the Vue components.
  *

@@ -1,3 +1,6 @@
+// SPDX-FileCopyrightText: Copyright (c) 2026 Tobias Hofmann
+// SPDX-License-Identifier: ISC
+
 /**
  * Crossover frequencies of the speakers: validation and storage in localStorage.
  *

@@ -1,3 +1,6 @@
+// SPDX-FileCopyrightText: Copyright (c) 2026 Tobias Hofmann
+// SPDX-License-Identifier: ISC
+
 /**
  * UI5 Web Components and icons used by the app. Only what is imported here (and its dependencies)
  * ends up in the build.

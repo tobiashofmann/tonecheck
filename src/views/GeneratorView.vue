@@ -1,3 +1,7 @@
+<!--
+  SPDX-FileCopyrightText: Copyright (c) 2026 Tobias Hofmann
+  SPDX-License-Identifier: ISC
+-->
 <script setup lang="ts">
 /** “Generator” tab: frequency, waveform, volume, channel and crossover frequencies. */
 import { selectedKey, useApp, valueOf } from "../app";

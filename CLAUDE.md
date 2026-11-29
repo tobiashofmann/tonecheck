@@ -30,6 +30,9 @@ Autor: Tobias Hofmann · Lizenz: ISC · Repo: github.com/tobiashofmann/tonecheck
 - Sprache im Code: Englisch – Bezeichner (Variablen, Methoden, Klassen, Dateinamen), Kommentare,
   TSDoc und Kommentare in CSS, XML, YAML und i18n-Dateien. Deutsch nur in den Texten von `i18n_de.properties`.
 - Commit-Nachrichten auf Englisch.
+- Jede Quellcodedatei (`src/`, `public/`, `index.html`, Konfigurationen in JS/TS, SVG, Workflows) beginnt mit
+  `SPDX-FileCopyrightText: Copyright (c) 2026 Tobias Hofmann` und `SPDX-License-Identifier: ISC` als Kommentar
+  (JSON-Dateien ausgenommen, sie erlauben keine Kommentare).
 - TypeScript (kein JavaScript in `src/`), Vue 3 (`<script setup lang="ts">`), Vite.
 - `npm install`, dann `npm start` (Vite, http://localhost:8080), `npm run preview` zeigt den Build
 - `npm run typecheck` → `vue-tsc` + Worklet-Prüfung (muss fehlerfrei bleiben), `npm run lint` → ESLint

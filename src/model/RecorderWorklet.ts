@@ -1,3 +1,6 @@
+// SPDX-FileCopyrightText: Copyright (c) 2026 Tobias Hofmann
+// SPDX-License-Identifier: ISC
+
 /*
  * AudioWorklet for recording. Runs in the AudioWorkletGlobalScope,
  * so no sap.ui.define and no import/export statements (otherwise the

@@ -1,3 +1,8 @@
+/*
+ * SPDX-FileCopyrightText: Copyright (c) 2026 Tobias Hofmann
+ * SPDX-License-Identifier: ISC
+ */
+
 /* Styles of tc-channel-picker (shadow root). */
 :host {
 	display: block;

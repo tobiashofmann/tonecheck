@@ -1,3 +1,7 @@
+<!--
+  SPDX-FileCopyrightText: Copyright (c) 2026 Tobias Hofmann
+  SPDX-License-Identifier: ISC
+-->
 <script setup lang="ts">
 /** Info dialog: version, author, links and license. */
 import { LOGO_URL, useApp } from "../app";

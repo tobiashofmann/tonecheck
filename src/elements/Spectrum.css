@@ -1,3 +1,8 @@
+/*
+ * SPDX-FileCopyrightText: Copyright (c) 2026 Tobias Hofmann
+ * SPDX-License-Identifier: ISC
+ */
+
 /* Styles of tc-spectrum (shadow root). */
 .tgSpecArea {
 	fill: color-mix(in srgb, var(--sapChart_OrderedColor_1, #0070f2) 18%, transparent);

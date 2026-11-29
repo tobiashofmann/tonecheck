@@ -1,3 +1,6 @@
+// SPDX-FileCopyrightText: Copyright (c) 2026 Tobias Hofmann
+// SPDX-License-Identifier: ISC
+
 // ESLint: TypeScript (including TSX web components) and Vue single-file components.
 import js from "@eslint/js";
 import pluginVue from "eslint-plugin-vue";

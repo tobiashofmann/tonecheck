@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 Tobias Hofmann
+# SPDX-License-Identifier: ISC
+
 # Builds the app for every published release and deploys it to GitHub Pages.
 # Prerequisite (once): Settings › Pages › Build and deployment › Source = "GitHub Actions".
 name: GitHub Pages
