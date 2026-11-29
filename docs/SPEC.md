@@ -251,7 +251,7 @@ In eigene Klassen auslagern, z. B. `model/AudioEngine.ts` und `model/Analyzer.ts
 - **Analyse:**
   - RMS und Spitze über die ganze Aufnahme, in dBFS (`20·log10`, Untergrenze 1e-5).
   - FFT: N = größte Zweierpotenz ≤ min(Länge, 32768), Ausschnitt aus der Mitte der Aufnahme, Hann-Fenster, Betrag normiert auf N/4, in dB.
-  - Grundfrequenz: Maximum zwischen 20 Hz und 20 kHz, parabolische Interpolation über die Nachbar-Bins. „Ton erkannt“, wenn der Peak über −70 dB liegt.
+  - Grundfrequenz: Maximum zwischen 20 Hz und 20 kHz, parabolische Interpolation über die Nachbar-Bins. „Ton erkannt“, wenn der Peak über −70 dB liegt und ein echtes Maximum innerhalb des Suchbereichs ist. Liegt das Maximum am Rand und steigt das Spektrum darüber hinaus weiter an (Inhalt unter 20 Hz oder über 20 kHz), gilt „Kein Ton erkannt“; interpoliert wird dann nicht.
   - Spektrum-Grafik: 150 logarithmische Bänder, je Band der maximale Wert.
   - Ton und Cent: `n = 12·log2(f/440) + 69`. Notennamen aus i18n (`noteNames`, Deutsch: C, C♯, D, D♯, E, F, F♯, G, G♯, A, A♯, H), Einheit `centUnit`.
 - **Unbegrenzte Aufnahme:** etwa 11 MB pro Minute bei 48 kHz Mono. Empfehlung: einen Ringpuffer der letzten 60 s halten und Pegel sowie Frequenz zusätzlich laufend messen.

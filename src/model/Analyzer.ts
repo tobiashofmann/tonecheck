@@ -72,7 +72,7 @@ const dbfs = (v: number): number => 20 * Math.log10(Math.max(v, 1e-5));
 
 /** Result of {@link Analyzer.analyze}. */
 export interface AnalysisResult {
-	/** Tone detected (spectrum peak above −70 dB) */
+	/** Tone detected: a spectrum peak within 20 Hz – 20 kHz above −70 dB */
 	found: boolean;
 	/** Fundamental frequency in Hz (parabolic interpolation) */
 	freq: number;
@@ -188,9 +188,12 @@ const Analyzer = {
 		const b = mag[kp];
 		const c = mag[kp + 1];
 		const den = a - 2 * b + c;
-		const p = den ? 0.5 * (a - c) / den : 0;
+		// At the edge of the search range a neighbor outside can be higher (content below 20 Hz or above
+		// 20 kHz). That is no tone in range, and the parabola would extrapolate to a wrong frequency.
+		const isPeak = b >= a && b >= c;
+		const p = isPeak && den ? 0.5 * (a - c) / den : 0;
 		const freq = (kp + p) * sr / N;
-		const found = b > -70;
+		const found = isPeak && b > -70;
 
 		// Spectrum: 150 logarithmic bands, the maximum per band
 		let sp = "M0 " + SPEC_H;
