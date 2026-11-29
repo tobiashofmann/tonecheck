@@ -13,6 +13,9 @@ import type AppState from "./model/AppState";
 /** App logo from `public/`, relative to index.html. Bind it (`:src`), so Vite does not treat it as a module import. */
 export const LOGO_URL = "img/icon.svg";
 
+/** Project page (`public/about/`), relative to index.html. With the file name, so the dev server finds it too. */
+export const ABOUT_URL = "about/index.html";
+
 /** Injection key of the central app state. */
 export const APP_STATE: InjectionKey<AppState> = Symbol("tonecheck-state");
 

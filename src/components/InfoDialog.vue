@@ -4,7 +4,7 @@
 -->
 <script setup lang="ts">
 /** Info dialog: version, author, links and license. */
-import { LOGO_URL, useApp } from "../app";
+import { ABOUT_URL, LOGO_URL, useApp } from "../app";
 
 defineProps<{
 	/** Whether the dialog is open */
@@ -37,6 +37,8 @@ const { vm, t } = useApp();
 				<dd>{{ vm.version }}</dd>
 				<dt>{{ t("infoHomepageLabel") }}</dt>
 				<dd><ui5-link :href="t('infoHomepageUrl')" target="_blank">{{ t("infoHomepage") }}</ui5-link></dd>
+				<dt>{{ t("infoPageLabel") }}</dt>
+				<dd><ui5-link id="infoPage" :href="ABOUT_URL" target="_blank" wrappingType="Normal">{{ t("infoPage") }}</ui5-link></dd>
 				<dt>{{ t("infoSourceLabel") }}</dt>
 				<dd><ui5-link :href="t('infoSourceUrl')" target="_blank" wrappingType="Normal">{{ t("infoSource") }}</ui5-link></dd>
 				<dt>{{ t("infoLicenseLabel") }}</dt>

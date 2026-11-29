@@ -72,6 +72,14 @@ Autor: Tobias Hofmann · Lizenz: ISC · Repo: github.com/tobiashofmann/tonecheck
   Kein gerades Apostroph `'` in Texten (MessageFormat), stattdessen `’`. Sprache folgt dem Browser,
   Test mit `?sap-ui-language=fr`; Zahlenformat über `formatter.configure()` (`main.ts`).
 
+## Projektseite
+
+- `public/about/` (`index.html`, `site.css`, `img/`): eine Seite auf Englisch, reines HTML und CSS, keine externen
+  Ressourcen. Vite kopiert sie unverändert; URL `…/tonecheck/about/`, die App bleibt die Startseite.
+  Verlinkt im Info-Dialog (`ABOUT_URL`).
+- Angaben zu Funktionen müssen zur App passen. Nach sichtbaren Änderungen der Oberfläche die Screenshots
+  (WebP, englische Oberfläche: Desktop 1280 px, Tablet 768 px, Smartphone 390 px) neu erstellen.
+
 ## Veröffentlichung
 
 - GitHub Pages: https://tobiashofmann.github.io/tonecheck/

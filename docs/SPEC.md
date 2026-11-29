@@ -224,6 +224,7 @@ Er öffnet sich über den Info-Button. `ui5-dialog` mit etwa 32rem Breite und ma
    - Autor: Tobias Hofmann
    - Version: 0.1.0 (aus `package.json`, beim Build eingesetzt)
    - Homepage: [www.itsfullofstars.de](https://www.itsfullofstars.de)
+   - Projektseite: „Funktionen und Screenshots“ (`about/index.html`)
    - Quellcode: `github.com/tobiashofmann/tonecheck`
    - Lizenz: ISC
    - Copyright: © 2026 Tobias Hofmann
@@ -264,6 +265,7 @@ In eigene Klassen auslagern, z. B. `model/AudioEngine.ts` und `model/Analyzer.ts
 <repo>/
 ├─ index.html                 # Einstieg für Vite
 ├─ public/img/icon.svg
+├─ public/about/             # Projektseite (eine Seite, Englisch, ohne JavaScript) mit Screenshots
 ├─ src/
 │  ├─ main.ts, app.ts, ui5.ts # Start, Zugriff auf den Zustand, Importe der UI5 Web Components
 │  ├─ App.vue                 # Kopfbereich + ui5-tabcontainer

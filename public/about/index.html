@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<!--
+  SPDX-FileCopyrightText: Copyright (c) 2026 Tobias Hofmann
+  SPDX-License-Identifier: ISC
+-->
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Tone Check – test headphones, speakers and transmission paths</title>
+	<meta name="description" content="Tone Check generates test tones, records them with your microphone and analyzes frequency and level. Free, open source, runs in the browser on desktop, tablet and smartphone.">
+	<link rel="icon" type="image/svg+xml" href="../img/icon.svg">
+	<link rel="stylesheet" href="site.css">
+</head>
+<body>
+	<header class="top">
+		<a class="brand" href="#top">
+			<img src="../img/icon.svg" width="32" height="32" alt="">
+			<span>Tone Check</span>
+		</a>
+		<nav aria-label="Sections">
+			<a href="#features">Features</a>
+			<a href="#screenshots">Screenshots</a>
+			<a href="#devices">Devices</a>
+			<a href="#get">Get it</a>
+		</nav>
+	</header>
+
+	<main id="top">
+		<section class="hero">
+			<img class="hero-logo" src="../img/icon.svg" width="96" height="96" alt="Tone Check logo">
+			<h1>Test your headphones and speakers in the browser</h1>
+			<p class="lead">Tone Check generates test tones, records them with your microphone and shows you what actually arrives: frequency, level, waveform and spectrum.</p>
+			<p class="actions">
+				<a class="button primary" href="../">Open the app</a>
+				<a class="button" href="https://github.com/tobiashofmann/tonecheck">View on GitHub</a>
+			</p>
+			<p class="note">Free and open source · Nothing to install · Desktop, tablet and smartphone</p>
+			<img class="shot hero-shot" src="img/generator.webp" width="1920" height="1290"
+				alt="Tone generator on a desktop screen, playing a 440 Hz sine wave">
+		</section>
+
+		<section id="what">
+			<h2>What is it?</h2>
+			<p class="wide">Tone Check is a small web app for testing <strong>headphones, speakers and transmission paths</strong>. Play a precise tone, sweep through the bass, check which frequencies you can hear, or record the result and compare it with the signal you sent.</p>
+		</section>
+
+		<section id="features">
+			<h2>Features</h2>
+			<ul class="cards">
+				<li>
+					<h3>Tone generator</h3>
+					<p>20 Hz to 20 kHz on a logarithmic scale with sine, square, sawtooth and triangle waves. Left, center or right channel, smooth fade-in and fade-out, fine steps and quick-select frequencies. Shows the note and the wavelength.</p>
+				</li>
+				<li>
+					<h3>Speaker ranges</h3>
+					<p>See which driver is responsible for the current frequency, from subwoofer to tweeter. Set the crossover frequencies of your 2-way or 3-way speakers; they are saved in your browser.</p>
+				</li>
+				<li>
+					<h3>Subwoofer test</h3>
+					<p>Ten single tones from 20 to 160 Hz and a 30-second sweep from 20 to 200 Hz to find the lower limit, dips, booming and rattling.</p>
+				</li>
+				<li>
+					<h3>Hearing test</h3>
+					<p>Twelve frequencies from 250 Hz to 19 kHz for each ear, with a result table and a comparison with typical limits by age group.</p>
+				</li>
+				<li>
+					<h3>Recording and analysis</h3>
+					<p>Record for 2, 5 or 10 seconds or without a limit (the last 60 seconds are analyzed). Get the detected frequency and note, RMS and peak level, waveform and spectrum, and play a test tone while recording.</p>
+				</li>
+				<li>
+					<h3>Your language</h3>
+					<p>English, German, Spanish, French, Italian and Portuguese (Portugal and Brazil), chosen from your browser settings, with numbers formatted to match.</p>
+				</li>
+			</ul>
+		</section>
+
+		<section id="benefits">
+			<h2>What you get out of it</h2>
+			<ul class="benefits">
+				<li><strong>Check a new setup in minutes.</strong> Are left and right wired correctly? Does every driver play?</li>
+				<li><strong>Know your bass.</strong> Find the lowest tone your speakers reproduce cleanly and the frequencies at which your room resonates.</li>
+				<li><strong>Verify a transmission path.</strong> Send a tone, record it and see how far the detected frequency and level differ.</li>
+				<li><strong>Get a feel for your hearing range</strong> and how it compares between your ears.</li>
+				<li><strong>Keep your recordings private.</strong> Sound is analyzed only in your browser and never stored or uploaded. No sign-up, and the app loads nothing from third-party servers.</li>
+			</ul>
+		</section>
+
+		<section id="screenshots">
+			<h2>Screenshots</h2>
+			<figure>
+				<img class="shot" src="img/subwoofer.webp" width="1920" height="1290" loading="lazy"
+					alt="Subwoofer test with tone tiles from 20 to 160 Hz and the 40 Hz tone playing">
+				<figcaption><strong>Subwoofer test</strong> – single tones and a sweep, with instructions on how to test.</figcaption>
+			</figure>
+			<figure>
+				<img class="shot" src="img/hearing-test.webp" width="1920" height="1290" loading="lazy"
+					alt="Completed hearing test with a result table for both ears and a comparison with age groups">
+				<figcaption><strong>Hearing test</strong> – results for each ear and the comparison with age groups.</figcaption>
+			</figure>
+			<figure>
+				<img class="shot" src="img/recording.webp" width="1920" height="1290" loading="lazy"
+					alt="Recording of a 440 Hz test signal with waveform, spectrum and analysis: 440.0 Hz, level OK">
+				<figcaption><strong>Recording</strong> – analysis of a 440 Hz test signal: frequency, level and waveform.</figcaption>
+			</figure>
+		</section>
+
+		<section id="devices">
+			<h2>Desktop, tablet and smartphone</h2>
+			<p class="wide">The layout adapts to your screen, so you can test the hi-fi system from the sofa with your phone or work on a large display at your desk.</p>
+			<div class="devices">
+				<figure class="tablet">
+					<img class="shot" src="img/tablet.webp" width="960" height="1280" loading="lazy"
+						alt="Hearing test on a tablet in portrait orientation">
+					<figcaption>Tablet</figcaption>
+				</figure>
+				<figure class="phone">
+					<img class="shot" src="img/phone.webp" width="780" height="1560" loading="lazy"
+						alt="Tone generator on a smartphone">
+					<figcaption>Smartphone</figcaption>
+				</figure>
+			</div>
+		</section>
+
+		<section id="get">
+			<h2>Get Tone Check</h2>
+			<p class="wide">Use it right away in your browser, or get the source code from GitHub and host it yourself on any static web server.</p>
+			<p class="actions">
+				<a class="button primary" href="../">Open the app</a>
+				<a class="button" href="https://github.com/tobiashofmann/tonecheck">Source code on GitHub</a>
+			</p>
+			<pre><code>git clone https://github.com/tobiashofmann/tonecheck.git
+cd tonecheck
+npm ci
+npm run build</code></pre>
+			<p class="wide small">Requires Node.js 24 (or 22.13+). The app is written to <code>dist/</code>. Microphone access requires HTTPS or <code>localhost</code>.</p>
+			<p class="warning"><strong>Take care of your ears and speakers:</strong> start at a low volume. The hearing test is no substitute for a medical hearing test.</p>
+		</section>
+	</main>
+
+	<footer>
+		<p>© 2026 Tobias Hofmann · <a href="https://github.com/tobiashofmann/tonecheck/blob/main/LICENSE">ISC License</a> · <a href="https://www.itsfullofstars.de">www.itsfullofstars.de</a></p>
+		<p class="small">Built with Vue and UI5 Web Components.</p>
+	</footer>
+</body>
+</html>
