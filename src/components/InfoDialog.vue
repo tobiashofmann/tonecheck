@@ -1,6 +1,6 @@
 <script setup lang="ts">
 /** Info dialog: version, author, links and license. */
-import { useApp } from "../app";
+import { LOGO_URL, useApp } from "../app";
 
 defineProps<{
 	/** Whether the dialog is open */
@@ -12,8 +12,6 @@ defineEmits<{
 }>();
 
 const { vm, t } = useApp();
-/** App icon from `public/`, relative to index.html. Bound, so Vite does not treat it as a module import. */
-const iconUrl = "img/icon.svg";
 </script>
 
 <template>
@@ -21,7 +19,7 @@ const iconUrl = "img/icon.svg";
 		@close="$emit('close')">
 		<div class="tgInfoBody">
 			<div class="tgInfoHead">
-				<img :src="iconUrl" width="48" height="48" :alt="t('infoIconAlt')">
+				<img :src="LOGO_URL" width="48" height="48" :alt="t('infoIconAlt')">
 				<div class="tgVBox tgGapTiny">
 					<ui5-title level="H2" size="H4"><span>{{ t("appTitle") }}</span></ui5-title>
 					<span class="tgLabelColor" id="infoVersion">{{ t("infoVersion", [vm.version]) }}</span>

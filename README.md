@@ -1,4 +1,4 @@
-# Tone Check
+# ![Tone Check](docs/logo.svg)
 
 A web app for testing headphones, speakers and transmission paths. It generates test tones (including a subwoofer test and a hearing test), records sound with the microphone and analyzes frequency and level. Built with Vue 3 and UI5 Web Components.
 

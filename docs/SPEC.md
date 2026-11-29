@@ -16,7 +16,7 @@ Standalone-Web-App auf Basis von **Vue 3** und **UI5 Web Components** zum Erzeug
 
 ### Kopfbereich (immer sichtbar)
 
-- Links: Titel **„Tone Check“**. Darunter auf Desktop/Tablet die Unterzeile „Töne erzeugen und testen – für Kopfhörer, Lautsprecher und Übertragungsstrecken“. Auf dem Smartphone nur der Titel.
+- Links: App-Logo (`public/img/icon.svg`, auch Favicon), daneben der Titel **„Tone Check“**. Darunter auf Desktop/Tablet die Unterzeile „Töne erzeugen und testen – für Kopfhörer, Lautsprecher und Übertragungsstrecken“. Auf dem Smartphone nur der Titel.
 - Rechts:
   - **Statusanzeige** (Tag/ObjectStatus):
     - `Bereit` (neutral)

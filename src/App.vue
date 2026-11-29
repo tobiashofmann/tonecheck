@@ -1,7 +1,7 @@
 <script setup lang="ts">
 /** Main view: header with status and actions, the four tabs and the info dialog. */
 import { ref } from "vue";
-import { useApp } from "./app";
+import { LOGO_URL, useApp } from "./app";
 import InfoDialog from "./components/InfoDialog.vue";
 import GeneratorView from "./views/GeneratorView.vue";
 import HearingTestView from "./views/HearingTestView.vue";
@@ -26,9 +26,13 @@ function onTabSelect(event: Event): void {
 <template>
 	<header class="tgHeader">
 		<div class="tgHeaderBar">
-			<div class="tgHeaderTitle">
-				<ui5-title level="H1" size="H4" class="tgAppTitle"><span>{{ t("appTitle") }}</span></ui5-title>
-				<span v-if="!vm.phone" class="tgLabelColor">{{ t("appSubtitle") }}</span>
+			<div class="tgHeaderBrand">
+				<!-- Decorative: the title next to it names the app. -->
+				<img :src="LOGO_URL" class="tgLogo" alt="">
+				<div class="tgHeaderTitle">
+					<ui5-title level="H1" size="H4" class="tgAppTitle"><span>{{ t("appTitle") }}</span></ui5-title>
+					<span v-if="!vm.phone" class="tgLabelColor">{{ t("appSubtitle") }}</span>
+				</div>
 			</div>
 			<div class="tgHeaderActions">
 				<ui5-tag id="status" :design="vm.status.state" :title="t('statusLabel')" hideStateIcon>

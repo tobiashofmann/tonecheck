@@ -104,6 +104,26 @@ body {
 	gap: 1rem;
 }
 
+.tgHeaderBrand {
+	display: flex;
+	align-items: center;
+	gap: 0.75rem;
+	min-width: 0;
+}
+
+.tgLogo {
+	flex: none;
+	width: 3rem;
+	height: 3rem;
+}
+
+@media (max-width: 599px) {
+	.tgLogo {
+		width: 2rem;
+		height: 2rem;
+	}
+}
+
 .tgHeaderTitle {
 	display: flex;
 	flex-direction: column;
